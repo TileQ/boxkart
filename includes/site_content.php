@@ -1,0 +1,52 @@
+<?php
+/** B360 · public site · the fixed text of the home page. Change the wording here. {adv} is replaced by the advance % from Settings. */
+return array(
+    'faq' => array(
+        array('Who can use B360?', 'Interior designers, architects, engineers and contractors who order modular units and boxes for their projects. Every client has their own login and sees only their own projects, quotes and orders.'),
+        array('How do I get a login?', 'Request a login with your firm details. The B360 team reviews the login request and sends your client ID and a temporary password by WhatsApp or email. You set your own password at the first login.'),
+        array('Is there a fee to join?', 'No. A B360 login is free for trade professionals. You pay only for the orders you place.'),
+        array('How are prices worked out?', 'Each box is priced from its size and the specification you choose: boards, laminates, edge bands, construction and hardware. Prices on this page are starting prices for the smallest standard size at the Standard specification, before GST at 18%.'),
+        array('Can I order custom sizes?', 'Yes, to the millimetre within each box\'s limits. A custom size adds 5% to the price of that box.'),
+        array('How long does it take?', 'Standard sizes dispatch in 5 working days and custom sizes in 15 working days from our Coimbatore factory.'),
+        array('What do I pay, and when?', 'An advance starts production (the usual advance is {adv}% of the order), and the balance is paid as agreed on your order.'),
+        array('Do you deliver to my site?', 'Yes. Delivery is from our Coimbatore factory to your site. The delivery charge is confirmed with your order.'),
+        array('Who supplies hinges, channels and handles?', 'By default you do: B360 bores and prepares each box for the hardware you name, and your team fits it at site. You can choose for B360 to supply the hardware in the price.'),
+        array('Where does M2D work?', 'M2D covers Coimbatore, Tiruppur, Erode, Pollachi, Nilgiris, Karur, Salem, Namakkal, Tiruchengode, Dindigul, Trichy and Madurai. B360 confirms the visit day and the visit charge with you before coming.'),
+        array('Is Cutlist Pro free?', 'Yes, sending a cutlist is free for every B360 client. B360 plans the sheets and sends you a quotation; you pay only when you approve it.'),
+    ),
+    'factory_steps' => array(
+        array('Raw board', 'BWP and BWR plywood, HDHMR, MDF and pre-lam board, checked for moisture and flatness.'),
+        array('Laminate pasting', 'Inner and outer laminates pressed on under 100 tons.'),
+        array('Panel cutting', 'Every part cut to the mm on an Altendorf saw, from the cutting list of your order.'),
+        array('Edge banding', 'Edges sealed on a Biesse Jade 340 edge bander.'),
+        array('CNC boring', 'Hinge cups, channels and minifix holes bored on a Biesse Rover CNC.'),
+        array('Assembly and checks', 'Boxes assembled, fronts aligned and every box checked before packing.'),
+        array('Packed and labelled', 'Each package labelled with its box, line and where it goes in the room.'),
+    ),
+    'machines' => array('Biesse Rover Gold CNC', 'Biesse Jade 340 edge bander', 'Altendorf digital cutting', 'Post forming', 'Spindle moulder', '100-ton cold press', 'Minifix boring', 'Elgi compressor'),
+    'checks' => array(array('30+', 'quality checks from raw board to packing'), array('To the mm', 'every part cut from your order\'s cutting list'), array('5–15', 'working days to dispatch'), array('Labelled', 'every package, so the site knows where each box goes')),
+    'factory_address' => 'No. 45 (95), Maniyakaranpalayam, Idikarai Road, Idigarai, Coimbatore – 641022',
+    'process' => array(
+        array('Login and choose', 'Pick boxes, send your design or ask for a measurement visit.'),
+        array('Quote', 'Every box priced from its size and specification, with GST.'),
+        array('B360 confirms', 'We check every size and specification and confirm the order.'),
+        array('Approve and advance', 'Approve the order and pay the {adv}% advance to start production.'),
+        array('Production', 'Made in our factory and dispatched in 5–15 working days.'),
+        array('Delivery', 'Delivered to your site, tracked box by box.'),
+    ),
+    'account' => array(
+        array('Every standard and custom size', 'Height, width and depth for each box, with custom sizes to the millimetre.'),
+        array('Specifications and prices', 'Economy, Essential, Standard or Premium. The price follows the specification, the construction and the size.'),
+        array('2D, 3D and 360° views', 'A front drawing, a 3D render, an open view and a view you can turn.'),
+        array('Five ways to order', 'Boxes, a room, a cutlist, your drawings, or a measurement visit.'),
+        array('Quotes and orders', 'Send the order for B360 confirmation and pay the advance to start production.'),
+        array('Tracking and documents', 'Follow each order through the factory and keep every document in one place.'),
+    ),
+    'layouts' => array(
+        array('Straight', 'Everything along one wall. Compact homes and studios.', 'M3 3H25'),
+        array('L-shape', 'The most used layout, with a natural work triangle.', 'M3 19V3H25'),
+        array('U-shape', 'Most counter and storage, for larger kitchens.', 'M3 19V3H25V19'),
+        array('Parallel', 'Two runs facing each other, for narrow rooms.', 'M3 3H25M3 19H25'),
+        array('All four', 'Boxes on every wall, for wardrobes, utility and store rooms.', 'M3 3H25V19H3Z'),
+    ),
+);

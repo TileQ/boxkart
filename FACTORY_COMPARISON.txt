@@ -1,0 +1,312 @@
+B360 · FACTORY SCREENS · HTML (v219) AGAINST PHP, SCREEN BY SCREEN
+Written 2 Dec 2026, after phase 35. No factory code was changed for this comparison.
+
+HOW IT WAS DONE
+  HTML: each factory tab was opened as super admin in the original file (with its sample orders) and its
+        headings, columns, buttons and inputs were read out by script; then the first order / project /
+        job on each tab was opened and read the same way.
+  PHP:  the same was done on the PHP pages with the test database.
+  Not done: clicking every button of the HTML factory screens. Features are listed from what the screens
+        show, not from running each action.
+
+THE MAIN FINDING
+  The HTML factory works PANEL BY PANEL. An order of 5 boxes is 57 panels; every panel has its own label,
+  is nested on a sheet by the optimiser, is scanned at each station, and is scanned into its box at packing.
+  The PHP factory works BOX BY BOX. One "piece" is one box that moves through 7 stations.
+  So the PHP screens carry the same names and the same order of steps, but most of what the HTML screens
+  show (panels, sheets, runs, offcuts, material allocation, documents) does not exist in PHP.
+  PHP tables today: order_pieces (one row per box), order_loads, order_problems. There are no tables for
+  panels, sheets, production runs, scans, offcuts or material allocation.
+
+STATUS WORDS
+  YES   in PHP, same purpose       PART  in PHP, simpler than the HTML       NO  not in PHP
+
+----------------------------------------------------------------------------------------------------------
+1. DESIGN CHECK                              HTML tab "dcheck"      PHP design_check.php
+----------------------------------------------------------------------------------------------------------
+  List of paid orders waiting                                                          YES
+  Order with every box: description, SKU, size, room/position, HSN, qty, rate, value   PART  (PHP shows the order lines; no HSN column, no room position)
+  "Quotation approved by … · payment confirmed by accounts" line                       PART
+  Checklist, release to production, send a query to the office                         YES
+  Buttons: Quotation document, Drawings and design                                     NO
+
+----------------------------------------------------------------------------------------------------------
+2. PRODUCTION PLANNING                       HTML tab "opplan"      PHP prod_plan.php
+----------------------------------------------------------------------------------------------------------
+  List of projects in the factory, most urgent first                                   YES
+  Find a project, filter by production status, pick a project                          NO
+  Per project: job card number, run number, priority, station progress in panels, due  PART  (PHP: stage, needed by, packed count, progress, priority)
+  Planned start and planned finish dates                                               YES   (PHP only; the HTML has no such fields here)
+  Per project buttons: Design files, Box details, Material list + labels,
+    Sheet cutlist + panel labels, Box packing list                                     NO
+  Open project: instructions; every box with drawing, room, unit, size, quantity and
+    panel count, box material, fronts, look, hardware, hardware items, station, label  NO
+  Per box: Drawings                                                                    NO
+
+----------------------------------------------------------------------------------------------------------
+3. PRODUCTION (sheet-wise cutting)           HTML tab "sheets"      PHP: NO SCREEN
+----------------------------------------------------------------------------------------------------------
+  This settles the open question in OFFICE_COMPARISON.txt: "Production" is its own screen and is MISSING.
+  Pick a production run or an order cut alone                                          NO
+  Run summary: orders, sheets, yield %                                                 NO
+  Sheets in cutting order: sheet label, board, pieces, cut / edge banded / drilled     NO
+  Panels of a sheet: panel ID, client · unit, panel, size, edges, groove, CNC,
+    drilling, minifix                                                                  NO
+  Station + machine + "Scan the sheet label" (one scan records every panel on it)      NO
+  Buttons: Sheet-wise cutlist, All sheet labels, Panel labels sheet by sheet,
+    View optimizer sheets, Download cutting file, Print cutting list, Print panel
+    labels, Cutting process updates                                                    NO
+
+----------------------------------------------------------------------------------------------------------
+4. PRODUCTION UPDATE                         HTML tab "prod"        PHP prod_update.php, prod_order.php
+----------------------------------------------------------------------------------------------------------
+  Orders list with filters In production / Coming up / Packed / All                    PART  (PHP: In production / Packed / All)
+  Station counts                                                                       YES   (PHP counts boxes, the HTML counts panels)
+  Order job card: run, boxes in lines, dispatch by, % done, step bars
+    Cutting → Edge banding → Drilling → Labelling → Quality check → Packed            PART  (PHP: one row per box with its station; station names differ: PHP has Assembly, the HTML has Labelling)
+  Supervisor marks a step by hand with a written reason                                PART  (PHP moves boxes; no reason is asked)
+  Documents: Production pack, Part labels, Packing labels, Job card,
+    Assembly instructions                                                              PART  (PHP: Print labels only)
+  PLAN A RUN: tick orders to cut together; combined optimiser (sheets, yield, saving,
+    sheet layouts, board table with pieces, sheets, yield, edge band metres)           NO
+  RUNS: list of runs, release, next step for the whole run, run sheet, board use
+    against costing, "Set costing to …%"                                               NO
+  SCAN STATION: station list of 7 (incl. Loading the vehicle), scan a panel label,
+    camera, orders at this station with panels done and next label, scans this session PART  (PHP: one scan box that moves a BOX one station on; no station choice, no camera, no session list)
+  PANEL TRACKING: find any panel or package; every order with panel counts and state   NO    (PHP Labels and scan looks up a box label)
+  OFFCUTS: stock in m², used in runs, list by board and size, from which run, Discard  NO
+  PROBLEMS: recuts, questions to the admin, packages missing at loading, replacements
+    for sites, each with who acts next and its buttons                                 PART  (PHP prod_problems.php: one list with Close; no recut / replacement steps)
+
+----------------------------------------------------------------------------------------------------------
+5. PACKING                                   HTML tab "oppack"      PHP packing.php
+----------------------------------------------------------------------------------------------------------
+  Projects to pack with progress                                                       PART  (PHP lists boxes that passed the quality check)
+  Find a project, status filter                                                        NO
+  Pack a project: boxes by room; pick a box                                            NO
+  Scan each panel QR into its box; a wrong panel is refused                            NO
+  Panel table of the box: panel ID, panel, L × W × T, material, edges, in box          NO
+  Hardware items, accessories, excess pieces                                           NO
+  Mark packing completed                                                               PART  (PHP: tick boxes, type a package number, mark packed)
+  Print box label, Box drawing, Box packing list                                       NO
+
+----------------------------------------------------------------------------------------------------------
+6. SUPERVISOR SIGN-OFF                       HTML tab "psign"       PHP prod_signoff.php
+----------------------------------------------------------------------------------------------------------
+  Counts: to confirm, in production, confirmed recently                                PART
+  Auto status per order: every step with boxes done, number of scans recorded          PART  (PHP: "every piece packed")
+  Automatic checks: every box through every step, no recut open, not on hold           PART
+  Three ticks: count matches the job card, hardware packed, packing protects edges     NO    (to check in the PHP form; not seen on the empty screen)
+  Confirm production complete                                                          YES
+  "In production now" list with % and current step                                     NO
+
+----------------------------------------------------------------------------------------------------------
+7. JOB CARDS                                 HTML tab "jobs"        PHP: NO MATCHING SCREEN
+----------------------------------------------------------------------------------------------------------
+  PHP job_view.php / order_plan.php are the JOB WORK job cards (a quotation's work type, quantity in Sft,
+  stage-wise quantity). They are a different thing from the HTML's job card of a B360 box order.
+  One job card per approved order, opened automatically                                NO
+  Counts: jobs open, material to allocate, in manufacturing (panels cut), at site      NO
+  Search, filter by step (15 steps), filter by priority                                NO
+  Table: job, client · project, work type, priority, in-charge, delivery, now at,
+    panels cut, packed, sheets allocated                                               NO
+  Excel: production tracking                                                           NO
+  Card with 15 steps from Order approved to Completed                                  NO
+  13 tabs: Overview, Material list, Allocation, Cutlist and panels, Drawings,
+    Production plan, Operations, Quality check, Packing, Dispatch, Site inward,
+    Installation, History                                                              NO
+  Overview fields: delivery date, priority, HOMIK in-charge, three checks,
+    production instructions and remarks, inward by                                     NO
+  Buttons: Production pack, Panel labels, Packing labels                               NO
+
+----------------------------------------------------------------------------------------------------------
+8. LABELS AND SCAN                           HTML tab "trace"       PHP labels.php
+----------------------------------------------------------------------------------------------------------
+  Look up any label                                                                    PART  (PHP: box labels only; the HTML: panel, box, allocation and job labels)
+  Issue material to production (scan an allocation label)                              NO
+  Print labels for a job: Panels, Boxes, Allocation                                    PART  (PHP: box labels with QR for an order)
+
+----------------------------------------------------------------------------------------------------------
+9. DISPATCH                                  HTML tab "dispatch"    PHP dispatch.php, dispatch_note.php
+----------------------------------------------------------------------------------------------------------
+  Counts: ready to load, waiting for the balance, on the road, replacements to send    PART  (PHP: ready, on the road, loads this month)
+  Orders to load                                                                       YES
+  Rule: a load can leave once the ADVANCE is in; balance collected on delivery         DIFFERENT  (PHP asks for the balance before loading)
+  Site address, pincode, site contact; "client has not confirmed the site is ready"    PART
+  Per package: Load it / Leave for later / Missing: tell the factory; Fix at           PART  (PHP: tick boxes for the load; no "missing" choice, no Fix at)
+  Part loads, vehicle, delivery note                                                   YES
+  First load issues the tax invoice                                                    NO    (to check)
+  Replacements to send                                                                 NO
+
+----------------------------------------------------------------------------------------------------------
+10. SITE WORK                                HTML tab "fit"         PHP site_work.php
+----------------------------------------------------------------------------------------------------------
+  Counts: loads to receive, boxes to fix, replacements coming                          PART
+  Receive a load: per package In good order / Damaged / Not in the load                YES   (PHP: received, short, damaged per box)
+  Received by, note on damage or shortage                                              PART
+  Fix at column, mark boxes fixed                                                      PART  (fixed: yes; Fix at: no)
+  Site ready confirmation, delivery day and slot, person on site                       NO
+  Documents: Delivery note, Installation fitting sheet, Fitting manual,
+    Assembly instructions                                                              PART  (Delivery note only)
+  Replacement coming                                                                   NO
+
+----------------------------------------------------------------------------------------------------------
+COUNT
+----------------------------------------------------------------------------------------------------------
+  Features listed: 69      YES 9      PART 22      NO 37      DIFFERENT 1
+  Whole screens missing in PHP: Production (sheet-wise cutting), Job cards for box orders.
+  Whole sub-screens missing: Plan a run, Runs, Panel tracking, Offcuts, Open project, Pack a project.
+
+WHAT THIS MEANS FOR THE PERCENTAGE
+  On 2 Dec I estimated the office side at about 60%. That was too high: it counted the factory screens as
+  "working, not yet compared". After this comparison the factory is about 25% of the HTML, and the office
+  side as a whole is nearer 45 to 50%. Overall: about 60% done, 40% left (an estimate, not a measurement).
+
+HOW TO CLOSE THE GAP (proposal, nothing built yet)
+  Use the same method that already works for the client screens and the Box builder: run the HTML's own
+  factory screens inside the PHP page, signed in as the PHP user, and keep their data in MySQL.
+  The HTML already contains the panel breakdown of every box, the optimiser, the labels and all documents;
+  re-writing those in PHP would take much longer and would not match.
+  Steps, each one a delivery:
+    A. Orders into the factory screens: approved MySQL orders appear in Production Planning, with Open
+       project, box details and drawings. Tables: prod_jobs (job card), prod_panels.
+    B. Scanning: Scan station, Panel tracking, Production Update steps. Table: prod_scans.
+    C. Runs: Plan a run, Runs, Production (sheets), Offcuts. Tables: prod_runs, prod_sheets, prod_offcuts.
+    D. Packing by panel, Supervisor sign-off, box labels.
+    E. Job cards (13 tabs), material allocation, Labels and scan.
+    F. Dispatch and Site work differences (advance rule, replacements, site ready, fitting documents).
+  The present PHP factory screens stay in place until each step is ready, so nothing stops working.
+  One decision is needed from you before step F: should a load leave after the ADVANCE (HTML) or only after
+  the BALANCE (PHP today)?
+
+----------------------------------------------------------------------------------------------------------
+PROGRESS AFTER THE COMPARISON
+----------------------------------------------------------------------------------------------------------
+STEP A · phase 36 (2 Dec 2026) · DONE for Production Planning
+  factory.php shows the HTML's own Production Planning screen with the orders of MySQL (stages In production,
+  Supervisor sign-off, Ready to dispatch) that were placed on the Box Units screens.
+  Now the same as the HTML: project list with job number, priority, panel progress and due date; find a
+  project, status filter, project filter; Open project with every box (drawing, room, unit, size, panels,
+  materials, look, hardware, label); Drawings per box; Design files (production pack), Box details,
+  Material list, Box packing list.
+  Stored in MySQL: prod_jobs (one job card per order) and prod_panels (one row per panel, with its label).
+  Not yet: the buttons Sheet-wise cutlist, Packing and Production Update open the present PHP pages;
+  panel progress stays at "Cutting 0/N" because scanning (step B) is not built; priority and instructions
+  come with the job card (step E); orders made before the Box Units screens are not shown (named in the bar).
+
+STEP B · phase 37 (2 Dec 2026) · DONE for scanning
+  factory.php?tab=prod shows the HTML's own Production Update screen with MySQL orders.
+  Now the same as the HTML: order list with filters; the order's job card with step bars and panel counts;
+  Scan station (six stations, scan a panel or package label, camera, orders at the station, next label,
+  scans this session); Panel tracking (find any panel or package, every panel with its step and time);
+  the supervisor's step by hand with a written reason; Production pack, Part labels, Packing labels, Job card,
+  Assembly instructions.
+  Stored in MySQL: prod_scans (one row per scan or hand mark: step, what was scanned, time, who, reason).
+  The name of who scanned is the signed-in PHP user. A scan of something not on the order is not stored.
+  Joined to the present flow: each box's progress is carried to order_pieces, so the present screens show
+  the same; when every panel is packed the order moves to Supervisor sign-off as before.
+  Not yet: Plan a run, Runs, Offcuts (step C) and Problems are closed with a message; "Report a problem" on
+  the job card is hidden (problems are still reported on the present Problems page); the Loading station is
+  left out until Dispatch (step F); scans made on the present box-by-box screen do not come back as panel scans.
+
+STEP C · phase 38 (2 Dec 2026) · DONE for runs, sheets and offcuts
+  Production Update > Plan a run, Runs and Offcuts are open, and factory.php?tab=sheets shows the HTML's own
+  Production screen (the sheet-wise cutting screen that was missing in PHP).
+  Now the same as the HTML: tick orders to cut together with the combined optimiser (sheets, saving, yield,
+  sheet layouts, board table); release a run with its number; Runs list with the next step for the whole
+  run, the step by hand, run sheet, part and packing labels; Production: run or order cut alone, sheets in
+  cutting order, panels of a sheet, station + machine + sheet label scan (one scan records every panel on
+  the sheet); Offcuts: library by board and size, from which run, Discard.
+  Stored in MySQL: prod_runs, prod_run_orders, prod_offcuts, prod_part_sizes. Sheet scans are rows in
+  prod_scans with the sheet and machine in the note.
+  Important: the cutting plan (which panel on which sheet) is worked out by the engine in the browser each
+  time from the run's orders, the sheet size and the offcuts it used; the layouts themselves are not stored.
+  The run's totals (sheets, pieces, yield, offcuts) are stored as the engine gave them; the server checks the
+  orders and the run number, not the nesting.
+  Not yet: "Set costing to …%" is closed (the costing belongs to the super admin's Cost management);
+  an order cannot be taken out of a run; Problems.
+
+STEP D · phase 39 (2 Dec 2026) · DONE for packing and sign-off
+  factory.php?tab=oppack is the HTML's own Packing screen and factory.php?tab=psign its Supervisor sign-off.
+  Now the same as the HTML: projects to pack with progress and filters; boxes by room; scan each panel QR
+  into its box (a panel of another box or another project is refused and named); panel table of the box;
+  hardware items, accessories, excess pieces; Mark packing completed (refused until every panel is in);
+  Print box label with QR; Box drawing; Box packing list. Sign-off: counts, auto status per step with the
+  number of scans, the three automatic checks, the three ticks, Confirm production complete,
+  "In production now" and "Confirmed recently".
+  Stored in MySQL: prod_box_done (box, who, when); packed scans in prod_scans; the sign-off uses the
+  existing columns orders.signoff_by / signoff_at and moves the order to Ready to dispatch as before.
+  Not yet: hardware and excess packages appear only once the job card (step E) lists hardware and excess
+  pieces; the three ticks are required to confirm but are not stored one by one (the log line names them).
+
+STEP E · phase 40 (2 Dec 2026) · DONE for job cards, allocation, labels and problems
+  factory.php?tab=jobs is the HTML's own Job cards screen and factory.php?tab=trace its Labels and scan.
+  Problems and "Report a problem" in Production Update are open.
+  Now the same as the HTML: job list with counts, search, step and priority filters, Excel; the card with its
+  15 steps and 13 tabs; Overview (delivery date, priority, HOMIK in-charge from the PHP team logins, three
+  checks, instructions) saved as "inward and handover"; Material list; Allocation (allocate all or by board
+  with brand, batch, location; allocation labels); Cutlist and panels; Drawings; Production plan; Operations;
+  Quality check; Packing with excess pieces; History. Labels and scan: look up any panel, box, allocation or
+  job label; issue an allocated sheet to production (once, to its own job); print labels. Problems: recut,
+  question for the admin (puts the order on hold, scans refused until answered), answer, recut made.
+  Stored in MySQL: prod_jobs (more columns), prod_job_log, prod_alloc, prod_alloc_scans, prod_excess,
+  prod_issues, prod_issue_log. New rows carry the signed-in PHP user's name. A problem only moves forward.
+  Open problems block the supervisor sign-off.
+  Who opens what follows the HTML: super admin all seven screens; production: Planning, Production,
+  Production Update, Packing, Sign-off; admin: Production, Production Update, Sign-off; production design:
+  Production. Editing a job card is for the super admin, as in the HTML.
+  Not yet: the job card tabs Dispatch, Site inward and Installation show but save nothing (step F);
+  moving an allocation to another job is not tested; no alert is sent to anyone.
+
+STEP F, PART 1 · phase 41 (2 Dec 2026, no SQL) · DONE for Dispatch
+  factory.php?tab=dispatch is the HTML's own Dispatch screen.
+  Now the same as the HTML: the four counts; orders to load; site address and contact; per package
+  Load it / Leave for later / Missing: tell the factory (a missing package becomes a problem for the
+  factory, and can be loaded after "Found or remade, and packed"); vehicle, driver, driver mobile; the reason
+  to send without the client's site-ready confirmation; part loads; the Loads table; the delivery challan.
+  A load is saved by the server with the SAME records as the present Dispatch page (order_loads, the LOAD
+  number, the boxes' load, the stage Dispatched when everything has left), plus loaded / dispatched marks of
+  each package in prod_scans. The present Dispatch and Site work pages show the same loads.
+  DIFFERENT FROM THE HTML, by decision (no answer was given, so the present PHP rule is kept):
+    a load leaves only when the full BALANCE is in, not after the advance. The screen says so. The office
+    can still send without the balance, with a reason, on the present Dispatch page.
+  Also different: a load needs the supervisor's sign-off first (no part load of packed boxes while the
+  rest is in production); load numbers are LOAD-yymmnnn, not DN/26-27/nnnn.
+  Not yet: the client confirming "site ready" (so the reason is always asked); collection at the factory
+  counter; "Ask for the balance" (use Messages); the Loading scan station; replacements to send were not
+  tested; Site work on the HTML screen and the job card tabs Site inward and Installation (part 2).
+
+STEP F, PART 2 · phase 42 (3 Dec 2026) · DONE for Site work and site ready
+  factory.php?tab=fit is the HTML's own Site work screen.
+  Now the same as the HTML: the three counts; receive a load package by package (In good order / Damaged /
+  Not in the load), received by, note; a damaged or short package becomes a replacement for the factory
+  (factory: made and packed → dispatch: sent in a vehicle → site: received); the order is delivered when
+  every load is received; Boxes to fix with ticks; Delivery note, Installation fitting sheet, Fitting
+  manual, Assembly instructions.
+  Saved with the SAME records as the present Site work page (order_pieces.site_status and fixed_at,
+  order_loads.received_at and received_by, the stage Delivered), plus received / fixed marks in prod_scans
+  and the replacement in prod_issues. Boxes received or fixed on the present page count here too.
+  Site ready: the client's form on Track Orders (day, slot, person on site, mobile, floor, lift, access,
+  unloading, notes) is saved in eleven columns of orders. Dispatch then shows the confirmation and no longer
+  asks for a reason; the delivery challan prints it.
+  Job card: the marks of the tabs Site inward and Installation are stored per panel in prod_panel_site.
+  Who: super admin and admin open Site work; a fitter login opens only Site work.
+  Different from the present PHP page: an order with a damaged package is now delivered once every load is
+  received (the HTML rule); the present page waits until every piece is in good order.
+  Not tested: the job card tabs Site inward and Installation; a fitter login; the fitting documents' content.
+
+DESIGN CHECK · phase 43 (3 Dec 2026)
+  factory.php?tab=dcheck is the HTML's own Design check screen.
+  Now the same as the HTML: orders waiting; every box with description, SKU, size, room position, HSN,
+  quantity, rate and value; Quotation; Drawings and design (layout, plan, 2D, 3D, measured drawings);
+  the automatic checks; the six ticks; Verified: release to production; a query for the office;
+  "Released recently".
+  Saved with the SAME records as the present Design check page (orders.design_checks, design_query,
+  design_by, design_at, the move to In production). An unreleased order is never shown on the other
+  factory screens.
+  Different: the second and third automatic checks read "Quotation approved by the client" and "Payment
+  checked by the office before sending here", because in PHP the office decides when an order goes to the
+  design check (it may send one with the advance short, with a reason). A query is answered by the office on
+  the order page, as before; while it is open the order cannot be released.
+  Who: super admin, admin and production design.
+  With this, all ten factory screens of the HTML run on the HTML's own screens.

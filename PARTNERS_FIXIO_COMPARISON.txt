@@ -1,0 +1,311 @@
+B360 · COMPANY DOCUMENTS, PARTNERS AND FIXIO · HTML v219 COMPARED WITH THE PHP SOFTWARE
+(written 3 Dec 2026 after phase 44; the HTML is the master reference)
+
+HOW IT WAS COMPARED
+  Each of the 25 office screens was opened in the original HTML (with its demo records) and in the PHP software.
+  Headings, fields, table columns and buttons were listed by a script from both and matched; the detail views
+  (a selected quotation, invoice, registration, assignment and work order) were read line by line.
+  SAME = same fields, columns and actions.  SIMPLER = works, with fewer fields or steps.  MISSING = not in PHP.
+
+==========================================================================================================
+A · COMPANY DOCUMENTS (12 screens)                                                     RESULT: SAME
+==========================================================================================================
+  Quotation management      SAME     8 status filters, search, Create; detail: total, valid until, lines, made by, history;
+                                     View / PDF, Edit / Revise, Mark accepted, Mark rejected, Duplicate, Delete draft.
+                                     Layout differs: PHP shows a table and opens the detail on its own page
+                                     (HTML: list on the left, detail on the right).
+  Create quotation          SAME     same 13 fields, same line table (Type, Description, HSN/SAC, Qty, Unit, Rate,
+                                     Disc %, GST %, Amount), same seven "+ line" buttons, Save draft, Preview / PDF,
+                                     Submit to the client. PHP also has "Add a box from the Box list".
+                                     "Project or order" now offers the orders to pick (fixed today), or a typed name.
+  Invoice management        SAME     8 status filters; detail with Paid and Balance; Send to the client, Cancel invoice,
+                                     Duplicate, Record a payment (amount, mode, reference / UTR, date), history.
+  Create invoice            SAME     as Create quotation, with due date; can start from an accepted quotation or an order.
+  Quotation templates       SAME     5 fields + Add a template. PHP adds "New quotations start with this one".
+  Invoice templates         SAME
+  Tax and GST               SAME     all 12 fields
+  Payment terms             SAME
+  Discounts                 SAME     limit + list
+  Company details           SAME     13 HTML fields present (two labels worded differently: Registered name = Legal name).
+                                     PHP has 3 extra fields (GST %, board size, cutlist wastage).
+  Document numbering        SAME     PHP also lets the financial year text be typed.
+  Reports                   SAME     the same 6 cards and 4 tables.
+  NOT COMPARED: the printed quotation and invoice (PDF) word by word and line by line against the HTML's.
+
+==========================================================================================================
+B · PARTNER NETWORK (3 office screens + public registration + partner login)          RESULT: SIMPLER
+==========================================================================================================
+  OFFICE
+  Registration desk         SIMPLER  PHP: list with status, Approve, Ask for information, Reject, and a form to register
+                                     a partner by hand.
+                MISSING in PHP:      the 3 verification ticks (identity, portfolio, credentials) with "Save checks",
+                                     desk notes, message to the partner, WhatsApp number, preferred work location,
+                                     skills, portfolio link, work samples, history of each registration,
+                                     the 7 status filters as in the HTML, Suspend from the profile.
+  Partner assignments       SIMPLER  PHP: offer an assignment (partner, order, kind of work, due, title, reference, fee,
+                                     site, brief), move its status, mark the fee paid.
+                MISSING in PHP:      client picker, review of submitted work (photos, documents, QC checklist with
+                                     pass / fail), "Approve" and "Ask for changes" with a note, messages with the
+                                     partner, "Send to the client as B360" (the bridge), timeline, the M2D rooms and
+                                     the Room Planner record on a site-visit assignment, the 6 filters.
+  Partners                  SIMPLER  PHP table has more money columns (rating, fees earned, to pay) but no Availability
+                                     column, no Profile page and no "Assign work" from the row.
+  PUBLIC AND PARTNER SIDE
+  Partners page             SIMPLER  PHP: partner_join.php with 7 fields.
+                MISSING in PHP:      photo, portfolio, work samples, resume and documents; the full Partners page text.
+  Partner login             MISSING  The HTML has a login for partners (ID + activation code, set a password):
+                                     assigned work, accept or decline, instructions, timeline, uploads, site
+                                     measurements, design files, QC checklist, submit, history and fees, messages
+                                     to B360 only. PHP has no partner login: the office moves every status itself.
+
+==========================================================================================================
+C · FIXIO (10 office screens + public page + client pages + technician app + partner login)   RESULT: SIMPLER
+==========================================================================================================
+  OFFICE
+  Fixio dashboard           SIMPLER  PHP has 6 cards. HTML has 11 (new bookings, scheduled today, on site now, waiting
+                                     approval, completed this month, open service requests, average rating, partners
+                                     to check, charge to collect, payments to check, date changes asked) plus this
+                                     month's charge, profit and dues, "Live now" and "Today".
+  Work orders (list)        SIMPLER  PHP columns nearly the same; filters differ (HTML: Open, New, On site, Approval,
+                                     Completed, All).
+  Work order (one)          SIMPLER  IN PHP: booking in 5 parts (client, site, shutdown, facilities, work list with
+                                     sq.ft), schedule and quotation (day plan, per sq.ft or lump sum, optional
+                                     services, outstation travel, validity), daily progress with photos,
+                                     sub-contract (offer, claims, payments), expenses, profit or loss, history.
+                MISSING in PHP:      12 statuses (PHP has a shorter flow), technician / supervisor / quality
+                                     inspector on the order, live tracking (trip, reached, map), checklist and
+                                     quality check result as in the HTML, before / after photo and video proof,
+                                     completion report, customer's completion code, payment status
+                                     (not paid / customer says paid / paid, with mode), charge accepted mark,
+                                     WhatsApp update button, rate basis "per crew-day".
+  Schedule                  SIMPLER  week grid by team (HTML: by team member, starting today).
+  Service requests          SIMPLER  PHP: add and close. MISSING: Warranty column (under warranty or not), link to the
+                                     job, "Book a visit" that makes the work order.
+  Warranty and AMC          SIMPLER  plans table the same. PHP keeps one list of cover; HTML has AMC contracts
+                                     (requested by the client, Activate) and an automatic installation warranty
+                                     register from completed jobs.
+  Teams and technicians     SIMPLER  same 9 fields. MISSING: technician ID (FXT-001), open jobs, rating, New PIN
+                                     (there is no technician login in PHP).
+  Partner desk              SIMPLER  PHP: add, approve, reject. MISSING: filters, "Approve and create login",
+                                     "Approve as sub-contractor", Call.
+  Fixio settings            SAME     all 15 fields
+  Sub-contractors           SIMPLER  PHP form has 8 fields (firm, contact, mobile, GSTIN, skills, crew, bank, UPI) and
+                                     a table with dues and login. MISSING: email, base city, PAN, separate bank
+                                     name / account / IFSC, note, the per-partner card with its work orders,
+                                     Edit details, Pause, WhatsApp the login ID, 4 summary cards.
+  Project P&L               SIMPLER  PHP has more money columns; MISSING: period filter (this month, 3 months,
+                                     financial year, all), status filter, "Done by" column, summary by who did it.
+  PUBLIC, CLIENT AND FIELD SIDE
+  Public Fixio page         SIMPLER  PHP service.php: text + "Ask for a visit". MISSING: full page, booking without
+                                     login, Track my job (job number + mobile), Become a Fixio partner form.
+  Client: Fixio             SIMPLER  PHP: book (full 5-part form), see the job, schedule and quotation, tick optional
+                                     services, accept or ask for changes, daily progress.
+                MISSING in PHP:      Overview / My jobs / Service requests / Warranty and AMC tabs as in the HTML,
+                                     live status with technician and location, proof photos, approval with rating,
+                                     ask for a new date, cancel before the trip, "something is not right",
+                                     pay by UPI QR and "I have paid" with UTR. The client's Fixio pages are PHP's
+                                     own pages, not the HTML's screens.
+  Technician app            MISSING  today's jobs, start trip, reached, start work, photos, checklist, quality
+                                     check, customer approval code, complete.
+  Fixio partner login       SIMPLER  PHP fxp.php: accept or decline, progress, claims, complete, payments.
+                                     Not compared field by field yet.
+
+==========================================================================================================
+COUNT (25 office screens)
+  SAME     13   (12 company documents + Fixio settings)
+  SIMPLER  12   (3 partner screens + 9 Fixio screens)
+  Outside the office menu: partner login MISSING, technician app MISSING, 4 public / client parts SIMPLER.
+
+SUGGESTED WAY (the way the factory was done)
+  Put the HTML's own Partner and Fixio screens into the PHP pages, saving to MySQL, and keep the present
+  tables (partners, partner_jobs, fx_*), adding the columns they lack.
+  Step 1  Partners office: Registration desk, Partner assignments, Partners.
+  Step 2  Partner login and the full registration form.
+  Step 3  Fixio office: dashboard, work orders, schedule, requests, warranty, teams, desk, sub-contractors, P&L.
+  Step 4  Client Fixio pages and the public Fixio page (booking without login, Track my job).
+  Step 5  Technician app and the Fixio partner login.
+
+==========================================================================================================
+PROGRESS · PHASE 46 (3 Dec 2026) · PARTNERS STEP 1: THE THREE OFFICE SCREENS ARE NOW THE HTML'S OWN
+==========================================================================================================
+  Registration desk         SAME     7 filters, list and detail, the 3 verification ticks, desk notes, message to the
+                                     partner, Approve and activate, Ask for more information, Reject, Save checks,
+                                     Suspend / Reactivate, history. Saved in partners + partner_log.
+  Partner assignments       SAME     6 filters, New assignment (work, partner, client, order, due, fee, title, site,
+                                     instructions), review (Approve / Ask for changes), Mark fee paid, Cancel,
+                                     messages with the partner, Send to the client as B360, timeline.
+                                     Saved in partner_jobs + partner_job_log + partner_job_msgs; the client update
+                                     goes into the order's chat (portal_messages).
+  Partners                  SAME     the HTML's table, Assign work, Profile.
+  STILL DIFFERENT
+  - Partner ID is the PHP number (PN-001), not FL-1001; assignments are PA-…, not FA-….
+  - No partner login yet, so: the activation link and its WhatsApp / email buttons are hidden, and the office has
+    "Mark activated by the office". Accept, upload, QC checklist and submit by the partner come with the login.
+  - Photos, work samples, documents and submitted files: none yet (they come with the login and the full form).
+  - Site measurement is PHP's own form (button "Site measurement form"); its walls show in the Measurements table.
+    The HTML's Room Planner record is not used.
+  - A Delivery QC assignment does not close the order's QC step, as it does in the HTML.
+  - "Register a partner by hand" of the old PHP page is gone; use the Registration form (link in the top bar).
+    The star rating asked at approval in the old PHP page is no longer asked (the HTML has none).
+  - Public registration form: WhatsApp, preferred work location, skills and portfolio link added (no file uploads yet).
+
+==========================================================================================================
+PROGRESS · PHASE 47 (3 Dec 2026) · PARTNERS STEP 2: PARTNER LOGIN AND THE FULL REGISTRATION FORM
+==========================================================================================================
+  Registration form         SAME FIELDS   partner_join.php (PHP page): the HTML's 11 fields, profile photo, work samples,
+                                     resume and documents, the communication rules and the agreement tick.
+  Check my registration     SAME     partner_status.php: reference + mobile; shows the desk's question and opens the
+                                     update form; Activate / Partner login buttons.
+  Partner login             SAME     partner_login.php: Log in (ID or mobile + password) and Activate my account
+                                     (ID + activation code + new password). The activation link from the desk opens
+                                     it filled in. Password is checked on the server; 5 wrong tries lock for 15 min.
+  Partner app               SAME     partner_app.php, the HTML's own screens: Dashboard, Assigned work, Assignment
+                                     history, Fees, Profile, Rules; accept, decline, start; site photos, documents,
+                                     design upload; measurements; QC checklist; submit; messages with B360; timeline.
+  Office side               the Registration desk shows the photo, samples and documents; an assignment shows the
+                                     partner's files, measurements, QC checklist and messages (with an unread count).
+                                     The activation link, Send on WhatsApp and Send by email are back.
+  STILL DIFFERENT
+  - Room Planner record on a site visit or design assignment (HTML v203): NOT included. A visit can be submitted
+    with measurements, photos or documents. B360 designers keep PHP's own Site measurement form.
+  - Partner ID is PN-…, assignments PA-…; a Delivery QC assignment does not close the order's QC step.
+  - Registration, status check and login are PHP pages with the same fields, not the HTML's pop-ups.
+  - A partner's files are kept on the server (uploads/partners), each up to 2 MB.
+
+==========================================================================================================
+PROGRESS · PHASE 48 (3 Dec 2026) · FIXIO STEP 1: NINE OFFICE SCREENS ARE NOW THE HTML'S OWN
+==========================================================================================================
+  Fixio dashboard           SAME     this month's charge, profit and dues; 11 cards; Live now; Today; Network;
+                                     Payments and date changes. Read from MySQL.
+  Work orders (list)        SAME     6 filters, search, the HTML's columns and tags.
+                                     "Open" and "+ New work order" still open the PHP work-order pages.
+  Schedule                  SAME     7 days by team member + "To schedule or assign".
+  Service requests          SAME     table, Book a visit (makes the work order), Resolved.
+  Warranty and AMC          SAME     AMC contracts, AMC plans (edit in the table, add, remove), warranty register.
+  Teams and technicians     SAME     teams, add team; people with ID, open jobs, rating; add person, team, New PIN,
+                                     Deactivate.
+  Partner desk              SAME     filters; Approve and create login, Approve as sub-contractor, Reject.
+  Sub-contractors           SAME     4 cards, the 16-field form, per-partner card with its work orders, Edit details,
+                                     New PIN, WhatsApp the login ID, Pause.
+  Project P&L               SAME     period and status filters, cards, project table, by who did the work, expenses
+                                     by category.
+  Fixio settings            SAME     (PHP page, as before)
+  STILL DIFFERENT
+  - THE WORK ORDER ITSELF (one job: status, technician, supervisor, inspector, live tracking, checklist, proof,
+    completion report, payment status, schedule and quotation, daily progress, sub-contract, expenses) is still
+    the PHP page fx_order_view.php. It is the next step.
+  - Because of that: no technician is set on a job yet, so the Schedule lists every job under
+    "To schedule or assign" and the dashboard says "No technician"; ratings are empty.
+  - A PIN is made on the server and shown once in the top bar (the HTML keeps it on the screen). The technician
+    app is not built yet, so a technician's PIN has no use yet. A sub-contractor's PIN works in fxp_login.php.
+  - Service requests come from the website, the portal or a phone call and are not tied to an earlier job;
+    the Warranty column says Chargeable unless marked.
+  - Three by-hand entries the HTML has no form for are kept on a PHP page (fx_add.php): request by phone,
+    add a warranty or AMC cover, enter a firm that applied.
+  - "Charge to collect" counts a completed job until its full amount is received.
+
+==========================================================================================================
+PROGRESS · PHASE 49 (3 Dec 2026) · FIXIO STEP 2: THE WORK ORDER OPENS ON THE HTML'S OWN SCREEN
+==========================================================================================================
+  NOW ON THE HTML SCREEN, SAVED TO MySQL
+  - Header, step bar, Call, WhatsApp update, Map, Completion report.
+  - Customer and payment: charge and its acceptance; payment (not paid / customer says paid / paid, mode,
+    reference); a new date the customer asked for (Apply / Decline).
+  - Work order form: all 12 statuses (Confirmed and On hold added), charge, visit date, time, team, technician,
+    supervisor, quality inspector, services, note on the timeline; "Mark complete (customer approved by phone)";
+    the customer's completion code.
+  - Booking details: person at the site, city, map link, floor, shutdown, crew facilities, the work lines with
+    sizes and sq.ft (Edit the booking details).
+  - Live tracking, checklist, quality check, customer approval, warranty, timeline, photo and video proof are
+    shown; they stay empty until the technician app and the client pages write to them.
+  - "+ New work order": the HTML's form (services, name, mobile, site, pincode, address, date, time, floor,
+    order, notes). PHP's longer 5-part form is still there as "+ Full booking form".
+  - Because the technician is now set on a job, the Schedule shows jobs by team member.
+  STILL ON THE EARLIER PHP PAGE (button "Open them" on the work order)
+  - Schedule and quotation, daily progress, sub-contract (offer, claims, payments), expenses.
+  STILL DIFFERENT
+  - Marking "Paid" also writes the balance as a receipt in the project's money, so the P&L shows it as received.
+  - 2D / 3D drawings on a work line and CAD files: not stored yet.
+  - "WhatsApp update" tells the customer to track on the Fixio page; that page is not built yet.
+  - The earlier PHP page still has its own status buttons; they are removed when the rest moves over.
+
+==========================================================================================================
+PROGRESS · PHASE 50 (3 Dec 2026) · FIXIO STEP 2b: THE WHOLE WORK ORDER IS ON THE HTML'S OWN SCREEN
+==========================================================================================================
+  NOW ON THE HTML SCREEN, SAVED TO MySQL
+  - Schedule and quotation: start date, working days, Skip Sundays, Make the day plan (date, crew and work for
+    each day), per sq.ft or lump sum, three optional services with notes, outstation travel (km, stay, daily
+    allowance with its own crew), validity, terms; Save draft; Submit / Submit revision; versions kept.
+  - Daily work progress: date, % of the job, crew, work done, issues, plan for tomorrow, photos (kept on the
+    server); the progress bar and the day list.
+  - Sub-contract: give the work (partner, basis, rate x quantity or amount, finish by, scope, note), change the
+    terms, take back, "Checked: close the sub-contract", extra-work claims (Approve / Reject), add an approved
+    extra, payments to the partner (for, mode, reference, note; remove), profit or loss box.
+  - Other expenses: date, category, amount, paid to, note, bill (kept on the server); remove.
+  - The earlier PHP pages fx_order_view.php and fx_quote.php now only send older links to this screen.
+  KEPT FROM PHP (the HTML has no such button)
+  - "Record the acceptance" for a customer who agreed by phone or has no client login.
+  STILL DIFFERENT
+  - The client still accepts on PHP's own client page (next step); it shows the day dates worked out from the
+    start date, not dates edited by hand in the day plan.
+  - Part receipts entered earlier stay in the project's money; the HTML screen itself has only
+    not paid / customer says paid / paid.
+  - 2D / 3D drawings on a work line: not stored yet. Photos on an extra-work claim: not stored.
+
+==========================================================================================================
+PROGRESS · PHASE 51 (3 Dec 2026) · FIXIO STEP 3: THE CLIENT'S FIXIO AND THE PUBLIC FIXIO PAGE
+==========================================================================================================
+  CLIENT · NOW ON THE HTML SCREEN, SAVED TO MySQL
+  - Overview, Book (client details, site location, shutdown, crew facilities, what to install, work lines
+    with room / work / type / W x H x D / quantity and sq.ft), My jobs with the job page (steps, schedule and
+    quotation with optional services, Accept / Ask for changes, accept the charge, ask for a new date, cancel,
+    daily updates with photos, completion code, approve with rating, something is not right, pay with UTR,
+    timeline), Service requests (job, type, text, photos; "under warranty" worked out on the server),
+    Warranty and AMC (plans, Request this plan, My AMC).
+  - The client now sees the day dates exactly as the office set them in the day plan.
+  PUBLIC · PHP PAGE WITH THE HTML'S FIELDS
+  - Book an installation (what to install, name, mobile, site, pincode, address, date, time, floor, notes),
+    Track my job, Become a Fixio partner (name, mobile, city, join as, experience, crew size, skills, about).
+  STILL DIFFERENT
+  - Public page: PHP layout, not the HTML's landing page; the pop-up windows are pages; partner photos / ID
+    not uploaded; "WhatsApp us" after booking not added.
+  - Track my job: wrong tries are limited (8 in 10 minutes per address); the HTML has no limit.
+  - A visitor's job page has no "new date" / "cancel" (the HTML gives these to signed-in clients).
+  - 2D / 3D drawings on a booking work line: still not stored.
+  - The team alert the HTML raises for each client action is not sent (alerts are a later step).
+
+==========================================================================================================
+PROGRESS · PHASE 52 (3 Dec 2026) · FIXIO STEP 4: TECHNICIAN APP AND FIXIO PARTNER APP
+==========================================================================================================
+  NOW ON THE HTML SCREEN, SAVED TO MySQL
+  - Technician app: every screen and button of the HTML.
+  - Fixio partner (sub-contractor) app: every screen and button of the HTML.
+  STILL DIFFERENT
+  - Sign-in is a PHP page (ID + PIN), not the HTML's pop-up; 5 wrong PINs lock the login for 15 minutes.
+  - The completion code is checked on the server and never sent to the technician's phone; after 5 wrong
+    codes the job must be approved by the customer or the office (the HTML has no limit).
+  - The technician does not see charge, quotation or payment lines in "Updates".
+  - The client's timeline shows "Fixio" instead of a staff or partner name.
+  - Before a partner accepts: only the area and pincode are sent (the HTML hides the address on screen only).
+  - A sub-contract is "accepted" until complete; the HTML's in-between word "working" is not stored.
+  - The decline reason replaces B360's note on that offer.
+  - Team alerts raised by these apps in the HTML are not sent yet (alerts are a later step).
+  FIXIO IS NOW COMPLETE on the HTML's screens: office, client, public page (PHP layout), technician, partner.
+
+==========================================================================================================
+PROGRESS · PHASE 53 (4 Dec 2026) · SITE VISIT: STEP 1 AND THE ROOM PLANNER RECORD
+==========================================================================================================
+  NOW ON THE HTML SCREEN, SAVED TO MySQL (partner's app and office review)
+  - Step 1 · Initial site measurement and Step 2 · Room Planner, with the HTML's rules.
+  STILL DIFFERENT
+  - Prices are hidden in the planner during a partner's site visit (the HTML shows its sample rates there).
+  - The client's own sizes from an M2D or drawing request are not shown above Step 1 (no link from an
+    assignment to such a request yet).
+  - The site alerts of Step 1 are not sent to the team (alerts are a later step).
+  - The timeline says "Room Planner record started"; the HTML's line also counts rooms and doors.
+  - The client's request does not get the line "Site visit recorded in the Room Planner".
+  - B360's own designers: PHP measurement page, no Room Planner step.
+
+PHASE 59 (4 Dec 2026)
+  B360's own designers now use the HTML's work app (Step 1 and Room Planner) for their site work.
+

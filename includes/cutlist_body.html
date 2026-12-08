@@ -1,0 +1,198 @@
+<div class="wrap">
+
+  <!-- top bar -->
+  <div class="top">
+    <div class="glyph">▦</div>
+    <h1>Panel Cutlist</h1>
+    <span class="badge g">CUTLIST PRO</span>
+    <span class="badge a">PANEL LIST · ENHANCED</span>
+    <div class="sp"></div>
+    <button class="btn pri" onclick="saveDraft()">✓ Save</button>
+  </div>
+
+  <!-- header card -->
+  <div class="card head-card">
+    <div class="fgrid">
+      <div class="f"><label>Cutlist Title <span class="req">*</span></label><input id="hTitle" maxlength="150" placeholder="e.g. Villa 10 — Bedroom Wardrobe & Loft"></div>
+      <div class="f"><label>Client / Project</label><input id="hClient" maxlength="150"></div>
+      <div class="f"><label>Date</label><input id="hDate" type="date"></div>
+      <div class="f"><label>Prepared By</label><input id="hBy" maxlength="80"></div>
+    </div>
+    <div class="fgrid2">
+      <div class="f"><label>Work Order</label><input id="hWO" maxlength="60"></div>
+      <div class="f"><label>Room / Area</label><input id="hRoom" maxlength="80"></div>
+      <div class="f"><label>Incharge</label><input id="hInch" maxlength="80"></div>
+      <div class="f"><label>Panel list no.</label><input id="hNo" readonly tabindex="-1"></div>
+    </div>
+
+    <hr class="hr">
+    <div class="chiprow" id="matbar">
+      <span class="lbl">Materials in this list</span>
+      <button class="chip add" onclick="togForm('matForm')">＋ Add material</button>
+    </div>
+    <div class="inform" id="matForm">
+      <div class="f"><label>Code</label><input id="mCode" placeholder="auto" style="width:64px"></div>
+      <div class="f"><label>Material Name / Finish <span class="req">*</span></label><input id="mName" placeholder="e.g. Laminate 1 mm / 18mm BWR Plywood" style="width:260px"></div>
+      <div class="f"><label>Thick</label><select id="mThick" style="width:76px"><option>18</option><option>16</option><option>12</option><option>8</option><option>6</option><option>25</option></select></div>
+      <div class="f"><label>Sheet</label><select id="mSheet" style="width:104px"><option value="2440x1220">8 × 4 ft</option><option value="2440x915">8 × 3 ft</option><option value="2135x915">7 × 3 ft</option></select></div>
+      <div class="f"><label>Rate ₹/sqft <span class="req">*</span></label><input id="mRate" inputmode="numeric" placeholder="0" style="width:76px;font-family:var(--mono);text-align:center"></div>
+      <button class="mf-ok" onclick="addMaterial()">Add to List</button>
+      <button class="mf-no" onclick="togForm('matForm',false)">Cancel</button>
+      <div class="err" id="mErr"></div>
+    </div>
+
+    <div class="chiprow" id="tapebar" style="margin-top:10px">
+      <span class="lbl">Edge Tapes</span>
+      <button class="chip add" onclick="togForm('tapeForm')">＋ Add tape</button>
+    </div>
+    <div class="inform" id="tapeForm" style="background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 30%,transparent)">
+      <div class="f"><label>Code</label><input id="tCode" placeholder="auto" style="width:64px"></div>
+      <div class="f"><label>Tape Name / Colour <span class="req">*</span></label><input id="tName" placeholder="e.g. PVC Frosty White" style="width:200px"></div>
+      <div class="f"><label>Swatch</label><input type="color" id="tColor" value="#9AA5AE" style="width:48px;height:33px;padding:2px"></div>
+      <div class="f"><label>Rates ₹/m — 0.5 / 0.8 / 1.3 / 2 <span class="req">*</span></label>
+        <div style="display:flex;gap:5px">
+          <input id="tR05" inputmode="numeric" placeholder="0.5" style="width:52px;font-family:var(--mono);text-align:center">
+          <input id="tR08" inputmode="numeric" placeholder="0.8" style="width:52px;font-family:var(--mono);text-align:center">
+          <input id="tR13" inputmode="numeric" placeholder="1.3" style="width:52px;font-family:var(--mono);text-align:center">
+          <input id="tR2" inputmode="numeric" placeholder="2" style="width:52px;font-family:var(--mono);text-align:center">
+        </div></div>
+      <div class="f"><label>Roll</label><select id="tRoll" style="width:90px"><option value="183">600 ft</option><option value="50">50 m</option><option value="100">100 m</option></select></div>
+      <button class="mf-ok" onclick="addTape()">Add Tape</button>
+      <button class="mf-no" onclick="togForm('tapeForm',false)">Cancel</button>
+      <div class="err" id="tErr"></div>
+    </div>
+
+    <hr class="hr">
+    <div class="cset">
+      <span class="lbl" style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-soft)">Cutting settings</span>
+      <div class="cbox"><label>Blade / kerf</label><input id="sKerf" value="4" inputmode="numeric" onchange="render()"><span class="u">mm</span></div>
+      <div class="cbox"><label>Sheet trim</label><input id="sTrim" value="0" inputmode="numeric" onchange="render()"><span class="u">mm/side</span></div>
+      <div class="cbox"><label>Respect grain</label><button class="switch on" id="sGrain" onclick="this.classList.toggle('on');render()" aria-label="Respect grain"></button></div>
+      <div class="cbox"><label>Gaddi (lipping)</label>
+        <select id="sGMode" onchange="render()"><option value="ded">deduct</option><option value="none">ignore</option></select>
+        <input id="sGmm" value="0" inputmode="numeric" onchange="render()"><span class="u">mm</span></div>
+      <span class="note" id="gNote" style="font-size:11px;color:var(--ink-faint)"></span>
+    </div>
+  </div>
+
+  <!-- dark entry strip -->
+  <div class="strip">
+    <div class="row">
+      <div class="f w-box"><label>Box</label><select id="qBox" onchange="if(this.value==='__new')newBox()"></select></div>
+      <div class="f w-room"><label>Room</label><input id="qRoom" value="Bedroom"></div>
+      <div class="f w-work"><label>List of Work</label><input id="qWork" value="Wardrobe"></div>
+      <div class="f w-name"><label>Panel Name — pick or type new</label><input id="qName" placeholder="e.g. Side Panel" list="pnames"></div>
+      <datalist id="pnames">
+        <option value="Side Panel"><option value="Top Panel"><option value="Bottom Panel"><option value="Fixed Shelf">
+        <option value="Vertical Divider"><option value="Shutter"><option value="Back Panel"><option value="Drawer Facia">
+        <option value="Drawer Side"><option value="Drawer Front"><option value="Drawer Back"><option value="Loft Bottom">
+      </datalist>
+      <div class="f w-dim"><label>H (mm)</label><input class="num" id="qH" inputmode="numeric"></div>
+      <div class="f w-dim"><label>W (mm)</label><input class="num" id="qW" inputmode="numeric"></div>
+      <div class="f w-qty"><label>Qty</label><input class="num" id="qQty" value="1" inputmode="numeric"></div>
+      <div class="f w-mat"><label>Material</label><select id="qMat" onchange="qThk.value=mat(this.value).thick"></select></div>
+      <div class="f w-grain"><label>Grain</label><select id="qGrain"><option value="">No</option><option value="1">Lock ▤</option></select></div>
+      <button class="addbtn" onclick="quickAdd()">＋ Add Panel</button>
+    </div>
+    <button class="more-t" onclick="qsMore.classList.toggle('on')">＋ More details (thickness · Gaddi · groove · edge band · remark)</button>
+    <div class="more" id="qsMore">
+      <div class="f"><label>Thickness</label><input class="num" id="qThk" value="18" style="width:62px"></div>
+      <div class="f"><label>Gaddi</label><input id="qGad" placeholder="e.g. LGR" style="width:76px"></div>
+      <div class="f"><label>Groove</label><select id="qGrv" style="width:66px"><option value="">—</option><option value="G">G</option></select></div>
+      <span class="elbl">T</span><div class="f"><select class="ecombo" id="qeT"></select></div>
+      <span class="elbl">B</span><div class="f"><select class="ecombo" id="qeB"></select></div>
+      <span class="elbl">L</span><div class="f"><select class="ecombo" id="qeL"></select></div>
+      <span class="elbl">R</span><div class="f"><select class="ecombo" id="qeR"></select></div>
+      <div class="f"><label>Remark</label><input id="qRem" placeholder="optional" style="width:170px"></div>
+    </div>
+    <div class="hint">Type and press <kbd>Enter</kbd> to add — edge values stay for the next panel. <b>T/B deduct from Height, L/R from Width</b> · each edge carries thickness · tape code in one field.</div>
+  </div>
+
+  <!-- panel list -->
+  <div class="card plist">
+    <div class="ptool">
+      <h2>Panel List</h2><span class="cnt" id="pCount">0 pcs</span>
+      <div class="seg">
+        <button class="on" id="gmMat" onclick="setGroup('mat')">By material</button>
+        <button id="gmBox" onclick="setGroup('box')">By box</button>
+      </div>
+      <div class="sp"></div>
+      <span class="note">compact rows · tap <b style="color:var(--ink-soft)">⌄</b> or the edge chips for the full edge editor · ★ marks the front edge</span>
+    </div>
+    <div class="tscroll">
+      <table class="pt">
+        <thead><tr>
+          <th style="width:30px">No</th>
+          <th>Panel</th>
+          <th style="width:88px">Material</th>
+          <th style="width:46px">Thk</th>
+          <th style="width:148px">Final H × W</th>
+          <th style="width:52px">Qty</th>
+          <th style="width:56px">Grain</th>
+          <th style="width:56px">Gaddi</th>
+          <th>Edge Band — thk · tape</th>
+          <th style="width:106px">Cutting Size</th>
+          <th style="width:88px"></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty" style="display:none">No panels yet — add the first one from the dark strip above.</div>
+  </div>
+
+  <!-- consumption -->
+  <div class="card cons">
+    <div class="chd"><h2>Edge Tape Consumption</h2><div class="sp"></div><span class="note">10% wastage added · rolls per tape's roll length · rates from master</span></div>
+    <div class="tscroll"><table class="rt" style="min-width:680px"><thead><tr>
+      <th>Tape</th><th style="width:96px">Thickness</th><th style="width:110px">Net</th><th style="width:120px">+ Wastage</th><th style="width:110px">Rolls</th><th style="width:80px">₹/m</th><th style="width:100px">Cost</th>
+    </tr></thead><tbody id="tapeBody"></tbody></table></div>
+  </div>
+</div>
+
+<!-- sticky totals -->
+<div class="sticky"><div class="in">
+  <div class="s"><div class="k">Panels</div><div class="v" id="sPanels">0</div></div>
+  <div class="s"><div class="k">Board Area</div><div class="v" id="sArea">0 <em>sqft</em></div></div>
+  <div class="s"><div class="k">Est. Sheets</div><div class="v" id="sSheets">0</div></div>
+  <div class="s"><div class="k">Edge Band</div><div class="v" id="sBand">0 <em>m</em></div></div>
+  <div class="s"><div class="k">Tape Cost</div><div class="v" id="sTapeC">₹0</div></div>
+  <div class="s"><div class="k">Est. Total</div><div class="v g" id="sTot">₹0</div></div>
+  <div class="sp"></div>
+  <button class="btn" onclick="saveDraft()">Save</button>
+  <button class="btn" onclick="runOpt('labels')">Preview Labels</button>
+  <button class="go" onclick="runOpt()">Optimize Layout →</button>
+</div></div>
+
+<!-- results -->
+<div class="res" id="res">
+  <div class="res-top">
+    <button class="x" onclick="res.classList.remove('on')">✕</button>
+    <h1>Optimisation Results</h1>
+    <span class="badge g" id="resTag">—</span>
+    <div class="sp"></div>
+    <button class="btn" onclick="printTab()">Print / PDF</button>
+    <button class="btn pri" onclick="showTabByName('labels')">Confirm & Generate Labels</button>
+  </div>
+  <div class="res-tabs" id="resTabs">
+    <button class="on" data-t="layouts" onclick="showTab('layouts',this)">Cutting Layouts</button>
+    <button data-t="press" onclick="showTab('press',this)">Pressing List</button>
+    <button data-t="sheets" onclick="showTab('sheets',this)">Sheet Summary</button>
+    <button data-t="offcuts" onclick="showTab('offcuts',this)">Offcuts</button>
+    <button data-t="proc" onclick="showTab('proc',this)">Materials List</button>
+    <button data-t="master" onclick="showTab('master',this)">Material Master</button>
+    <button data-t="cost" onclick="showTab('cost',this)">Costing</button>
+    <button data-t="labels" onclick="showTab('labels',this)">Panel Labels</button>
+  </div>
+  <div class="res-body">
+    <div class="rtab on" id="tab-layouts"></div>
+    <div class="rtab" id="tab-press"></div>
+    <div class="rtab" id="tab-sheets"></div>
+    <div class="rtab" id="tab-offcuts"></div>
+    <div class="rtab" id="tab-proc"></div>
+    <div class="rtab" id="tab-master"></div>
+    <div class="rtab" id="tab-cost"></div>
+    <div class="rtab" id="tab-labels"></div>
+  </div>
+</div>
+
+<div class="pop" id="pop"></div>

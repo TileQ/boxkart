@@ -1,0 +1,161 @@
+B360 · OFFICE (ADMIN) SCREENS · HTML against PHP                      2 Dec 2026, after phase 43
+The HTML admin menu has 77 screens. This list says, for each one, what the PHP software has today.
+
+How to read the status
+  SAME     = the PHP software runs the HTML's own screen, saving in MySQL.
+  PHP      = a PHP screen with this name and purpose exists and opens without errors. It was built in earlier
+             phases from screenshots and the working-flow notes. It has NOT been compared with the HTML screen
+             field by field, so fields, buttons or small rules may be missing.
+  PART     = something exists but a known part of the HTML screen is missing.
+  MISSING  = no PHP screen.
+
+GROUP 1 · DAY TO DAY
+  Dashboard                     PHP      dashboard.php
+  Super admin dashboard         PHP      dashboard_super.php (phase 35): the HTML's layout and sections with MySQL figures; the super admin lands on it.
+                                         Enquiries are not counted (no Enquiries screen yet); unread alerts are not listed
+  Sales dashboard               PHP      sales_dashboard.php
+  Alerts                        PHP      alerts.php
+  Orders                        PHP      orders.php, order_view.php, order_form.php
+  Quotation workflow            PHP      order_flow.php (phase 32): every order between submission and confirmation, by step, with what is next
+  Assisted submission           PART     order_quote.php (phase 32): a Box Units or Room Planner order in a client's name; drawing, M2D and
+                                         cutlist requests in a client's name are not there
+  Quotations                    PART     drawing / M2D / cutlist requests arrive as orders; "Build the quote with Box Units" (phase 32) prices
+                                         them on the same Box Units and Room Planner screens the client uses; it is not the HTML admin's own
+                                         quote screen (rooms list, notes per room, quote document)
+  Material orders               PHP      order_mart.php (phase 34): items, total incl. GST, status, reply to the client; same fields as the HTML.
+                                         No alert to the office when a new order arrives; no payment or invoice for a material order
+  M2D slots                     PHP      m2d_slots.php (phase 33): visits day by day, confirm, move, measured, fee, teams and fees settings;
+                                         the client cannot pay the fee online or move the visit himself
+  Payments                      PHP      order_payments.php
+  Messages                      PHP      messages.php: chats and tickets with reply; the client's attachments download (phase 35)
+
+GROUP 2 · FACTORY   (compared screen by screen on 2 Dec 2026: see FACTORY_COMPARISON.txt)
+  The HTML factory works panel by panel (panels, sheets, runs, offcuts); the PHP factory works box by box.
+  Design check                  SAME     factory.php?tab=dcheck (phase 43): the HTML's own screen, saved through the present records; design_check.php stays as well
+  Production Planning           SAME*    factory.php (phase 36): the HTML's own screen with MySQL orders, Open project, drawings, documents.
+                                         *panel progress waits for scanning (step B); prod_plan.php (dates, priority) stays as well
+  Production                    SAME*    factory.php?tab=sheets (phase 38): the HTML's own sheet-wise cutting screen. *layouts are worked out in the browser, not stored
+  Production Update             SAME     factory.php?tab=prod (phase 37): the HTML's own screen: job card, Scan station, Panel tracking, step by hand,
+                                         documents, Plan a run, Runs, Offcuts (phase 38), Problems (phase 40). prod_update.php stays as well
+  Packing                       SAME     factory.php?tab=oppack (phase 39): the HTML's own screen; packing.php stays as well
+  Supervisor sign-off           SAME     factory.php?tab=psign (phase 39): the HTML's own screen; prod_signoff.php stays as well
+  Job cards                     SAME*    factory.php?tab=jobs (phase 40): the HTML's own screen. *Dispatch, Site inward and Installation tabs wait for step F
+  Labels and scan               SAME     factory.php?tab=trace (phase 40): the HTML's own screen; labels.php stays as well
+  Dispatch                      SAME*    factory.php?tab=dispatch (phase 41): the HTML's own screen, saved through the present load records.
+                                         *balance before loading (PHP rule kept), no factory-counter collection; site-ready confirmation since phase 42
+  Site work                     SAME     factory.php?tab=fit (phase 42): the HTML's own screen, saved through the present site records; site_work.php stays as well
+  Job Work Management           PHP      leads, clients, quotation, order plan, material, payments, reports, master (not compared)
+  Cutlist Pro Panel List        PHP      cutlists.php, cutlist_edit.php (not compared)
+  My site work                  PHP      design_work.php (not compared)
+
+GROUP 3 · PRODUCTS AND PRICES
+  Box builder                   SAME     box_builder.php
+  Cost management               SAME     tab of the builder
+  Unit management               SAME     tab of the builder
+  Box list                      SAME     tab of the builder; also boxes.php (PHP list)
+  Price master                  PHP      box_prices.php
+  Material library              PHP      library.php
+  Material rates                PHP      library_rates.php
+  Stock and purchases           PHP      stock.php
+  Trade tiers                   PHP      trade_tiers.php
+  Standard specifications       PHP      box_specs.php
+
+GROUP 4 · CLIENTS AND SALES
+  Login requests                PHP      login_requests.php
+  Client accounts               PHP      client_accounts.php
+  Customers                     PHP      customers.php
+  Top customers                 PHP      customers_top.php
+  Follow-ups                    PHP      crm_followups.php
+  CRM settings                  PHP      crm_settings.php
+  What clients see              SAME     client_see.php: the HTML's 21 switches, default + per client (phase 44); the client screens obey them
+  Lead management               PHP      leads.php, lead_desk.php
+  Sales management              PHP      11 sales screens (plan, targets, team, category, funnel, live, master, bands, reports, records)
+  Enquiries                     PHP      enquiries.php (phase 43): reference, from, about, message, status, note, as in the HTML; public form enquiry.php (Talk to us)
+
+GROUP 5 · COMPANY DOCUMENTS (12 screens)
+  Quotation management, Create quotation, Invoice management, Create invoice, Quotation templates,
+  Invoice templates, Tax and GST, Payment terms, Discounts, Company details, Document numbering, Reports
+                                SAME     com_quotations.php, com_edit.php, com_invoices.php, com_templates.php, com_tax.php,
+                                         com_terms.php, com_discounts.php, company.php, com_numbering.php, com_reports.php
+
+GROUP 6 · PARTNERS AND FIXIO (13 screens)
+  Registration desk, Partner assignments, Partners
+                                SAME     partner_desk.php, partner_jobs.php, partners.php: the HTML's own screens (phase 46)
+  Fixio dashboard, Work orders, Schedule, Service requests, Warranty and AMC, Teams and technicians,
+  Sub-contractors, Project P&L, Partner desk, Fixio settings
+                                SAME (phase 48, except the work order page itself)
+                                         fixio.php, fx_orders.php, fx_schedule.php, fx_requests.php, fx_warranty.php,
+                                         fx_teams.php, fx_subs.php, fx_pnl.php, fx_partners.php, fx_settings.php
+
+GROUP 7 · SETTINGS
+  Team logins                   PHP      team.php
+  Company details               PHP      company.php
+  Public site                   SAME     public_site.php (phase 44): Material Mart home/login, box prices, Mart rates + home page text
+  Activity                      PHP      activity.php
+  Demo videos                   SAME     demo_videos.php (phase 44): link per module, super admin only; client page How it works and demos
+
+COUNT
+  SAME      4
+  PHP       60   (exist and open; not compared field by field)
+  PART      4
+  MISSING   8    (Super admin dashboard, Assisted submission, Material orders, M2D slots, Production?, Enquiries,
+                  Public site, Demo videos) + the quote builder inside Quotations
+
+ONLY IN PHP (not in the HTML menu)
+  Problems (prod_problems.php), Site survey (survey.php), Price check of studio boxes on the order page.
+
+SUGGESTED ORDER OF WORK
+  1. Day to day: Quotations with the HTML's quote builder, Quotation workflow board, Assisted submission, M2D slots.
+     These are the screens the office needs for what the client pages now send.
+  2. Factory: compare the eleven screens with the HTML one by one, and settle "Production".
+  3. Clients and sales: Enquiries, What clients see for the HTML client pages.
+  4. Settings: Public site, Demo videos, Super admin dashboard, Material orders.
+  5. Company documents, Partners and Fixio: field-by-field comparison.
+
+PROGRESS AFTER PHASE 44 (3 Dec 2026)
+  Done since this comparison was written: Super admin dashboard, Material orders, M2D slots, Enquiries,
+  What clients see, Public site, Demo videos, and the ten factory screens (see FACTORY_COMPARISON.txt).
+  Still open from the list above: Assisted submission, the HTML Quotations screen, and the field-by-field
+  comparison of Company documents, Partners and Fixio.
+
+PROGRESS AFTER PHASE 45 (3 Dec 2026)
+  Company documents, Partners and Fixio compared screen by screen: see PARTNERS_FIXIO_COMPARISON.txt.
+  Company documents: SAME (12 screens). Partners: SIMPLER (3). Fixio: 1 SAME, 9 SIMPLER.
+  Partner login and technician app: MISSING.
+
+PROGRESS AFTER PHASE 46 (3 Dec 2026)
+  Partners: the three office screens are the HTML's own, saved to MySQL. Partner login: still to do.
+
+PROGRESS AFTER PHASE 47 (3 Dec 2026)
+  Partner login, the partner's app and the full registration form are in. Open: the Room Planner record on site visits.
+
+PROGRESS AFTER PHASE 48 (3 Dec 2026)
+  Fixio: nine office screens are the HTML's own, saved to MySQL. Open: the work order page, client and public
+  Fixio pages, technician app.
+
+PROGRESS AFTER PHASE 49 (3 Dec 2026)
+  Fixio work order opens on the HTML's own screen. Open: its schedule and quotation, daily progress,
+  sub-contract and expenses (still the earlier PHP page); client and public Fixio pages; technician app.
+
+PROGRESS AFTER PHASE 50 (3 Dec 2026)
+  Fixio office is complete on the HTML's own screens (11 screens incl. the work order). Open in Fixio: client
+  pages, public page, technician app, partner login compared.
+
+PHASE 51 (3 Dec 2026)
+  The client's Fixio is on the HTML's own screen and the public Fixio page has booking, tracking and partner
+  registration. Open in Fixio: technician app; Fixio partner login compared with the HTML.
+
+PHASE 52 (3 Dec 2026)
+  Fixio technician app and Fixio partner app are on the HTML's own screens. Fixio has no open screen left.
+
+PHASE 53 (4 Dec 2026)
+  Partner assignments: the review shows Step 1 and the Room Planner record; approval adds the rooms to the client.
+
+PHASE 54 (4 Dec 2026)
+  Assisted submission           DONE     assist.php starts an assisted session on the client's own pages (the HTML's way): bar, blocks,
+                                         "Prepared by B360" mark, activity log. PHP page with the HTML's fields.
+  Still open: the HTML Quotations screen (quote builder for drawing, M2D and cutlist requests).
+
+PHASE 55 (4 Dec 2026)
+  Quotations                    PART     quotations.php: the HTML's tabs, filters, list and detail on PHP's own steps. Missing: the automatic
+                                         box estimate from the areas, the send preview and the message box inside the panel.

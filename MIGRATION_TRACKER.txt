@@ -1,0 +1,375 @@
+B360 · HTML to PHP + MySQL · MIGRATION TRACKER            (updated 3 Dec 2026, after phase 50)
+The HTML file is the master. Status words: DONE = works and data is in MySQL, tested. PART = works but something below is missing. NOT = not built.
+
+MODULE | HTML FEATURE | PHP STATUS | DATABASE / API | MISSING | TESTED | FINAL
+-------+--------------+------------+----------------+---------+--------+------
+Login and roles | team login, roles | DONE | users, roles | - | yes | DONE
+Client access | request a login, approve, client login | DONE | login_requests, jw_clients | - | yes | DONE
+Box Units page (client) | cards, sizes, fronts, Minifix, specification, handle, shutter design, note, price build-up, 2D/3D/Open/360, search, units, Tamil | DONE (the HTML's own page) | boxes, cost_rates, box_tiers, settings via portal_unit_data.php | trade discount on the cards | compared with the HTML: 183 cards same, 7,500 of 7,503 prices same | PART
+Available boxes | list from the catalogue | DONE | boxes (status, name, text, size limits, model_json) | category change of a built-in box | hide, rename, limit, price % tested | DONE
+Box Studio | full studio for one box | DONE | order_lines.cfg_json / spec_json | - | yes | DONE
+Project specification | 16 lines for the quote | DONE on the Box Units page | portal_quotes.spec_json (one specification per quote) | - | opened and saved | DONE
+Quotes in progress | several quotes, lines, pincode, name | DONE | portal_quotes, portal_quote_lines (size, fronts, Minifix, qty, note in columns; the rest of a line as a snapshot) | - | leave and return tested | DONE
+Saved specifications (library) | saved specifications of the client | DONE | portal_specs | - | stored and loaded | DONE
+Checkout | the HTML's checkout: company, GSTIN, billing address, contact, mobile, site address, pincode, needed-by date, PO, payment terms, notes, box fitting; delivery by km; CGST/SGST or IGST | DONE (the HTML's own checkout) | orders (po_no, site_pincode, delivery_amount, gst_intra, cgst, sgst, igst, bill_address, bill_gstin, contact_name, contact_phone, pay_terms, spec_name), order_lines | - | yes, every field checked in MySQL | DONE
+Quotation steps 1 to 6 | submit, B360 review, estimation, revision or acceptance, quotation, client approval, advance due | DONE | orders (qf_state, est_no, est_rev, est_valid, est_amount, qt_no, qt_valid, client_ok_at), order_revisions, order_logs | messages to WhatsApp / chat at each step | full round tested through the HTML's own Track Orders buttons | DONE
+Track Orders (client) | the HTML's screen: order list with filters, 10-step bar, next-step box, estimation and quotation documents, order summary, history | DONE for orders sent from Box Units (the HTML's own screen) | orders.engine_json (what was submitted) + live state from orders, order_revisions, order_logs, order_payments, order_changes | orders made by the office or before phase 25 show only on the PHP order list | yes | PART
+Chat (client and office) | a thread per order and a general thread; "Message B360 about this order" | DONE (the HTML's own Chat page; office answers in Orders > Messages) | portal_threads, portal_messages | file attachments; WhatsApp message at each step; the reply reaches the open page by a check every 40 seconds (not tested) | client message, office reply, client sees it | PART
+Support tickets (client and office) | raise a ticket with category, order, subject, priority; replies; resolved / reopen | DONE (the HTML's own Support page; office answers in Orders > Messages) | portal_threads (ticket_no TKT-0001, cat, prio, status), portal_messages | file attachments | raised, answered, resolved | PART
+Invoices page (client) | proforma invoice at confirmation, GST tax invoice at dispatch; view | PART (the HTML's own page and document) | orders.pi_no (PI/2026-27/0001), orders.inv_no | the tax invoice number was not tested (no dispatched order in the test); the office order page does not show these numbers yet | proforma listed with the right total | PART
+Team logins (client firm) | add a person with a role, login ID and temporary password, new password, turn off / on, change role; roles super admin, admin, designer, site engineer, viewer | DONE (the HTML's own Team page) | client_members; login in portal_login.php; role checked on every client action | a site engineer's browser still receives the amounts (the HTML masks them on screen); viewer is read-only by server rule | added, signed in, forced password change, blocked action, turned off | DONE
+Pay window (client) | UPI QR, bank transfer, card; payment reference; reported payment waits for B360 to check | DONE (the HTML's own window) | order_payments (To check), settings company_upi / company_bank / company_ifsc | card and netbanking gateway (not in the HTML either) | reported payment saved and shown after reload | DONE
+Cancel request (client) | Ask B360 to cancel, before cutting | DONE | orders.cancel_req_at, order_logs; the office sees it on the order page | - | yes | DONE
+Change request (client) | new sizes or quantities per line, note; B360 agrees or declines; withdraw | DONE | order_changes; office answer on the order page changes order_lines and the total | the new total the client sees is at list prices, before the trade discount | asked, agreed (lines and total changed), withdrawn | DONE
+Payments page (client) | due now, paid to date, to pay, receipts | DONE (the HTML's own page) | order_payments | account statement document not checked | page opened with the right figures | PART
+Quotations page (client) | quotes by the way of ordering | PART (the HTML's own page: Box Units, Room Planner, Drawing Upload, M2D) | portal_quotes, orders | - | drawing, M2D and cutlist requests listed with their steps | DONE
+Orders after approval | payment, design check, production, dispatch, delivery | PART: works box by box in PHP | orders, order_payments, order_pieces, order_loads, order_problems | compared on 2 Dec (FACTORY_COMPARISON.txt): the HTML works panel by panel; panels, sheets, runs, offcuts, job cards, material allocation and most documents are missing | tested when built, as a box-level flow | PART
+Factory screens (10 HTML tabs) | Design check, Production Planning, Production, Production Update, Packing, Supervisor sign-off, Job cards, Labels and scan, Dispatch, Site work | 69 features compared: 9 same purpose, 22 simpler, 37 missing, 1 different rule | no tables for panels, sheets, runs, scans, offcuts, allocation | see FACTORY_COMPARISON.txt, steps A to F | comparison by script on both sides; HTML buttons not clicked one by one | NOT (2 screens missing) / PART (8 screens)
+Factory step A · Production Planning | project list, filters, Open project, box cards, drawings, Design files, Box details, Material list, Box packing list | DONE (the HTML's own screen, factory.php) | prod_jobs, prod_panels (one row per panel); orders from MySQL | scanning and progress (step B); runs and sheets (C); packing (D); job card fields (E); orders made before the Box Units screens | list, open project, 5 documents, drawings, panels stored once, production login opens it, designer login refused | PART
+Factory step B · scanning | Production Update list and job card, Scan station, Panel tracking, step by hand with a reason, production documents | DONE (the HTML's own screen, factory.php?tab=prod) | prod_scans (one row per scan); box progress carried to order_pieces; order moves to sign-off when every panel is packed | Plan a run, Runs, Offcuts (step C); Problems and Report a problem; Loading station (step F) | one order scanned through all 6 stations (174 scans) to sign-off; reload keeps progress; repeated, wrong and nonsense labels refused; step by hand; production login | PART
+Factory step C · runs, sheets, offcuts | Plan a run with the combined optimiser, release a run, Runs, Production (sheet-wise cutting, sheet scan), Offcuts with Discard | DONE (the HTML's own screens) | prod_runs, prod_run_orders, prod_offcuts, prod_part_sizes; sheet scans in prod_scans | sheet layouts are not stored (worked out in the browser each time); Set costing closed; removing an order from a run; Problems | run of 2 orders released (14 sheets, 28 offcuts) and read back after reload by another login; sheet scan recorded 10 panels with the machine; offcut discarded | PART
+Factory step D · packing and sign-off | Packing by panel into each box, Mark packing completed, box label, Supervisor sign-off with auto status and three ticks | DONE (the HTML's own screens) | prod_box_done; packed scans in prod_scans; orders.signoff_by / signoff_at | hardware and excess packages (need the job card, step E) | order of 4 boxes packed panel by panel, wrong-box and wrong-project panels refused, early completion refused, sign-off moved it to Ready to dispatch, reload keeps all | DONE
+Factory step E · job cards, allocation, labels, problems | Job cards (15 steps, 13 tabs), inward and handover, material allocation and issue, excess pieces, Labels and scan, Problems (recut, hold, answer) | DONE (the HTML's own screens) | prod_jobs, prod_job_log, prod_alloc, prod_alloc_scans, prod_excess, prod_issues, prod_issue_log | job card tabs Dispatch, Site inward, Installation (step F); alerts | inward saved and read back; 12 sheets allocated; sheet issued once; excess piece; hold blocks scans on screen and on the server, answer releases; recut made; roles as in the HTML | PART
+Factory step F1 · Dispatch | orders to load, per-package choice, missing package to the factory, vehicle and driver, part loads, Loads table, delivery challan | DONE (the HTML's own screen), balance rule of PHP kept | order_loads, order_pieces.load_id, orders.stage, prod_scans (loaded, dispatched), prod_issues (short) | site-ready confirmation by the client; collection at the factory; Loading scan station; replacements; Site work on the HTML screen (F2) | unpaid order refused; form checks; part load of 2 with 1 left and 1 missing; missing found; second load moved the order to Dispatched; present pages show the same | PART
+Factory step F2 · Site work, site ready | receive a load per package, damaged or short to a replacement (factory → dispatch → site), delivered, boxes fixed, fitting documents; the client's site-ready form; job card site marks | DONE (the HTML's own screens) | order_pieces, order_loads, orders (eleven site_* columns), prod_scans (received, fixed), prod_issues (repl), prod_panel_site | collection at the factory; Loading scan station; alerts | two loads received with one damaged, replacement made, sent and received, order delivered, all boxes fixed; client confirmed site ready and read it back | DONE (job card site tabs and a fitter login not tested)
+Factory · Design check | orders waiting, every box with SKU, size, room, HSN, rate; Quotation; Drawings and design; automatic checks; six ticks; release; query | DONE (the HTML's own screen, factory.php?tab=dcheck) | orders.design_checks, design_query, design_by, design_at, stage | answering a query stays on the order page | query sent, release refused without ticks and while a query is open, released to production with pieces and job card, drawings open | DONE (Quotation button not tested: the test order had no quotation)
+Enquiries | public Talk to us form (name, mobile, email, city, about, message); office list with status and note; CSV | DONE (PHP: enquiry.php, enquiries.php) | enquiries | WhatsApp or email to the team on a new enquiry | form checks, 3 a day per mobile, saved, status and note, filter, CSV, dashboard counts | DONE
+Office · Build the quote with Box Units | B360 prices a request or changes an order under review | DONE (the HTML's Box Units and Room Planner screens, with the real rates) | order_lines (cfg_json, spec_json, price already checked) via order_action.php quote_lines | the HTML admin's own quote screen for a request | request priced and estimation sent; lines of an order reopened | PART
+Office · New order with Box Units (assisted submission) | place an order in a client's name | PART | orders (source office, qf_state review), order_lines | requests (drawing, M2D, cutlist) in a client's name; such an order is not on the client's HTML Track Orders screen | new order created for a client | PART
+Office · Quotation workflow board | all orders by step | DONE (PHP screen order_flow.php) | orders | - | opened with the right counts | DONE
+Office price check | (not in the HTML) | DONE | order_check.php | - | yes | DONE
+Box rates and recalculation | costing sheet and rate card | DONE | cost_rates, box_prices | rates of builder boxes (frames, fixings, special work) are still fixed in the engine | yes: 17,608 prices incl. builder boxes | PART
+Price master | % for all, per level, per box | DONE | settings, box_tiers, boxes.price_adj | - | per-box % tested on the client page | DONE
+Box builder · Box design and Box list | the HTML's builder: listing, construction, fronts, sizes and limits, client view, factory check, documents | DONE (the HTML's own builder, box_builder.php) | boxes (+ model_id, model_json), box_prices, assets/boxpics, activity log via box_action.php catalog_sync / pics | designer login and the approve step (super admin saves directly) | create, edit, remove, built-in edit and reset tested; new box seen on client and public pages | DONE
+Box builder · notes and photos of a box | notes for design / production / installation, photos | DONE | engine_store (JSON per key) | proper tables | note tested; photo upload not tested | PART
+Box builder · Cost management tab | cost build-up, monthly overheads, material and unit rate cards | DONE (the HTML's own tab) | costing sheet -> cost_rates; overheads and split -> engine_store (b360-cm-v1); unit rates -> engine_store (b360-unit-rates-v1) | proper tables for overheads and unit rates; a rate added in the builder that has no row in cost_rates is not stored | unit rate, overhead figure and costing rate changed and checked in MySQL; client price followed and matched the office price | PART
+Box builder · Unit management tab | interior work units: list, design, cost, approve | DONE (the HTML's own tab; saves like every builder box) | boxes.model_json | - | tab opened with the 13 units; creating a new unit not clicked | PART
+Specifications page | saved specifications: new from a preset, edit, duplicate, delete, compare the presets, use for the quote | DONE (the HTML's own page) | portal_specs, portal_quotes.spec_json | - | page opened; duplicate saved in MySQL; edit, delete and compare not clicked | DONE
+Room Planner (client) | start a room from a shape, size, walls, doors and windows, suggested layout, boxes per wall in three layers, fillers, Plan / Wall 2D / 3D / shutters open, room sheet, add the room to the quote | DONE (the HTML's own planner) | portal_rooms (name, type, sizes, walls, box count in columns; the walls with their boxes as the room's record), portal_quotes / portal_quote_lines | AR view, room sheet, duplicate / order rooms, drag and resize of boxes not clicked | room started, layout used (8 boxes), added to the quote (11 lines), reloaded from MySQL, ordered through the checkout, office price check | PART
+New Project (client) | five steps: project, rooms, specification, how to order, review; creates the project, its quote and its rooms | DONE (the HTML's own wizard) | portal_projects, portal_rooms, portal_quotes | the paths Send your cutlist, Send drawings and Ask B360 to measure lead to pages not connected yet; the HTML dashboard that lists projects is not used (PHP dashboard) | project created with 5 rooms and a quote, all in MySQL | PART
+Drawing Upload (client) | project name, pincode, needed-by date, specification, areas with sizes, notes, files; then the quotation steps | DONE (the HTML's own page) | orders (channel drawing, qf_state, engine_json = what was sent), order_files (the real files in uploads/orders), order_logs | B360's priced quote is entered by the office on the PHP order form, not built box by box inside the HTML admin; estimation and quotation documents are not shown for a request; after approval the order is followed on the PHP order page | sent with a PDF; office estimation; client accept; quotation; client approve; open the order | PART
+M2D booking and slots (client) | project, site, contact, rooms and what to measure, visit day and time from the free slots, readiness, budget, notes; M2D Slots page with the visit steps | DONE (the HTML's own pages) | orders (channel m2d, visit_at, visit_state, visit_by, visit_fee, visit_fee_paid_at, visit_done_at, engine_json); free times count every client's bookings; a full time is refused by the server | paying the visit fee online; the client moving the visit himself | new booking saved with time and fee; confirmed, moved, measured by the office and seen by the client; full time refused by the server; client cancel saved | PART
+Office · M2D slots | visits by day, confirm, move, measured, fee, teams and fee settings | DONE (PHP screen m2d_slots.php) | orders, settings (m2d_teams, m2d_visit_hours, m2d_fee1..3) | calendar view of the HTML admin; blocking a day | every action tested | DONE
+Material Mart (client) | all materials and one page per type, list and cards view, thickness or option, colour, qty, rate, My material list, delivery note, Send order request, My material orders | DONE (the HTML's own pages; open only when "Material Mart for clients" is on) | lib_items, lib_item_options (catalogue, selling rate only), mart_cart, mart_orders, mart_order_lines; rates read again on the server | paying for a material order; invoice; item photos (drawings are shown) | add, reload keeps the list, send, reply seen, typed price ignored, other clients see nothing | DONE
+Office · Material orders | order, client, items, total, status, reply | DONE (PHP screen order_mart.php) | mart_orders, mart_order_lines | alert on a new order; payment and invoice | save tested, client sees it | DONE
+Office · Super admin dashboard | billed against the sales master target, orders, payments due, leads, pipeline, pace bars, enquiry-to-payment funnel, needs attention, six operation tiles, six-month trend | DONE (PHP screen dashboard_super.php, the HTML's layout) | orders, order_payments, sales_masters, jw_leads, login_requests, fx_*, partners, partner_jobs, mart_orders | enquiries in the funnel; unread alerts in Needs attention | figures checked against SQL; all 14 links open | DONE
+Chat and ticket attachments | client attaches files to a chat message or ticket; office and client download them | DONE | portal_message_files, files in uploads/orders under random names | office attaching a file to its reply (the HTML office reply has none either); picture thumbnails | chat message with a PDF: saved, reload, download by client and office, wrong type refused, signed-out and other clients refused; new ticket with a PDF saved | DONE
+Cutlist Pro (client) | panel list: title block, boards, panels with sizes, quantity, grain and edge bands, import from a quote, a room, a file or pasted rows, kerf and trim, delivery or pickup, send to B360; then the quotation steps | PART (the HTML's own page) | portal_cutlists (the list being worked on), orders (channel cutlist, engine_json = the list that was sent), order_logs; the office sees the panels on the order page and downloads them as CSV | B360's cutting plan, sheet count and quotation built inside the HTML admin (the office prices on the PHP order form); cutting plan and label documents for the client; the steps for a cutlist request were not re-run (same code as a drawing request) | list sent (101 panels, 4 boards), listed on Quotations with its steps, office table and CSV, own list saved and reloaded | PART
+Client payments, invoices list, chat, support, firm and team, New Project | as in the HTML | NOT (invoice view only) | - | all | - | NOT
+Office modules (leads, CRM, sales, production, dispatch, Fixio, partners, documents) | admin screens | built in earlier phases | their tables | not yet compared with the HTML admin screens one by one | pages open; functions tested when built | PART
+
+STILL NOT IN PROPER TABLES
+- project specification of a quote and saved specifications: one JSON text each, in portal_quotes.spec_json and portal_specs.spec_json
+- options and specification of a studio box: order_lines.cfg_json, spec_json (JSON snapshot of what was ordered)
+- definition of a builder-made box: boxes.model_json (JSON)
+- cart: no longer used by the Box Units page (the quote goes straight to an order); only the simple page still keeps a cart in the session
+- shapes, option lists and drawing code of the 170 built-in boxes: inside assets/engine/engine.html
+- browser storage: only a working copy of rates and of the page state; MySQL is the source
+- notes and photos of a box from the Box builder: engine_store (JSON per key)
+- what the Box builder changed on a built-in box (its lists of standard sizes): boxes.model_json
+
+KNOWN POINT TO FIX
+- The client's browser receives selling rates, and also one number: overhead and margin multiplied together (for example 1.265).
+  It is not shown on any screen, but a technical person could read it from the page data. The two separate percentages are not sent.
+
+
+PHASE 44 · WHAT CLIENTS SEE, PUBLIC SITE, DEMO VIDEOS (3 Dec 2026)
+- What clients see: COMPLETED. 21 switches in 4 groups as in the HTML; default in settings (the 7 older switches
+  are reused, nothing was reset), change for one client in table client_vis (client_id, vkey, shown).
+  Tested in a browser: default saved, one client changed, that client's screens hide/show accordingly.
+- Public site: COMPLETED. Same four switches as the HTML plus the home page headline and introduction.
+- Demo videos: COMPLETED. One link per module in settings (demo_box … demo_pay); the client page
+  "How it works and demos" (portal_units.php?pg=howto) receives them.
+- PARTLY: the six document switches hide the buttons on the client screens; only the tax invoice page also
+  refuses a typed address. "How it works and demos" still lists a module that is hidden for that client.
+- NOT TESTED: playing a real YouTube/Vimeo video (no internet in the test machine); every one of the 21
+  switches one by one (tested: 360 view, price build-up, Room Planner, tax invoices, and the two default-hidden).
+
+
+PHASE 45 · COMPANY DOCUMENTS, PARTNERS AND FIXIO COMPARED (3 Dec 2026, no SQL)
+- Company documents (12 screens): COMPLETED, same fields, columns and actions as the HTML (list layout differs).
+  One fix: "Project or order" on Create quotation / invoice now offers the orders to pick.
+  Not compared: the printed PDF line by line.
+- Partner network: PARTIALLY COMPLETED (simpler than the HTML). Partner login: NOT COMPLETED.
+- Fixio: PARTIALLY COMPLETED (settings same; 9 office screens simpler). Technician app: NOT COMPLETED.
+- Full list of what is missing: PARTNERS_FIXIO_COMPARISON.txt.
+
+
+PHASE 46 · PARTNERS STEP 1: OFFICE SCREENS ON THE HTML (3 Dec 2026, phase46.sql)
+- Registration desk, Partner assignments, Partners: COMPLETED on the HTML's own screens (engine bridge B360Partners).
+  Tables: partners (+13 columns), partner_jobs (+6 columns, brief 2000), new partner_log, partner_job_log,
+  partner_job_msgs. No JSON columns. Old records keep working (statuses mapped: open=assigned, review=submitted,
+  done=approved; new: accepted, changes).
+- Tested in a browser: checks, approve (code made by the server), info, reject, suspend, reactivate, office
+  activation, new assignment from an order, ask for changes, designer resubmits, approve, message, client update
+  in the order chat, cancel, fee paid, Partners table, Profile, empty database, a designer login refused.
+- PARTLY: no partner login (step 2), so no partner-side accept / upload / QC checklist; no files.
+- NOT TESTED: an "admin" (not super admin) login on these screens; the WhatsApp prompts after a decision.
+
+
+PHASE 47 · PARTNERS STEP 2: PARTNER LOGIN, FULL REGISTRATION (3 Dec 2026, phase47.sql)
+- Partner login and activation: COMPLETED (server-side password, lock after wrong tries, idle sign-out).
+- Partner app on the HTML's own screens (engine bridge B360PartnerApp): COMPLETED except the Room Planner record.
+- Registration form with uploads, Check my registration, update when the desk asks: COMPLETED (PHP pages).
+- Tables: partners (+6 columns), partner_jobs (+qc_rem), new partner_files, partner_job_meas, partner_job_qc.
+  Files on disk in uploads/partners (random names, served only through partner_file.php). No JSON columns.
+- Privacy: a partner receives only their own record and assignments; no client phone, email, price or desk note.
+  Tested: another partner's assignment refused; files refused when not signed in.
+- Tested in a browser: register with 3 files, wrong/right status check, desk asks, partner updates (a .exe refused),
+  approve, link, wrong code, weak password, activate, login by mobile, accept, start, upload, checklist, message,
+  submit rules, measurement, office review with files and checklist, changes, resubmit, approve, fee, sign out,
+  lock after 6 wrong passwords.
+- NOT COMPLETED: Room Planner record for site visits (HTML v203).
+- NOT TESTED: one partner opening another partner's file with a real second partner's file (the rule is in the
+  code; no second partner had files); Decline; design upload; password reset (there is none: the office re-approves).
+
+
+PHASE 48 · FIXIO STEP 1: OFFICE SCREENS ON THE HTML (3 Dec 2026, phase48.sql)
+- Dashboard, Work orders list, Schedule, Service requests, Warranty and AMC, Teams and technicians, Partner desk,
+  Sub-contractors, Project P&L: COMPLETED on the HTML's own screens (engine bridge B360Fixio), reading the
+  present fx_* tables. Saves go through fx_engine_action.php. No JSON columns; 21 columns added to 6 tables.
+- Tested in a browser with the database checked after each: add team, add person (refused when empty), team
+  select, deactivate, new PIN, partner approve / approve as sub-contractor / reject, sub-contractor add (wrong
+  GSTIN refused, typed values kept), edit, pause, PIN, plan add / edit / remove, AMC visit, request by phone,
+  book a visit, resolved, open and new work order, P&L filters, empty database, production login refused.
+- NOT COMPLETED: the work order page on the HTML screen (still fx_order_view.php); client Fixio pages; public
+  Fixio page; technician app; Fixio partner login compared.
+- NOT TESTED: AMC "Activate" and price (no requested contract exists until the client pages are done);
+  an "admin" (not super admin) login.
+
+
+PHASE 49 · FIXIO STEP 2: WORK ORDER ON THE HTML SCREEN (3 Dec 2026, phase49.sql)
+- Work order: header, payment, new-date request, work order form, booking details, completion, report, new work
+  order: COMPLETED on the HTML's own screen. 20 columns added to fx_orders; work lines stay in fx_works.
+- PARTLY: schedule and quotation, daily progress, sub-contract and expenses are still on fx_order_view.php
+  (linked from the work order). Files on work lines not stored.
+- Tested in a browser with the database checked: form save (charge, date, time, team, technician, inspector,
+  note), status, payment (receipt written), booking details (work lines, sq.ft), mark complete (warranty
+  starts), completion report opens, reload keeps the work order open, new work order (refused when empty),
+  edit right after creating, first work order on an empty database.
+- NOT TESTED: Apply / Decline a new date (no client page asks for one yet); Confirmed and On hold on the
+  earlier PHP page's own buttons; an "admin" login.
+
+
+PHASE 50 · FIXIO STEP 2b: WHOLE WORK ORDER ON THE HTML SCREEN (3 Dec 2026, phase50.sql)
+- Schedule and quotation, daily progress, sub-contract, expenses: COMPLETED on the HTML's own screen.
+  New table fx_quote_days (the day plan); columns added to fx_quotes, fx_sub_jobs, fx_money, fx_files.
+  fx_order_view.php and fx_quote.php retired (they redirect); includes/fx_order_more.php removed.
+- Tested in a browser with the database checked: draft, submit (refused when incomplete), acceptance by phone,
+  revision v2, day update (refused without a photo; photo stored and shown from the server), offer to a
+  sub-contractor, approved extra, payment larger than due refused, payment, payment removed, expense with a
+  bill, close the sub-contract, reload shows everything from the database, a plain save adds no rows, an older
+  order saved without touching its quotation, old addresses redirect, PHP client page still opens.
+- NOT TESTED: Approve / Reject a claim made by the partner; Take back from the partner; Change the terms;
+  the Fixio partner logging in to accept an offer made on this screen; the client accepting a quotation made
+  on this screen (PHP client page).
+- Overall estimate after this phase: about 87% done, 13% left (see README).
+
+
+PHASE 51 · FIXIO STEP 3: CLIENT FIXIO AND THE PUBLIC FIXIO PAGE (3 Dec 2026, phase51.sql)
+- Client Fixio (Overview, Book, My jobs, Service requests, Warranty and AMC): COMPLETED on the HTML's own
+  screen inside the client page (portal_units.php?pg=fixio), saved to MySQL by portal_fx_action.php.
+  The older PHP pages portal_fixio.php, portal_fixio_book.php and portal_fx.php only redirect; their save
+  code in portal_action.php is removed (no second path).
+- Only the client's own jobs, requests and AMC are sent to the browser. Sub-contract, expenses, receipts,
+  partner payments and timeline lines about them stay on the server (fx_logs.internal).
+- Public Fixio page (service.php): COMPLETED as PHP pages with the HTML's fields and rules: book without a
+  login (a work order, source "site"), Track my job (job number + mobile; accept the charge, approve with a
+  rating, ask for a fix), Become a Fixio partner. PARTLY: it is a PHP page, not the HTML's long landing page
+  (price list "from", segments, FAQ blocks are not copied); partner photos / ID are not uploaded.
+- Tested in a browser with the database checked: booking (5-part form, work line, sq.ft), new date asked,
+  accept the charge, "I have paid" with UTR, ask for a fix, approve with rating (warranty starts), service
+  request with a photo (stored, shown from the server, office sees it under warranty), AMC request (office
+  sees "Requested"), ask for changes to a quotation, accept a quotation with an optional service (amount equals
+  the engine's figure), cancel; another client's job refused for 6 actions and its file gives 404; no cost
+  data in the browser. Public: empty form refused, booking, wrong mobile refused, 8 wrong tries then blocked,
+  internal line hidden, accept, fix, approve, partner registration (refused when empty).
+- NOT TESTED: the firm's team logins (designer / site / viewer) on the Fixio page; office Apply / Decline of
+  the new date and AMC Activate on a request made here; phone screen; cancel reason other than the first.
+
+
+PHASE 52 · FIXIO STEP 4: TECHNICIAN APP AND FIXIO PARTNER APP (3 Dec 2026, phase52.sql)
+- Technician app (Today, All open, Completed, Profile, job page): COMPLETED on the HTML's own screen (fxt.php),
+  sign-in with technician ID + PIN (fxt_login.php), saved to MySQL by fxt_action.php. Start the trip / reached
+  / share location (kept in fx_track), start the work, checklist, before / after photos and video, today's
+  update, send for quality check, quality check (pass / rework), complete with the customer's code.
+- Fixio partner (sub-contractor) app (Home, Offers, In hand, Completed, Payments, Profile, job page): COMPLETED
+  on the HTML's own screen (fxp.php), saved by fxp_action.php. The earlier PHP partner page is replaced.
+- Office and client now see what the technician did: proof photos, location, checklist, quality check result.
+  Photo and video proof can also be added in the office (it was not saved before).
+- Scope: a technician gets only the jobs they are on, without charge, payment, cost or the completion code;
+  a partner firm gets only its own work, without the client charge, and the address only after accepting.
+- Tested in a browser (phone size) with the database checked. Technician: wrong PIN refused, sign-in, trip with
+  location, reached, start work, send refused without photos / checklist, checklist kept, before and after
+  photos, a wrong file as video refused, day update, send for quality check, inspector pass refused without
+  ticks, pass, wrong code counted, right code completes (warranty starts), another job refused for 4 actions,
+  another job's file 404. Partner: sign-in, offer without address, accept (address appears), complete refused
+  without a day update, day update refused without a photo, day update, claim with a photo, complete, decline
+  with a reason, payments totals, profile (bad IFSC refused), another firm's work refused for 5 actions.
+  Office: sees proof, location, quality check, the partner's update; proof upload saved; partner's claim approved.
+- NOT TESTED: lock after 5 wrong PINs and after 5 wrong completion codes; a supervisor login; a real video
+  file; "Send back for rework"; location on a real phone (needs https on the server); the PIN the office makes
+  on the Teams screen used to sign in here (the test PIN was set in the database); Reject a claim.
+
+
+PHASE 53 · SITE VISIT ON THE HTML'S OWN FORM: STEP 1 AND THE ROOM PLANNER RECORD (4 Dec 2026, phase53.sql)
+- Step 1 · Initial site measurement (site conditions; rooms with details, condition, walls A to D, doors and
+  windows, service points, list of work): COMPLETED for partners on the HTML's own form inside the partner's
+  app. Kept in site_surveys and survey_rooms (the tables the B360 designer's page already uses) plus three new
+  tables for the lists: survey_openings, survey_points, survey_works.
+- Step 2 · Room Planner record: COMPLETED for partners. The planner opens with one room per Step 1 room (size,
+  walls with units, doors and windows), saves to the assignment as the partner works (partner_job_rooms), and
+  returns to the assignment. Submitting a site visit or design job needs the record; its rooms fill the
+  measurement table.
+- Office review: COMPLETED. Shows Step 1, the Room Planner record and "View in the Room Planner" (read only).
+  Approval adds the rooms to the client's own Room Planner, once.
+- PARTLY: B360's own designers still use the PHP measurement page (survey.php), which has Step 1 but no
+  Room Planner step. Their Step 1 now shows in the office review too.
+- FIXED on the way: a designer's wall lengths were shown wrongly in the office review (3100 read as 31).
+- Tested in a browser with the database checked: submit refused before the record; empty Step 1 refused;
+  Step 1 saved (site, room, door, work); planner built from it (4200 x 3100 x 2850, 2 walls, door at 300);
+  edit and a second room saved while working; a blocked action; back to the assignment; kept after reload;
+  submit (measurement lines made from the rooms); another partner's assignment refused; office review, read
+  only view (edit blocked, nothing changed), approve (2 rooms added to the client, kept after the client
+  saves); the client's planner shows them.
+- NOT TESTED: putting boxes on a wall during a site visit; "Ask for changes" then reopening the planner;
+  service points; a design or inspection type job; phone screen.
+
+
+PHASE 54 · ASSISTED SUBMISSION (4 Dec 2026, phase54.sql)
+- Assisted submission: COMPLETED as in the HTML. The super admin or an admin opens a client's account in
+  assisted mode (assist.php: client, seven actions, drafts, assisted submissions with whose turn it is, the
+  activity log) and works on the client's own pages: Box Units, Room Planner, Cutlist, Drawing upload, M2D,
+  Quotations, dashboard. The HTML's bar shows on every page; End returns to the office.
+- What is made is on the client's account, marked "Prepared by B360 (name) on your behalf" for the client, and
+  logged with the staff member's name (assist_log). Accepting an estimation, asking for a revision, approving a
+  quotation, "I have paid", the firm's logins, the password and the Fixio approvals are refused in assisted
+  mode, on the server too.
+- The assisted session ends when the office user signs out. It is tied to the office login; a client's own
+  login is not affected.
+- The office page is a PHP page with the HTML's fields (like Quotation workflow), not the HTML's admin tab.
+- "New order with Box Units" (order_quote.php) stays for a client who has no login.
+- NOT DONE in this phase: the HTML's office Quotations screen (the quote builder for drawing, M2D and cutlist
+  requests). It is the next step.
+- Tested in a browser with the database checked: tiles off until a client is chosen; start; the bar on the
+  HTML page and on a PHP page; five client actions and a Fixio approval refused on the server; password page
+  refused; a box order sent (marked, logged, "on your behalf" line); End; client pages closed after End and
+  after the office signs out; the client's own login shows the "Prepared by B360" note and no bar; a
+  production login cannot open the page or start a session.
+- NOT TESTED: a drawing, M2D, cutlist or Room Planner submission in assisted mode; the "admin" (not super)
+  login; a client whose account is switched off; two office users assisting the same client at once.
+
+
+PHASE 55 · OFFICE QUOTATIONS SCREEN (4 Dec 2026, no SQL)
+- Quotations (quotations.php): PARTLY. A PHP page with the HTML screen's layout and reading: tabs by the way of
+  ordering with counts and the "to prepare" dot; the filters To prepare / With the client / Approved and
+  closed / All; the list; the detail with steps, the next action, client and site, "What the client asked
+  for", the quote lines and totals, the history. Quotes clients are still building in Box Units and the Room
+  Planner show read only. M2D bookings stay on M2D slots until measured, with the HTML's note.
+- The actions are PHP's own steps (estimation, then quotation) and open the pages that already do them:
+  Prepare the quote with Box Units (order_quote.php), the order (order_view.php), Assisted submission.
+- NOT DONE: the HTML's automatic "Prepare the quote" (boxes estimated by the program from the areas), the
+  approve-and-send preview inside this screen, the message box inside the panel, "Show samples".
+- Tested: all 24 rows opened without an error; tabs, filters and counts; the M2D note; the next action for
+  an unpriced request, a priced order and an approved one; a button opens its page.
+- NOT TESTED: the "admin" (not super) login; more than 1,500 orders; phone screen.
+
+
+PHASE 56 · CLIENT DASHBOARD AS IN THE HTML (4 Dec 2026, no SQL)
+- Client dashboard: COMPLETED on the HTML's own page (portal_units.php?pg=dashboard): To pay now, Orders in
+  progress, Quotes, Messages; Needs your attention; Orders in progress with the step bar; Projects; Start
+  something; Recent activity; Order again; the trade price line. The old address portal.php redirects.
+- Orders that were not sent from the HTML's pages (placed by the office, or on the older pages) are not in
+  the HTML's lists; the dashboard says how many there are, how many are in progress and what is due on them,
+  with a link to the order list (portal_orders.php), so nothing is hidden.
+- FIXED on the way: B360's own working notes (price checks, design check queries, factory problems, job
+  cards, a package not found at loading) were shown in the client's order history. They are no longer sent.
+- A message from another page (for example "Your login cannot do that") now shows on these pages.
+- Tested in a browser against the database: tiles and figures, the attention list, trade price line, the
+  older-orders note (11 orders, the due amount), tiles and quick links open their pages, Order again makes a
+  new draft that is saved, the old address, the working notes gone from the history.
+- NOT TESTED: a client with dues on HTML-page orders (the Pay button on the dashboard); a firm's team logins
+  on the dashboard; a client with no orders at all; phone screen.
+
+
+PHASE 57 · COST FIGURES KEPT OUT OF THE CLIENT'S BROWSER (4 Dec 2026, no SQL)
+- COMPLETED: a client, a partner, a technician or a visitor now gets a copy of the engine page in which the
+  cost tables are already selling rates (cost table, shutter designs, Gola routing, the rates of builder-made
+  boxes). Overhead and margin are 0 in it, and the number "overhead and margin multiplied together" is no
+  longer sent. The office screens get the page as supplied, only when an office user is signed in.
+- How: every screen loads the engine through assets/engine/e.php. The client's copy is built when the engine
+  file or a rate changes and kept in uploads/cache (the folder must be writable; if it is not, the copy is
+  built on each request). assets/engine/engine.html itself is closed to direct requests by .htaccess.
+- STILL IN THE CLIENT'S BROWSER, by the HTML's design: the selling rate of each material and work, because the
+  HTML shows the client the price build-up of a box and works the price out in the browser.
+- NEEDS THE SERVER: on Nginx the .htaccess file does nothing; add the rule in README (phase 57). Without it,
+  engine.html can be fetched directly, and comparing it with the client's copy gives the factor back.
+- Tested in a browser: the client's page holds overhead 0 / margin 0 and no factor; 60 boxes x 3
+  specifications (standard, a shutter design, Gola) priced exactly as before the change (largest difference
+  Rs 0); the office price check on an order priced this way says "all as the client saw them"; without an
+  office login "?raw=1" gives the client's copy; five office screens open with the page as supplied;
+  client, Fixio, factory, partner app and assisted-mode regressions pass.
+- NOT TESTED: the .htaccess rule (the test server does not read it); a builder-made box with its own rates
+  saved in MySQL; the public catalogue pages for a visitor; uploads/cache not writable.
+
+
+PHASE 58 · TEAM ALERTS AND WHATSAPP MESSAGES (4 Dec 2026, phase58.sql)
+- Team alerts: COMPLETED for what clients, visitors, technicians and partners do. Each is kept (alert_events)
+  for the logins that act on it, shown on Alerts under "What just happened" with New marks, Open, and
+  WhatsApp buttons: one for each team member of that role who has a mobile in Team logins, and "WhatsApp
+  someone else". The menu shows how many are new. As in the HTML, the page does not send by itself: WhatsApp
+  opens with the message written and the person presses send.
+  Raised for: new order, drawings / cutlist / M2D request, payment reported, estimation accepted, revision
+  asked, quotation approved, change requested, cancel asked, site ready, material order; Fixio booking (client
+  and website), fix asked, job completed, service request, new date asked, cancelled, payment reported,
+  quotation accepted / revision, rework asked, partner accepted / declined / complete / extra claim, AMC
+  requested, Fixio partner registration; partner registration (new / updated), work submitted for review,
+  site alerts from Step 1.
+- PARTLY: alerts between office roles (new in production, ready to load, design check and so on) are not kept
+  as events; they stay in the list "What needs someone today", which is worked out from the data.
+- NOT DONE: an alert when a client writes a chat message or raises a ticket; low stock; ratings.
+- WhatsApp to the client: the order page has "WhatsApp the client" with the message for the step the order is
+  at (estimation, quotation, approved with the advance, made and packed, on the way). Quotations, invoices
+  and payments already had theirs.
+- FIXED on the way: Step 1 flagged "truck access restricted" when the answer was "Available".
+- Tested in a browser with the database checked: revision asked, Fixio service request, AMC request, website
+  booking and work submitted each raised its alert; the menu count; New marks cleared on the second open;
+  the WhatsApp links (to a named admin and "someone else"); the order page message; a production login does
+  not see alerts addressed to the admin.
+- NOT TESTED: every alert in the list above one by one; WhatsApp opening on a phone; alerts older than 90
+  days being removed.
+
+
+PHASE 59 · ROOM PLANNER STEP FOR B360'S OWN DESIGNERS (4 Dec 2026, no SQL)
+- COMPLETED: a B360 designer opens the HTML's work app for the work the office gave them (My site work →
+  Open my work app, design_work_app.php): accept, Step 1 (initial site measurement), Step 2 (Room Planner),
+  photos and documents, messages, hand in. The saves use the same checks as a partner's, against the
+  designer's own office login. The office review and the approval (rooms added to the client) are the same.
+- My site work (design_work.php) lists the jobs and opens them in the app. Handing in is done in the app, so
+  a site visit cannot be handed in without the Room Planner record. The PHP measurement page (survey.php)
+  stays for looking at a measurement.
+- Tested in a browser with the database checked: the list, the app with only the designer's own jobs, accept,
+  Step 1, the planner built from it, back, hand in (measurement lines from the rooms, the office alert), a
+  partner's assignment refused, the office review, rooms added to the client once.
+- NOT TESTED: a designer job measured earlier on the PHP page and then continued in the app; files uploaded
+  by a designer; phone screen.
+
+==========================================================================================================
+WHERE THE CONVERSION STANDS (4 Dec 2026, after phase 59)
+==========================================================================================================
+COMPLETED on the HTML's own screens with MySQL: client pages (Box Units, Room Planner, Cutlist, Drawing
+  Upload, M2D, Quotations, Track Orders, payments, chat, team, projects, Fixio, dashboard), factory screens,
+  Fixio (office, client, technician, partner firm), Partners (office, partner app, site visit Step 1 and 2),
+  Company documents.
+COMPLETED as PHP pages with the HTML's fields: office orders and workflow, assisted submission, public
+  Fixio page, registration pages, alerts.
+PARTLY (the differences are listed in each phase above and in the comparison files):
+  - Office Quotations: no automatic box estimate from the areas.
+  - Public Fixio page and public site: PHP layout, not the HTML's landing pages.
+  - Alerts between office roles are worked out from the data, not kept as events; no alert for a client's
+    chat message or ticket, low stock, ratings.
+  - Orders not sent from the HTML's pages are on the PHP order list, not in the HTML's Track Orders.
+OPEN DECISION: the load leaves after the ADVANCE (HTML) or after the BALANCE (PHP today).
+NOT DONE BY ME, NEEDED BEFORE GO-LIVE: a run on the real server, on PHP 7.0, on a phone, with real WhatsApp
+  and real location; the Nginx / Apache rules in README (uploads, config, includes, database, engine.html).
+
