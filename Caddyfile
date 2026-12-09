@@ -1,0 +1,59 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+
+  {$CADDY_GLOBAL_OPTIONS}
+
+  log {
+    format json
+    output stderr
+    level DEBUG
+  }
+
+	frankenphp {
+		{$FRANKENPHP_CONFIG}
+	}
+}
+
+{$CADDY_EXTRA_CONFIG}
+
+:{$PORT:80} {
+	root * /app
+
+	encode zstd br gzip
+
+	# ---- Clean URLs ------------------------------------------------------
+	# GET/HEAD /name.php -> permanent redirect to /name (query string kept).
+	# Form posts (POST) to /name.php are served directly, so uploads are never sent twice.
+	@phpq {
+		method GET HEAD
+		path_regexp phpq ^/(.+)\.php$
+		expression {http.request.uri.query} != ''
+	}
+	redir @phpq /{re.phpq.1}?{http.request.uri.query} 301
+
+	@phpnoq {
+		method GET HEAD
+		path_regexp phpnoq ^/(.+)\.php$
+		expression {http.request.uri.query} == ''
+	}
+	redir @phpnoq /{re.phpnoq.1} 301
+
+	# /name -> /name.php when that file exists (assets and folders are untouched).
+	@clean {
+		not path */
+		not path *.*
+		file {path}.php
+	}
+	rewrite @clean {path}.php
+
+	file_server {
+		hide .git
+		hide .env*
+	}
+
+	{$CADDY_SERVER_EXTRA_DIRECTIVES}
+
+	php_server
+}
