@@ -9,6 +9,8 @@ date_default_timezone_set(APP_TIMEZONE);
 mb_internal_encoding('UTF-8');
 error_reporting(E_ALL);
 ini_set('display_errors', APP_DEBUG ? '1' : '0');
+// Always write PHP errors to the server log (Railway deploy logs), never to the page.
+ini_set('log_errors', '1');
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/functions.php';
