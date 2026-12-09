@@ -21,16 +21,28 @@ function db()
             $pdo->exec("SET time_zone = '+05:30'");
         } catch (PDOException $e) {
             http_response_code(500);
-            // Server-side diagnostics only (goes to the PHP error log / Railway logs). No secrets.
+            // Server-side diagnostics only (PHP error log / Railway logs).
+            // Never logs the password, username, database name or host: values are masked in the message.
+            $secrets = array();
+            foreach (array(DB_PASS, DB_USER, DB_NAME, DB_HOST) as $v) {
+                if ((string) $v !== '') {
+                    $secrets[] = (string) $v;
+                }
+            }
+            usort($secrets, function ($x, $y) {
+                return strlen($y) - strlen($x);
+            });
+            $safeMsg = str_replace($secrets, '***', $e->getMessage());
+            $safeMsg = preg_replace("/@'[^']*'/", "@'***'", $safeMsg);
             $diag = 'B360 DB connect FAILED'
                 . ' | host_set=' . (DB_HOST !== 'localhost' ? 'yes' : 'default')
                 . ' | port=' . DB_PORT
-                . ' | name_set=' . (DB_NAME !== '' ? 'yes' : 'no') . ' name=' . DB_NAME
+                . ' | name_set=' . (DB_NAME !== '' ? 'yes' : 'no') . ' name_is_default=' . (DB_NAME === 'b360' ? 'yes' : 'no')
                 . ' | user_set=' . (DB_USER !== '' ? 'yes' : 'no')
                 . ' | pass_set=' . (DB_PASS !== '' ? 'yes' : 'no')
                 . ' | pdo_mysql=' . (extension_loaded('pdo_mysql') ? 'yes' : 'NO')
                 . ' | code=' . $e->getCode()
-                . ' | msg=' . str_replace(array(DB_PASS, DB_HOST), array('***', '[host]'), $e->getMessage());
+                . ' | msg=' . $safeMsg;
             error_log($diag);
             $msg = APP_DEBUG ? htmlspecialchars($e->getMessage()) : 'Check the database name, user and password in config/config.php, and that database/b360.sql has been imported.';
             exit('<div style="font-family:sans-serif;max-width:560px;margin:80px auto;padding:24px;border:1px solid #f0c0be;background:#fdeeed;border-radius:10px;color:#a83a36"><b>B360 cannot reach its database.</b><br><br>' . $msg . '</div>');
