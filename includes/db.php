@@ -11,6 +11,7 @@ function db()
 {
     static $pdo = null;
     if ($pdo === null) {
+        $t0 = microtime(true);
         $dsn = 'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME . ';charset=utf8mb4';
         try {
             $pdo = new PDO($dsn, DB_USER, DB_PASS, array(
@@ -19,6 +20,10 @@ function db()
                 PDO::ATTR_EMULATE_PREPARES   => false,
             ));
             $pdo->exec("SET time_zone = '+05:30'");
+            $ms = (int) ((microtime(true) - $t0) * 1000);
+            if ($ms > 300) {
+                error_log('B360 DB slow connect: ' . $ms . ' ms (connect + time_zone)');
+            }
         } catch (PDOException $e) {
             http_response_code(500);
             // Server-side diagnostics only (PHP error log / Railway logs).
@@ -54,8 +59,14 @@ function db()
 /** Run a statement and return it. */
 function q($sql, $params = array())
 {
+    $t0 = microtime(true);
     $st = db()->prepare($sql);
     $st->execute($params);
+    $ms = (int) ((microtime(true) - $t0) * 1000);
+    if ($ms > 300) {
+        // timing only: query text without parameters, never values
+        error_log('B360 DB slow query: ' . $ms . ' ms | ' . substr(preg_replace('/\s+/', ' ', $sql), 0, 120));
+    }
     return $st;
 }
 
