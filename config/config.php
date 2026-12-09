@@ -18,12 +18,39 @@ if (is_file(__DIR__ . '/config.local.php')) {
 // defined('DB_PASS') || define('DB_PASS', '');
 
 // ---- Database ---------------------------------------------------------
-defined('DB_HOST') || define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
-defined('DB_PORT') || define('DB_PORT', getenv('DB_PORT') ?: '3306');
-defined('DB_NAME') || define('DB_NAME', getenv('DB_DATABASE') ?: 'b360');
-defined('DB_USER') || define('DB_USER', getenv('DB_USERNAME') ?: 'root');
-defined('DB_PASS') || define('DB_PASS', getenv('DB_PASSWORD') ?: '');
+// defined('DB_HOST') || define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+// defined('DB_PORT') || define('DB_PORT', getenv('DB_PORT') ?: '3306');
+// defined('DB_NAME') || define('DB_NAME', getenv('DB_DATABASE') ?: 'b360');
+// defined('DB_USER') || define('DB_USER', getenv('DB_USERNAME') ?: 'root');
+// defined('DB_PASS') || define('DB_PASS', getenv('DB_PASSWORD') ?: '');
 
+
+// ---- Database ---------------------------------------------------------
+
+defined('DB_HOST') || define(
+    'DB_HOST',
+    getenv('DB_HOST') ?: (getenv('MYSQLHOST') ?: 'localhost')
+);
+
+defined('DB_PORT') || define(
+    'DB_PORT',
+    getenv('DB_PORT') ?: (getenv('MYSQLPORT') ?: '3306')
+);
+
+defined('DB_NAME') || define(
+    'DB_NAME',
+    getenv('DB_DATABASE') ?: (getenv('MYSQLDATABASE') ?: 'b360')
+);
+
+defined('DB_USER') || define(
+    'DB_USER',
+    getenv('DB_USERNAME') ?: (getenv('MYSQLUSER') ?: 'root')
+);
+
+defined('DB_PASS') || define(
+    'DB_PASS',
+    getenv('DB_PASSWORD') ?: (getenv('MYSQLPASSWORD') ?: '')
+);
 
 // ---- Application ------------------------------------------------------
 defined('APP_NAME') || define('APP_NAME', 'B360');
