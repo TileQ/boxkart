@@ -101,7 +101,7 @@ if ($do === 'run') {
         $out(array('ok' => false, 'msg' => 'Your login cannot release a production run.'));
     }
     $j = json_decode((string) post('data'), true);
-    if (!is_array($j) || !isset($j['no'], $j['orders']) || !preg_match('/^PR-\d{4,7}$/', (string) $j['no']) || !is_array($j['orders']) || !$j['orders'] || count($j['orders']) > 60) {
+    if (!is_array($j) || !isset($j['no'], $j['orders']) || !preg_match('/^(BK-)?PR-\d{4,7}$/', (string) $j['no']) || !is_array($j['orders']) || !$j['orders'] || count($j['orders']) > 60) {
         $out(array('ok' => false, 'msg' => 'The run could not be read.'));
     }
     if (val('SELECT COUNT(*) FROM prod_runs WHERE run_no = ?', array($j['no']))) {

@@ -975,3 +975,9 @@ PHASE 83 (18 Dec 2026) · Site labour in the order cost report; GST inside suppl
   on the page); the purchase register has Taxable, CGST, SGST, IGST. A debit note takes its GST back off the input
   ledgers when that supplier's bills are booked with GST.
 - Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64, 65, 66, 68, 69, 70, 71, 75, 76, 79, 80, 81, 83. Fresh install: 174 tables, 1994 columns.
+
+FIXES FOUND IN THE FULL FLOW TEST (21 Dec 2026, no SQL)
+- factory_action.php: a production run released on "Plan a run" was not saved since the engine numbers runs BK-PR-0001
+  (the check still expected PR-0001). Now both are accepted.
+- includes/factory_lib.php: the next run number is read from the last part of the number, so the second run is BK-PR-0002.
+- factory.php: a "NOT SAVED" message is no longer replaced by a later "saved" message; it stays until the page is reloaded.

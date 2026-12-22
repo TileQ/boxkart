@@ -32,7 +32,7 @@ $roleMap = array('super_admin' => 'super', 'admin' => 'admin', 'prod' => 'prod',
 (function () {
   var CSRF = <?= json_encode(csrf_token()) ?>, DATA = <?= json_encode($data['clients']) ?>, BIZ = <?= json_encode((object) $data['biz']) ?>, RUNS = <?= json_encode($runs) ?>, f;
   var st = document.getElementById('st');
-  function say(t, c) { st.textContent = t; st.className = c || ''; }
+  function say(t, c) { if (st.className === 'err' && c !== 'err') return; /* a NOT SAVED message stays until the page is reloaded */ st.textContent = t; st.className = c || ''; }
   function post(o) { var b = new URLSearchParams(); b.append('_csrf', CSRF); Object.keys(o).forEach(function (k) { b.append(k, o[k]); }); return fetch('factory_action.php', { method: 'POST', credentials: 'same-origin', body: b }).then(function (r) { if (!r.ok) throw new Error('The server answered ' + r.status); return r.json(); }); }
   // other factory screens are not on the engine yet: they open the present PHP page
   window.B360FactoryGo = function (v, id, no) { var M = { sheets: 'factory.php?tab=sheets', oppack: 'factory.php?tab=oppack' + (no ? '&no=' + encodeURIComponent(no) : ''), psign: 'factory.php?tab=psign', dispatch: 'factory.php?tab=dispatch' + (no ? '&no=' + encodeURIComponent(no) : ''), fit: 'factory.php?tab=fit' + (no ? '&no=' + encodeURIComponent(no) : ''), jobs: 'factory.php?tab=jobs' + (no ? '&no=' + encodeURIComponent(no) : ''), trace: 'factory.php?tab=trace', prod: 'factory.php?tab=prod' + (no ? '&no=' + encodeURIComponent(no) : ''), opplan: 'factory.php' }; var u = new URL(M[v] || 'prod_plan.php', document.baseURI).href; setTimeout(function () { window.location.href = u; }, 0); };

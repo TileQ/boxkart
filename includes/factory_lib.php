@@ -269,7 +269,7 @@ function factory_engine_runs()
     foreach (rows("SELECT rpath, rate FROM cost_rates WHERE src = 'cost' AND (rpath LIKE 'sheet.%' OR rpath = 'yield')") as $c) {
         engine_path_set($cost, $c['rpath'], (float) $c['rate']);
     }
-    return array('runs' => $runs, 'rseq' => (int) val("SELECT COALESCE(MAX(CAST(SUBSTRING(run_no, 4) AS UNSIGNED)), 0) FROM prod_runs") + 1,
+    return array('runs' => $runs, 'rseq' => (int) val("SELECT COALESCE(MAX(CAST(SUBSTRING_INDEX(run_no, '-', -1) AS UNSIGNED)), 0) FROM prod_runs") + 1,
         'off' => array('seq' => (int) val("SELECT COALESCE(MAX(CAST(SUBSTRING(code, 4) AS UNSIGNED)), 0) FROM prod_offcuts"), 'items' => $items, 'common' => $common), 'cost' => (object) $cost);
 }
 
