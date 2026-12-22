@@ -1,5 +1,5 @@
 <?php
-/** B360 · company details: entered once, printed on every quotation, invoice, challan and GRN */
+/** Boxkart · company details: entered once, printed on every quotation, invoice, challan and GRN */
 require __DIR__ . '/includes/init.php';
 
 $fields = array(

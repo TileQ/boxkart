@@ -1,5 +1,5 @@
 <?php
-/** B360 · Products and prices · Material library · add / edit one material with its options and rates (the form) */
+/** Boxkart · Products and prices · Material library · add / edit one material with its options and rates (the form) */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');
@@ -30,7 +30,7 @@ $page = array('title' => $it ? 'Edit ' . $it['brand'] . ' ' . $it['name'] : 'Add
 include __DIR__ . '/includes/header.php';
 ?>
 <div class="panel formpanel">
-  <?= panel_head($it ? $it['brand'] . ' · ' . $it['name'] : 'Add a material', 'One row per thickness or option, each with its buy rate (what B360 pays) and its sell rate in Material Mart (leave empty for buy rate + markup).') ?>
+  <?= panel_head($it ? $it['brand'] . ' · ' . $it['name'] : 'Add a material', 'One row per thickness or option, each with its buy rate (what Boxkart pays) and its sell rate in Material Mart (leave empty for buy rate + markup).') ?>
   <form method="post" action="library_action.php" style="margin-top:16px" id="libform">
     <?= csrf_field() ?><input type="hidden" name="do" value="item"><input type="hidden" name="id" value="<?= $id ?>">
     <div class="form">

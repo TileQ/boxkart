@@ -1,5 +1,5 @@
 <?php
-/** B360 · Factory on the HTML's own screens (step 1: Production Planning). The B360 engine draws the screen; the orders come from MySQL and what the engine works out (job card, panels) is stored in MySQL. */
+/** Boxkart · Factory on the HTML's own screens (step 1: Production Planning). The Boxkart engine draws the screen; the orders come from MySQL and what the engine works out (job card, panels) is stored in MySQL. */
 require __DIR__ . '/includes/init.php';
 
 $tabs = array('dcheck' => 'Design check', 'opplan' => 'Production Planning', 'sheets' => 'Production', 'prod' => 'Production Update', 'oppack' => 'Packing', 'psign' => 'Supervisor sign-off', 'jobs' => 'Job cards', 'trace' => 'Labels and scan', 'dispatch' => 'Dispatch', 'fit' => 'Site work');
@@ -20,7 +20,7 @@ $data = factory_engine_clients($tab === 'dcheck');
 $runs = factory_engine_runs();
 $roleMap = array('super_admin' => 'super', 'admin' => 'admin', 'prod' => 'prod', 'pdesign' => 'pdesign', 'dispatch' => 'dispatch', 'fitter' => 'fitter');
 ?><!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= e($tabs[$tab]) ?> · B360</title>
+<html lang="en"><head><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= e($tabs[$tab]) ?> · Boxkart</title>
 <style>html,body{margin:0;height:100%;background:#f4f5f0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #bar{position:fixed;left:0;right:0;top:0;height:44px;display:flex;align-items:center;gap:14px;padding:0 16px;background:#1f2a1c;color:#fff;font-size:14px;z-index:3}
 #bar a{color:#cfe8c5;text-decoration:none;font-weight:600}#bar b{font-weight:650}#st{margin-left:auto;font-size:13px;color:#cfd8c8}#st.ok{color:#a9e39a}#st.err{color:#ffb4a8}

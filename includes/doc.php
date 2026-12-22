@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · printed documents (quotation, invoice, delivery challan, GRN, receipt)
+ * Boxkart · printed documents (quotation, invoice, delivery challan, GRN, receipt)
  * The company block comes from Settings → Company details.
  */
 
@@ -11,7 +11,7 @@ if (!defined('APP_NAME')) {
 /** Top of a document: company on the left, document name and number on the right. */
 function doc_head($doc_name, $lines)
 {
-    $h = '<div class="dh"><div><h1>' . e(setting('company_name', APP_NAME)) . '</h1><div class="co">' . nl2br(e(setting('company_address')))
+    $h = '<div class="dh"><div><h1>' . e(setting('company_name', BRAND)) . '</h1><div class="co">' . nl2br(e(setting('company_address')))
         . (setting('company_phone') ? '<br>Phone ' . e(setting('company_phone')) : '')
         . (setting('company_email') ? ' · ' . e(setting('company_email')) : '')
         . (setting('company_gstin') ? '<br>GSTIN ' . e(setting('company_gstin')) : '') . '</div></div>'
@@ -44,7 +44,7 @@ function doc_totals($sub, $pct)
 
 function doc_sign($left = 'Received by')
 {
-    return '<div class="sign"><span>' . e($left) . '</span><span>For ' . e(setting('company_legal', setting('company_name', APP_NAME))) . '<br><br><br>Authorised signatory</span></div>';
+    return '<div class="sign"><span>' . e($left) . '</span><span>For ' . e(setting('company_legal', setting('company_name', BRAND))) . '<br><br><br>Authorised signatory</span></div>';
 }
 
 /** The Print and Back buttons above a document. */

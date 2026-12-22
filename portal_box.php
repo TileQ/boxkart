@@ -1,5 +1,5 @@
 <?php
-/** B360 · client portal · one box: choose the specification, size and quantity, see the price, add to the cart */
+/** Boxkart · client portal · one box: choose the specification, size and quantity, see the price, add to the cart */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 

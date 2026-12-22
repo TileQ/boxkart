@@ -1,5 +1,5 @@
 <?php
-/** B360 · client portal · the cart and the order form */
+/** Boxkart · client portal · the cart and the order form */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 
@@ -14,7 +14,7 @@ foreach ($__pl as $__l) {
 $gst = (float) setting('order_gst_pct', 18);
 portal_head('Cart', 'catalogue.php');
 ?>
-<h2>Your cart</h2><p class="lead">Check the boxes, then send the order. B360 approves it and tells you the advance to pay.</p>
+<h2>Your cart</h2><p class="lead">Check the boxes, then send the order. Boxkart approves it and tells you the advance to pay.</p>
 <?php if (!$rows): ?><div class="empty" style="margin-top:18px">The cart is empty. <a href="portal_units.php" style="color:var(--green-dark);font-weight:650">Choose boxes</a>.</div><?php else:
     $out = array();
     foreach ($rows as $r) {
@@ -28,7 +28,7 @@ portal_head('Cart', 'catalogue.php');
   <form method="post" action="portal_action.php" class="box" style="margin-top:16px"><?= csrf_field() ?><input type="hidden" name="do" value="order">
     <h3>Send the order</h3>
     <div class="form"><?= f_input('title', 'Project name', isset($_SESSION['cart_title']) ? $_SESSION['cart_title'] : '', array('maxlength' => 150, 'placeholder' => 'Kitchen · Lakeview 3B')) ?><?= f_input('need_by', 'Needed by', '', array('type' => 'date', 'min' => today())) ?>
-      <?= f_input('site_address', 'Delivery address', $C['address'], array('required' => 1, 'maxlength' => 255, 'full' => 1)) ?><?= f_input('note', 'Note for B360', '', array('maxlength' => 500, 'full' => 1)) ?></div>
+      <?= f_input('site_address', 'Delivery address', $C['address'], array('required' => 1, 'maxlength' => 255, 'full' => 1)) ?><?= f_input('note', 'Note for Boxkart', '', array('maxlength' => 500, 'full' => 1)) ?></div>
     <div class="mfoot"><a class="btn ghost" href="portal_units.php">Add more boxes</a><button class="btn" type="submit">Send the order</button></div></form>
 <?php endif;
 portal_foot();

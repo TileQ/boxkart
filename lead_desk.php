@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Lead desk: pipeline value and forecast, capture inbox, scored lead views, next steps and round-robin sharing */
+/** Boxkart · Job Work · Lead desk: pipeline value and forecast, capture inbox, scored lead views, next steps and round-robin sharing */
 require __DIR__ . '/includes/init.php';
 
 $all = lead_desk_rows();

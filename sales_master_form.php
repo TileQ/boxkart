@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · Sales master · create / edit the record of one month (the form) */
+/** Boxkart · Sales Management · Sales master · create / edit the record of one month (the form) */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

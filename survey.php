@@ -1,5 +1,5 @@
 <?php
-/** B360 · Site measurement (Step 1): site conditions once per job, then one card for each room */
+/** Boxkart · Site measurement (Step 1): site conditions once per job, then one card for each room */
 require __DIR__ . '/includes/init.php';
 
 $j = survey_job(get('job'));

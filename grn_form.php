@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Material · inward: goods receipt note (the form). One GRN, many items. */
+/** Boxkart · Job Work · Material · inward: goods receipt note (the form). One GRN, many items. */
 require __DIR__ . '/includes/init.php';
 
 $jobs = jw_jobs();

@@ -1,4 +1,4 @@
-/* B360 · quotation and invoice form: line rows, presets and the running totals.
+/* Boxkart · quotation and invoice form: line rows, presets and the running totals.
    The server works every amount out again on save; these figures are what the user sees while typing. */
 (function () {
   'use strict';

@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Material · every save for inward and outward
+ * Boxkart · Job Work · Material · every save for inward and outward
  *   do = grn        save a goods receipt note with its items
  *   do = dc         save a delivery challan with its items
  *   do = delivered  mark a challan as delivered
@@ -62,6 +62,7 @@ if ($do === 'grn') {
             insert('jw_grn_items', $it);
         }
         $pdo->commit();
+        cmat_pull_grn(); // client-supplied lines go into the client material store, against the job card
     } catch (Exception $ex) {
         $pdo->rollBack();
         throw $ex;

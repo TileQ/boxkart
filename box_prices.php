@@ -1,5 +1,5 @@
 <?php
-/** B360 · Products and prices · Price master: move box selling prices for everything, one specification, or one category */
+/** Boxkart · Products and prices · Price master: move box selling prices for everything, one specification, or one category */
 require __DIR__ . '/includes/init.php';
 
 $tiers = box_tiers();

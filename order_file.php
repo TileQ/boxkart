@@ -1,5 +1,5 @@
 <?php
-/** B360 · Orders · download a file a client sent with an order, or attached to a chat or ticket (team only) */
+/** Boxkart · Orders · download a file a client sent with an order, or attached to a chat or ticket (team only) */
 require __DIR__ . '/includes/init.php';
 
 if (get('m') !== '') {

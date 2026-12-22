@@ -1,5 +1,5 @@
 <?php
-/** B360 · Orders: every order by channel and stage */
+/** Boxkart · Orders: every order by channel and stage */
 require __DIR__ . '/includes/init.php';
 
 $ch = order_channels();

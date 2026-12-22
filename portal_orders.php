@@ -1,5 +1,5 @@
 <?php
-/** B360 · client portal · my orders */
+/** Boxkart · client portal · my orders */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 

@@ -1,5 +1,5 @@
 <?php
-/** B360 · Site measurement · save Step 1 (site conditions and rooms) of an assignment */
+/** Boxkart · Site measurement · save Step 1 (site conditions and rooms) of an assignment */
 require __DIR__ . '/includes/init.php';
 
 if (!is_post()) {

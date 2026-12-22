@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Material In / Out
+ * Boxkart · Job Work · Material In / Out
  * Tabs: Inward, Inward by GRN, Outward, Outward by DC, Requirement vs issued, Client-supplied balance
  */
 require __DIR__ . '/includes/init.php';

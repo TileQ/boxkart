@@ -1,5 +1,5 @@
 -- ============================================================
---  B360 by Homik Industries  ·  Database
+--  Boxkart by Homik Industries  ·  Database
 --  MySQL 5.7+ / MariaDB 10.2+   ·   charset utf8mb4
 --
 --  How to use
@@ -18,6 +18,42 @@
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS sc_lines;
+DROP TABLE IF EXISTS sc_counts;
+DROP TABLE IF EXISTS mi_lines;
+DROP TABLE IF EXISTS pur_quotes;
+DROP TABLE IF EXISTS pur_return_lines;
+DROP TABLE IF EXISTS pur_returns;
+DROP TABLE IF EXISTS site_att;
+DROP TABLE IF EXISTS site_rates;
+DROP TABLE IF EXISTS mi_slips;
+DROP TABLE IF EXISTS client_updates;
+DROP TABLE IF EXISTS mc_log;
+DROP TABLE IF EXISTS mc_alloc;
+DROP TABLE IF EXISTS mc_machines;
+DROP TABLE IF EXISTS fin_expenses;
+DROP TABLE IF EXISTS fin_budget;
+DROP TABLE IF EXISTS hr_holidays;
+DROP TABLE IF EXISTS hr_reviews;
+DROP TABLE IF EXISTS hr_kras;
+DROP TABLE IF EXISTS hr_pay_adj;
+DROP TABLE IF EXISTS hr_payroll_rows;
+DROP TABLE IF EXISTS hr_payroll;
+DROP TABLE IF EXISTS hr_leaves;
+DROP TABLE IF EXISTS hr_employees;
+DROP TABLE IF EXISTS att_days;
+DROP TABLE IF EXISTS cal_events;
+DROP TABLE IF EXISTS pur_payments;
+DROP TABLE IF EXISTS pur_bills;
+DROP TABLE IF EXISTS pur_grn_lines;
+DROP TABLE IF EXISTS pur_grn;
+DROP TABLE IF EXISTS pur_order_lines;
+DROP TABLE IF EXISTS pur_orders;
+DROP TABLE IF EXISTS pur_suppliers;
+DROP TABLE IF EXISTS client_mat_moves;
+DROP TABLE IF EXISTS mat_rate_asks;
+DROP TABLE IF EXISTS mat_rate_log;
+DROP TABLE IF EXISTS mat_master;
 DROP TABLE IF EXISTS alert_events;
 DROP TABLE IF EXISTS assist_log;
 DROP TABLE IF EXISTS survey_openings;
@@ -816,7 +852,7 @@ INSERT INTO users (name, username, password_hash, role) VALUES
 ('Super Admin', 'admin', '$2y$10$og86ZRCAh88XbDBx5m8vs.XnvxaB7oIYCsv/pDSgUr1LuTMC0qBvC', 'super_admin');
 
 INSERT INTO settings (skey, svalue) VALUES
-('company_name',    'B360 by Homik Industries'),
+('company_name',    'Boxkart'),
 ('company_legal',   'Homik Industries'),
 ('company_address', '34/4, 4th Floor, Vellakinar Pirivu, Mettupalayam Road, Above US POLO Showroom (Opp. Annapoorna Hotel), Coimbatore - 641029'),
 ('factory_address', 'No. 45 (95), Maniyakaranpalayam, Idikarai Road, Idigarai, Coimbatore - 641022'),
@@ -1091,7 +1127,7 @@ CREATE TABLE lib_categories (
   PRIMARY KEY (code)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- every material B360 buys: brand, specification, colours, and where it is used
+-- every material Boxkart buys: brand, specification, colours, and where it is used
 CREATE TABLE lib_items (
   id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
   cat           VARCHAR(12) NOT NULL,
@@ -1118,7 +1154,7 @@ CREATE TABLE lib_item_options (
   id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
   item_id    INT UNSIGNED NOT NULL,
   label      VARCHAR(40) NOT NULL,                      -- 18 mm, Full overlay, 450 mm ...
-  buy_rate   DECIMAL(12,2) NOT NULL DEFAULT 0,          -- what B360 pays
+  buy_rate   DECIMAL(12,2) NOT NULL DEFAULT 0,          -- what Boxkart pays
   sell_rate  DECIMAL(12,2) NOT NULL DEFAULT 0,          -- what clients pay in Material Mart; 0 = buy rate + markup
   sort_order INT NOT NULL DEFAULT 0,
   PRIMARY KEY (id),
@@ -1213,7 +1249,7 @@ INSERT INTO lib_items (id, cat, brand, name, unit, spec, colours, swatch, use_un
 (34, 'acc', 'Hafele', 'Magic corner', 'set', 'Use: Blind corner base units, 900–1000 mm\nClose: Soft close', 'Steel', '#B8C0C4', 0, 0, 1, 34),
 (35, 'acc', 'Blum', 'Aventos HK lift-up', 'set', 'Use: Wall units with lift-up flap\nStays open at any height', 'Steel', '#B8C0C4', 0, 0, 1, 35),
 (36, 'acc', 'Ebco', 'Gas lift (flap stay)', 'piece', 'Use: Lift-up wall unit shutters', 'Steel', '#B8C0C4', 0, 0, 1, 36),
-(37, 'acc', 'B360', 'G-profile handle, aluminium', 'piece', 'Use: Handle-free shutters, top or side\nFinish: Natural, black, champagne', 'Natural, Black, Champagne', '#C9CDD0', 0, 0, 1, 37),
+(37, 'acc', 'Boxkart', 'G-profile handle, aluminium', 'piece', 'Use: Handle-free shutters, top or side\nFinish: Natural, black, champagne', 'Natural, Black, Champagne', '#C9CDD0', 0, 0, 1, 37),
 (38, 'acc', 'Hettich', 'Minifix connector set', 'set', 'Use: Knock-down carcass joints\nIncludes: Cam, bolt and dowel', 'Steel', '#B8C0C4', 0, 0, 1, 38),
 (39, 'acc', 'Ebco', 'Adjustable cabinet leg', 'set', 'Use: Base and tall units, with skirting clip\nSet: 4 legs', 'Steel', '#B8C0C4', 0, 0, 1, 39);
 
@@ -1783,7 +1819,7 @@ CREATE TABLE order_logs (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO counters (name, prefix, use_yymm, pad, next_no) VALUES ('order', 'ORD-', 1, 3, 1);
-INSERT INTO settings (skey, svalue) VALUES ('order_advance_pct', '50'), ('order_gst_pct', '18');
+INSERT INTO settings (skey, svalue) VALUES ('order_advance_pct', '80'), ('order_gst_pct', '18');
 
 -- ============================================================
 -- PHASE 6 · production, packing, labels, dispatch loads and site work
@@ -1918,7 +1954,7 @@ CREATE TABLE login_requests (
   KEY ix_lreq_status (status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO counters (name, prefix, use_yymm, pad, next_no) VALUES ('clientlogin', 'B360-', 0, 4, 1001);
+INSERT INTO counters (name, prefix, use_yymm, pad, next_no) VALUES ('clientlogin', 'BK-', 0, 4, 1001);
 INSERT INTO settings (skey, svalue) VALUES
  ('crm_risk_x', '1.5'), ('crm_react_x', '2'), ('crm_react_days', '90'), ('crm_dormant_days', '180'), ('crm_new_days', '30'),
  ('crm_vip_pct', '10'), ('crm_low_margin', '10'), ('crm_growth_pct', '20'), ('crm_growth_months', '3'),
@@ -3915,7 +3951,7 @@ CREATE TABLE fx_works (
   CONSTRAINT fk_fxw_order FOREIGN KEY (order_id) REFERENCES fx_orders (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- the schedule and quotation B360 sends to the client; a revised one is a new version
+-- the schedule and quotation Boxkart sends to the client; a revised one is a new version
 CREATE TABLE fx_quotes (
   id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
   order_id     INT UNSIGNED NOT NULL,
@@ -4068,7 +4104,7 @@ INSERT INTO settings (skey, svalue) VALUES ('fx_sqft_rate', '45'), ('fx_km_rate'
 -- PHASE 12 · M2D of HTML v219: site measurement, material specification, box construction
 -- ============================================================
 
--- an assignment can go to a network partner or to a B360 designer (a team login), and can belong to an order
+-- an assignment can go to a network partner or to a Boxkart designer (a team login), and can belong to an order
 ALTER TABLE partner_jobs MODIFY partner_id INT UNSIGNED NULL;
 ALTER TABLE partner_jobs ADD COLUMN user_id INT UNSIGNED NULL, ADD COLUMN order_id INT UNSIGNED NULL, ADD KEY ix_pjob_user (user_id), ADD KEY ix_pjob_order (order_id);
 
@@ -29366,31 +29402,31 @@ INSERT INTO cost_rates (src, rpath, grp, label, unit, rate, def_rate, seq) VALUE
 ('cost','edge.pvc|2','Edge band, price per metre','PVC 2 mm','per m',18,18,36),
 ('cost','edge.abs|1','Edge band, price per metre','ABS 1 mm','per m',12,12,37),
 ('cost','edge.abs|2','Edge band, price per metre','ABS 2 mm','per m',24,24,38),
-('cost','hw.hinge.std','Hardware (charged only when B360 supplies it)','Hinge · Standard','each',70,70,39),
-('cost','hw.hinge.hettich','Hardware (charged only when B360 supplies it)','Hinge · Hettich','each',165,165,40),
-('cost','hw.hinge.blum','Hardware (charged only when B360 supplies it)','Hinge · Blum','each',245,245,41),
-('cost','hw.channel.std','Hardware (charged only when B360 supplies it)','Drawer channel, pair · Standard','each',380,380,42),
-('cost','hw.channel.hettich','Hardware (charged only when B360 supplies it)','Drawer channel, pair · Hettich','each',950,950,43),
-('cost','hw.channel.blum','Hardware (charged only when B360 supplies it)','Drawer channel, pair · Blum','each',1550,1550,44),
-('cost','hw.lift.std','Hardware (charged only when B360 supplies it)','Lift-up stay · Standard','each',450,450,45),
-('cost','hw.lift.hettich','Hardware (charged only when B360 supplies it)','Lift-up stay · Hettich','each',1150,1150,46),
-('cost','hw.lift.blum','Hardware (charged only when B360 supplies it)','Lift-up stay · Blum','each',1650,1650,47),
-('cost','hw.leg','Hardware (charged only when B360 supplies it)','Leg','each',45,45,48),
-('cost','hw.hang','Hardware (charged only when B360 supplies it)','Wall hanger','each',120,120,49),
-('cost','hw.rod','Hardware (charged only when B360 supplies it)','Hanging rod','each',190,190,50),
-('cost','hw.minifix','Hardware (charged only when B360 supplies it)','Minifix cam and bolt','each',14,14,51),
-('cost','hw.handle.knob','Hardware (charged only when B360 supplies it)','Handle · Knob','each',60,60,52),
-('cost','hw.handle.dh','Hardware (charged only when B360 supplies it)','Handle · D / bar handle','each',110,110,53),
-('cost','hw.handle.gp','Hardware (charged only when B360 supplies it)','Handle · G-profile handle','each',160,160,54),
-('cost','hw.handle.gola','Hardware (charged only when B360 supplies it)','Handle · Gola profile','each',240,240,55),
-('cost','hw.handle.top','Hardware (charged only when B360 supplies it)','Handle · Top profile handle','each',150,150,56),
-('cost','hw.kit.basket','Hardware (charged only when B360 supplies it)','Kit · wire basket','each',1450,1450,57),
-('cost','hw.kit.bottle','Hardware (charged only when B360 supplies it)','Kit · bottle pull-out','each',2650,2650,58),
-('cost','hw.kit.larder','Hardware (charged only when B360 supplies it)','Kit · tall larder pull-out','each',9800,9800,59),
-('cost','hw.kit.magic','Hardware (charged only when B360 supplies it)','Kit · magic corner fitting','each',7600,7600,60),
-('cost','hw.kit.carousel','Hardware (charged only when B360 supplies it)','Kit · carousel fitting','each',5300,5300,61),
-('cost','hw.kit.bin','Hardware (charged only when B360 supplies it)','Kit · waste bin pull-out','each',2250,2250,62),
-('cost','glass','Hardware (charged only when B360 supplies it)','Glass in a frame','per sq.ft',260,260,63),
+('cost','hw.hinge.std','Hardware (charged only when Boxkart supplies it)','Hinge · Standard','each',70,70,39),
+('cost','hw.hinge.hettich','Hardware (charged only when Boxkart supplies it)','Hinge · Hettich','each',165,165,40),
+('cost','hw.hinge.blum','Hardware (charged only when Boxkart supplies it)','Hinge · Blum','each',245,245,41),
+('cost','hw.channel.std','Hardware (charged only when Boxkart supplies it)','Drawer channel, pair · Standard','each',380,380,42),
+('cost','hw.channel.hettich','Hardware (charged only when Boxkart supplies it)','Drawer channel, pair · Hettich','each',950,950,43),
+('cost','hw.channel.blum','Hardware (charged only when Boxkart supplies it)','Drawer channel, pair · Blum','each',1550,1550,44),
+('cost','hw.lift.std','Hardware (charged only when Boxkart supplies it)','Lift-up stay · Standard','each',450,450,45),
+('cost','hw.lift.hettich','Hardware (charged only when Boxkart supplies it)','Lift-up stay · Hettich','each',1150,1150,46),
+('cost','hw.lift.blum','Hardware (charged only when Boxkart supplies it)','Lift-up stay · Blum','each',1650,1650,47),
+('cost','hw.leg','Hardware (charged only when Boxkart supplies it)','Leg','each',45,45,48),
+('cost','hw.hang','Hardware (charged only when Boxkart supplies it)','Wall hanger','each',120,120,49),
+('cost','hw.rod','Hardware (charged only when Boxkart supplies it)','Hanging rod','each',190,190,50),
+('cost','hw.minifix','Hardware (charged only when Boxkart supplies it)','Minifix cam and bolt','each',14,14,51),
+('cost','hw.handle.knob','Hardware (charged only when Boxkart supplies it)','Handle · Knob','each',60,60,52),
+('cost','hw.handle.dh','Hardware (charged only when Boxkart supplies it)','Handle · D / bar handle','each',110,110,53),
+('cost','hw.handle.gp','Hardware (charged only when Boxkart supplies it)','Handle · G-profile handle','each',160,160,54),
+('cost','hw.handle.gola','Hardware (charged only when Boxkart supplies it)','Handle · Gola profile','each',240,240,55),
+('cost','hw.handle.top','Hardware (charged only when Boxkart supplies it)','Handle · Top profile handle','each',150,150,56),
+('cost','hw.kit.basket','Hardware (charged only when Boxkart supplies it)','Kit · wire basket','each',1450,1450,57),
+('cost','hw.kit.bottle','Hardware (charged only when Boxkart supplies it)','Kit · bottle pull-out','each',2650,2650,58),
+('cost','hw.kit.larder','Hardware (charged only when Boxkart supplies it)','Kit · tall larder pull-out','each',9800,9800,59),
+('cost','hw.kit.magic','Hardware (charged only when Boxkart supplies it)','Kit · magic corner fitting','each',7600,7600,60),
+('cost','hw.kit.carousel','Hardware (charged only when Boxkart supplies it)','Kit · carousel fitting','each',5300,5300,61),
+('cost','hw.kit.bin','Hardware (charged only when Boxkart supplies it)','Kit · waste bin pull-out','each',2250,2250,62),
+('cost','glass','Hardware (charged only when Boxkart supplies it)','Glass in a frame','per sq.ft',260,260,63),
 ('cost','prod.cut','Factory work','Cutting','per sheet',180,180,64),
 ('cost','prod.press','Factory work','Laminate pressing','per sq.ft of face',2,2,65),
 ('cost','prod.edge','Factory work','Edge banding','per m',6,6,66),
@@ -29661,7 +29697,7 @@ CREATE TABLE IF NOT EXISTS order_changes (
 
 ALTER TABLE orders ADD COLUMN pi_no VARCHAR(30) NOT NULL DEFAULT '', ADD COLUMN inv_no VARCHAR(30) NOT NULL DEFAULT '';
 
--- chat threads and support tickets between a client and B360
+-- chat threads and support tickets between a client and Boxkart
 CREATE TABLE IF NOT EXISTS portal_threads (
   id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
   client_id       INT UNSIGNED NOT NULL,
@@ -29797,7 +29833,7 @@ ALTER TABLE orders
   ADD COLUMN visit_done_at DATETIME NULL,
   ADD KEY ix_orders_visit (visit_at);
 
--- Material Mart: the client's material list (before sending) and the order requests sent to B360
+-- Material Mart: the client's material list (before sending) and the order requests sent to Boxkart
 CREATE TABLE mart_cart (
   client_id INT UNSIGNED NOT NULL,
   option_id INT UNSIGNED NOT NULL,
@@ -29861,7 +29897,7 @@ CREATE TABLE portal_message_files (
 -- PHASE 36 · factory step 1
 -- ============================================================
 
--- Factory, panel by panel (step 1): the job card of a box order and its panels, as worked out by the B360 engine
+-- Factory, panel by panel (step 1): the job card of a box order and its panels, as worked out by the Boxkart engine
 CREATE TABLE prod_jobs (
   order_id   INT UNSIGNED NOT NULL PRIMARY KEY,
   job_no     VARCHAR(30) NOT NULL,
@@ -30556,3 +30592,586 @@ CREATE TABLE alert_events (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ALTER TABLE users
   ADD COLUMN alerts_seen_at DATETIME DEFAULT NULL;
+
+-- Boxkart · phase 61 · one Material master
+
+CREATE TABLE mat_master (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  code VARCHAR(20) NOT NULL,
+  name VARCHAR(160) NOT NULL,
+  cat VARCHAR(20) NOT NULL DEFAULT 'other',
+  unit VARCHAR(20) NOT NULL DEFAULT 'each',
+  buy_rate DECIMAL(12,2) NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  note VARCHAR(200) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NULL,
+  updated_by VARCHAR(80) NOT NULL DEFAULT '',
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_mat_code (code),
+  KEY ix_mat_cat (cat)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE mat_rate_log (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  material_id INT UNSIGNED NOT NULL,
+  old_rate DECIMAL(12,2) NOT NULL DEFAULT 0,
+  new_rate DECIMAL(12,2) NOT NULL DEFAULT 0,
+  source VARCHAR(20) NOT NULL DEFAULT 'manual',
+  ref VARCHAR(160) NOT NULL DEFAULT '',
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY ix_matlog_mat (material_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE cost_rates ADD COLUMN material_id INT UNSIGNED NULL, ADD COLUMN mat_factor DECIMAL(14,6) NOT NULL DEFAULT 1, ADD KEY ix_cr_mat (material_id);
+
+ALTER TABLE lib_item_options ADD COLUMN material_id INT UNSIGNED NULL, ADD COLUMN mat_factor DECIMAL(14,6) NOT NULL DEFAULT 1, ADD KEY ix_lio_mat (material_id);
+
+ALTER TABLE jw_materials ADD COLUMN material_id INT UNSIGNED NULL, ADD COLUMN mat_factor DECIMAL(14,6) NOT NULL DEFAULT 1, ADD KEY ix_jwm_mat (material_id);
+
+CREATE TABLE mat_rate_asks (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  material_id INT UNSIGNED NOT NULL,
+  old_rate DECIMAL(12,2) NOT NULL DEFAULT 0,
+  new_rate DECIMAL(12,2) NOT NULL DEFAULT 0,
+  qty DECIMAL(12,2) NOT NULL DEFAULT 0,
+  party VARCHAR(60) NOT NULL DEFAULT '',
+  ref_no VARCHAR(40) NOT NULL DEFAULT '',
+  buy_date DATE NULL,
+  status VARCHAR(12) NOT NULL DEFAULT 'pending',
+  asked_by VARCHAR(80) NOT NULL DEFAULT '',
+  asked_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  decided_by VARCHAR(80) NOT NULL DEFAULT '',
+  decided_at DATETIME NULL,
+  PRIMARY KEY (id),
+  KEY ix_mra_mat (material_id),
+  KEY ix_mra_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE client_mat_moves (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  kind VARCHAR(8) NOT NULL,
+  ref_type VARCHAR(8) NOT NULL,
+  ref_id INT UNSIGNED NOT NULL,
+  ref_no VARCHAR(40) NOT NULL DEFAULT '',
+  client_id INT UNSIGNED NULL,
+  client_name VARCHAR(160) NOT NULL DEFAULT '',
+  item VARCHAR(120) NOT NULL,
+  unit VARCHAR(20) NOT NULL DEFAULT 'pieces',
+  qty DECIMAL(12,2) NOT NULL DEFAULT 0,
+  move_date DATE NOT NULL,
+  doc_no VARCHAR(60) NOT NULL DEFAULT '',
+  note VARCHAR(200) NOT NULL DEFAULT '',
+  grn_item_id INT UNSIGNED NULL,
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_cmm_grn (grn_item_id),
+  KEY ix_cmm_ref (ref_type, ref_id),
+  KEY ix_cmm_client (client_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE pur_suppliers (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  code VARCHAR(20) NOT NULL,
+  name VARCHAR(140) NOT NULL,
+  contact VARCHAR(100) NOT NULL DEFAULT '',
+  phone VARCHAR(30) NOT NULL DEFAULT '',
+  email VARCHAR(120) NOT NULL DEFAULT '',
+  gstin VARCHAR(20) NOT NULL DEFAULT '',
+  state VARCHAR(60) NOT NULL DEFAULT '',
+  address VARCHAR(300) NOT NULL DEFAULT '',
+  credit_days INT NOT NULL DEFAULT 0,
+  supplies VARCHAR(200) NOT NULL DEFAULT '',
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_pursup_code (code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE pur_orders (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  po_no VARCHAR(30) NOT NULL,
+  po_date DATE NOT NULL,
+  supplier_id INT UNSIGNED NOT NULL,
+  expected_date DATE NULL,
+  status VARCHAR(12) NOT NULL DEFAULT 'draft',
+  note VARCHAR(300) NOT NULL DEFAULT '',
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_purpo_no (po_no),
+  KEY ix_purpo_sup (supplier_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE pur_order_lines (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  po_id INT UNSIGNED NOT NULL,
+  option_id INT UNSIGNED NULL,
+  colour VARCHAR(60) NOT NULL DEFAULT '',
+  item_text VARCHAR(200) NOT NULL DEFAULT '',
+  unit VARCHAR(20) NOT NULL DEFAULT 'piece',
+  qty DECIMAL(12,2) NOT NULL DEFAULT 0,
+  rate DECIMAL(12,2) NOT NULL DEFAULT 0,
+  gst_pct DECIMAL(5,2) NOT NULL DEFAULT 18,
+  PRIMARY KEY (id),
+  KEY ix_purpol_po (po_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE pur_grn (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  grn_no VARCHAR(30) NOT NULL,
+  po_id INT UNSIGNED NOT NULL,
+  grn_date DATE NOT NULL,
+  doc_no VARCHAR(60) NOT NULL DEFAULT '',
+  expenses DECIMAL(12,2) NOT NULL DEFAULT 0,
+  note VARCHAR(200) NOT NULL DEFAULT '',
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_purgrn_no (grn_no),
+  KEY ix_purgrn_po (po_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE pur_grn_lines (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  grn_id INT UNSIGNED NOT NULL,
+  po_line_id INT UNSIGNED NOT NULL,
+  qty DECIMAL(12,2) NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY ix_purgrnl_grn (grn_id),
+  KEY ix_purgrnl_line (po_line_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE pur_bills (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  supplier_id INT UNSIGNED NOT NULL,
+  po_id INT UNSIGNED NULL,
+  bill_no VARCHAR(60) NOT NULL,
+  bill_date DATE NOT NULL,
+  due_date DATE NULL,
+  amount DECIMAL(14,2) NOT NULL DEFAULT 0,
+  note VARCHAR(200) NOT NULL DEFAULT '',
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  taxable DECIMAL(14,2) NOT NULL DEFAULT 0,
+  gst_amount DECIMAL(14,2) NOT NULL DEFAULT 0,
+  igst TINYINT(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY ix_purbill_sup (supplier_id),
+  KEY ix_purbill_po (po_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE pur_payments (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  bill_id INT UNSIGNED NOT NULL,
+  pay_date DATE NOT NULL,
+  amount DECIMAL(14,2) NOT NULL DEFAULT 0,
+  mode VARCHAR(20) NOT NULL DEFAULT 'Bank transfer',
+  ref_no VARCHAR(60) NOT NULL DEFAULT '',
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY ix_purpay_bill (bill_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO counters (name, prefix, use_yymm, pad, next_no) VALUES ('pur_po', 'PO-', 1, 3, 1), ('pur_grn', 'PGRN-', 1, 3, 1), ('pur_sup', 'SUP-', 0, 3, 1);
+
+CREATE TABLE cal_events (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  team VARCHAR(10) NOT NULL DEFAULT 'sales',
+  kind VARCHAR(10) NOT NULL DEFAULT 'task',
+  title VARCHAR(160) NOT NULL,
+  ev_date DATE NOT NULL,
+  ev_time VARCHAR(5) NOT NULL DEFAULT '',
+  note VARCHAR(300) NOT NULL DEFAULT '',
+  done_at DATETIME NULL,
+  done_by VARCHAR(80) NOT NULL DEFAULT '',
+  by_user INT UNSIGNED NULL,
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  status VARCHAR(12) NOT NULL DEFAULT 'scheduled',
+  stage VARCHAR(10) NOT NULL DEFAULT '',
+  priority VARCHAR(6) NOT NULL DEFAULT 'Medium',
+  category VARCHAR(30) NOT NULL DEFAULT '',
+  owner VARCHAR(80) NOT NULL DEFAULT '',
+  client VARCHAR(120) NOT NULL DEFAULT '',
+  place VARCHAR(80) NOT NULL DEFAULT '',
+  dept VARCHAR(20) NOT NULL DEFAULT '',
+  work VARCHAR(120) NOT NULL DEFAULT '',
+  progress TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  ref_no VARCHAR(20) NOT NULL DEFAULT '',
+  PRIMARY KEY (id),
+  KEY ix_cal_date (ev_date),
+  KEY ix_cal_team (team),
+  KEY ix_cal_kind (kind, stage)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE att_days (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id INT UNSIGNED NOT NULL,
+  att_date DATE NOT NULL,
+  in_at DATETIME NOT NULL,
+  in_lat DECIMAL(9,6) NULL,
+  in_lng DECIMAL(9,6) NULL,
+  in_acc INT NULL,
+  out_at DATETIME NULL,
+  out_lat DECIMAL(9,6) NULL,
+  out_lng DECIMAL(9,6) NULL,
+  out_acc INT NULL,
+  note VARCHAR(200) NOT NULL DEFAULT '',
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_att_user_day (user_id, att_date),
+  KEY ix_att_date (att_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE hr_employees (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  code VARCHAR(12) NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  user_id INT UNSIGNED NULL,
+  desig VARCHAR(80) NOT NULL DEFAULT '',
+  dept VARCHAR(40) NOT NULL DEFAULT 'Office',
+  doj DATE NULL,
+  phone VARCHAR(30) NOT NULL DEFAULT '',
+  email VARCHAR(120) NOT NULL DEFAULT '',
+  ctc DECIMAL(12,2) NOT NULL DEFAULT 0,
+  has_pf TINYINT(1) NOT NULL DEFAULT 1,
+  has_esi TINYINT(1) NOT NULL DEFAULT 0,
+  emergency VARCHAR(120) NOT NULL DEFAULT '',
+  status VARCHAR(10) NOT NULL DEFAULT 'active',
+  dol DATE NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_hremp_code (code),
+  KEY ix_hremp_user (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE hr_leaves (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  emp_id INT UNSIGNED NOT NULL,
+  ltype VARCHAR(4) NOT NULL,
+  from_date DATE NOT NULL,
+  to_date DATE NOT NULL,
+  half TINYINT(1) NOT NULL DEFAULT 0,
+  days DECIMAL(5,1) NOT NULL DEFAULT 0,
+  reason VARCHAR(200) NOT NULL DEFAULT '',
+  status VARCHAR(10) NOT NULL DEFAULT 'pending',
+  decided_by VARCHAR(80) NOT NULL DEFAULT '',
+  decided_note VARCHAR(200) NOT NULL DEFAULT '',
+  decided_at DATETIME NULL,
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY ix_hrleave_emp (emp_id),
+  KEY ix_hrleave_dates (from_date, to_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE hr_payroll (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  ym CHAR(7) NOT NULL,
+  finalised_at DATETIME NOT NULL,
+  finalised_by VARCHAR(80) NOT NULL DEFAULT '',
+  paid_at DATETIME NULL,
+  paid_by VARCHAR(80) NOT NULL DEFAULT '',
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_hrpay_ym (ym)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE hr_payroll_rows (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  payroll_id INT UNSIGNED NOT NULL,
+  emp_id INT UNSIGNED NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  dept VARCHAR(40) NOT NULL DEFAULT '',
+  ctc DECIMAL(12,2) NOT NULL DEFAULT 0,
+  work_days DECIMAL(5,1) NOT NULL DEFAULT 0,
+  present DECIMAL(5,1) NULL,
+  paid_leave DECIMAL(5,1) NOT NULL DEFAULT 0,
+  lop DECIMAL(5,1) NOT NULL DEFAULT 0,
+  pay_days DECIMAL(5,1) NOT NULL DEFAULT 0,
+  gross DECIMAL(12,2) NOT NULL DEFAULT 0,
+  pf DECIMAL(12,2) NOT NULL DEFAULT 0,
+  esi DECIMAL(12,2) NOT NULL DEFAULT 0,
+  other DECIMAL(12,2) NOT NULL DEFAULT 0,
+  net DECIMAL(12,2) NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY ix_hrpayrow_run (payroll_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE hr_pay_adj (
+  ym CHAR(7) NOT NULL,
+  emp_id INT UNSIGNED NOT NULL,
+  lop DECIMAL(5,1) NOT NULL DEFAULT 0,
+  other DECIMAL(12,2) NOT NULL DEFAULT 0,
+  PRIMARY KEY (ym, emp_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE hr_kras (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  emp_id INT UNSIGNED NOT NULL,
+  title VARCHAR(160) NOT NULL,
+  weight DECIMAL(5,1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY ix_hrkra_emp (emp_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE hr_reviews (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  emp_id INT UNSIGNED NOT NULL,
+  period VARCHAR(20) NOT NULL DEFAULT '',
+  score DECIMAL(3,2) NOT NULL DEFAULT 0,
+  detail VARCHAR(600) NOT NULL DEFAULT '',
+  note VARCHAR(300) NOT NULL DEFAULT '',
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY ix_hrrev_emp (emp_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE hr_holidays (
+  hol_date DATE NOT NULL,
+  name VARCHAR(80) NOT NULL,
+  PRIMARY KEY (hol_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE fin_budget (
+  head VARCHAR(20) NOT NULL,
+  amount DECIMAL(12,2) NOT NULL DEFAULT 0,
+  updated_by VARCHAR(80) NOT NULL DEFAULT '',
+  updated_at DATETIME NULL,
+  PRIMARY KEY (head)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE fin_expenses (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  exp_date DATE NOT NULL,
+  head VARCHAR(20) NOT NULL,
+  amount DECIMAL(12,2) NOT NULL DEFAULT 0,
+  note VARCHAR(120) NOT NULL DEFAULT '',
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY ix_finexp_date (exp_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE mc_machines (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  code VARCHAR(12) NOT NULL,
+  name VARCHAR(60) NOT NULL,
+  mtype VARCHAR(30) NOT NULL DEFAULT 'Other',
+  hrs DECIMAL(4,1) NOT NULL DEFAULT 8,
+  shifts TINYINT UNSIGNED NOT NULL DEFAULT 1,
+  status VARCHAR(10) NOT NULL DEFAULT 'ok',
+  next_service DATE NULL,
+  note VARCHAR(160) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY ux_mc_code (code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE mc_alloc (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  alloc_date DATE NOT NULL,
+  machine_id INT UNSIGNED NOT NULL,
+  ref VARCHAR(40) NOT NULL,
+  hrs DECIMAL(4,1) NOT NULL DEFAULT 0,
+  note VARCHAR(120) NOT NULL DEFAULT '',
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY ix_mcalloc_day (alloc_date, machine_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE mc_log (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  machine_id INT UNSIGNED NOT NULL,
+  log_date DATE NOT NULL,
+  kind VARCHAR(20) NOT NULL,
+  note VARCHAR(160) NOT NULL DEFAULT '',
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY ix_mclog_m (machine_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE client_updates (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  client_id INT UNSIGNED NOT NULL,
+  upd_date DATE NOT NULL,
+  body TEXT NOT NULL,
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  posts SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+  posted_at DATETIME NOT NULL,
+  wa_at DATETIME NULL,
+  seen_at DATETIME NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY ux_cu_day (client_id, upd_date),
+  KEY ix_cu_date (upd_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE mi_slips (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  slip_no VARCHAR(20) NOT NULL,
+  slip_date DATE NOT NULL,
+  kind VARCHAR(10) NOT NULL DEFAULT 'issue',
+  ref_kind VARCHAR(10) NOT NULL DEFAULT 'other',
+  ref_no VARCHAR(40) NOT NULL DEFAULT '',
+  order_id INT UNSIGNED NULL,
+  job_id INT UNSIGNED NULL,
+  taken_by VARCHAR(80) NOT NULL DEFAULT '',
+  note VARCHAR(160) NOT NULL DEFAULT '',
+  amount DECIMAL(12,2) NOT NULL DEFAULT 0,
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY ux_mi_no (slip_no),
+  KEY ix_mi_order (order_id),
+  KEY ix_mi_job (job_id),
+  KEY ix_mi_date (slip_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE mi_lines (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  slip_id INT UNSIGNED NOT NULL,
+  item_id INT UNSIGNED NOT NULL,
+  option_id INT UNSIGNED NOT NULL,
+  colour VARCHAR(60) NOT NULL DEFAULT '',
+  qty DECIMAL(10,2) NOT NULL DEFAULT 0,
+  rate DECIMAL(12,2) NOT NULL DEFAULT 0,
+  amount DECIMAL(12,2) NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY ix_mil_slip (slip_id),
+  KEY ix_mil_opt (option_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE sc_counts (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  count_no VARCHAR(20) NOT NULL,
+  count_date DATE NOT NULL,
+  cat VARCHAR(40) NOT NULL DEFAULT '',
+  note VARCHAR(160) NOT NULL DEFAULT '',
+  status VARCHAR(10) NOT NULL DEFAULT 'draft',
+  diff_value DECIMAL(12,2) NOT NULL DEFAULT 0,
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  posted_by VARCHAR(80) NOT NULL DEFAULT '',
+  posted_at DATETIME NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY ux_sc_no (count_no)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE sc_lines (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  count_id INT UNSIGNED NOT NULL,
+  item_id INT UNSIGNED NOT NULL,
+  option_id INT UNSIGNED NOT NULL,
+  colour VARCHAR(60) NOT NULL DEFAULT '',
+  sys_qty DECIMAL(10,2) NOT NULL DEFAULT 0,
+  counted DECIMAL(10,2) NULL,
+  rate DECIMAL(12,2) NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY ix_scl_count (count_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO counters (name, prefix, use_yymm, pad, next_no) VALUES ('mi_slip', 'MI-', 1, 3, 1), ('sc_count', 'SC-', 1, 3, 1);
+
+-- ---------- phase 79 · site labour attendance; the task numbers of the calendar ----------
+CREATE TABLE site_att (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  who_kind VARCHAR(4) NOT NULL DEFAULT 'user',
+  who_id INT UNSIGNED NOT NULL,
+  job_kind VARCHAR(5) NOT NULL DEFAULT 'order',
+  job_id INT UNSIGNED NOT NULL,
+  job_no VARCHAR(30) NOT NULL DEFAULT '',
+  in_at DATETIME NOT NULL,
+  in_lat DECIMAL(9,6) NULL,
+  in_lng DECIMAL(9,6) NULL,
+  in_acc INT NULL,
+  out_at DATETIME NULL,
+  out_lat DECIMAL(9,6) NULL,
+  out_lng DECIMAL(9,6) NULL,
+  out_acc INT NULL,
+  rate DECIMAL(10,2) NOT NULL DEFAULT 0,
+  closed_by VARCHAR(80) NOT NULL DEFAULT '',
+  PRIMARY KEY (id),
+  KEY ix_satt_who (who_kind, who_id, out_at),
+  KEY ix_satt_job (job_kind, job_id),
+  KEY ix_satt_in (in_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE site_rates (
+  who_kind VARCHAR(4) NOT NULL,
+  who_id INT UNSIGNED NOT NULL,
+  rate DECIMAL(10,2) NOT NULL DEFAULT 0,
+  updated_by VARCHAR(80) NOT NULL DEFAULT '',
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (who_kind, who_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO counters (name, prefix, use_yymm, pad, next_no) VALUES ('cal_task', 'TK-', 0, 4, 1);
+
+-- ---------- phase 80 · purchase returns to a supplier, with the debit note ----------
+CREATE TABLE pur_returns (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  ret_no VARCHAR(30) NOT NULL,
+  ret_date DATE NOT NULL,
+  po_id INT UNSIGNED NOT NULL,
+  supplier_id INT UNSIGNED NOT NULL,
+  challan VARCHAR(60) NOT NULL DEFAULT '',
+  vehicle VARCHAR(40) NOT NULL DEFAULT '',
+  note VARCHAR(200) NOT NULL DEFAULT '',
+  sub DECIMAL(14,2) NOT NULL DEFAULT 0,
+  gst DECIMAL(14,2) NOT NULL DEFAULT 0,
+  total DECIMAL(14,2) NOT NULL DEFAULT 0,
+  status VARCHAR(10) NOT NULL DEFAULT 'open',
+  bill_id INT UNSIGNED NULL,
+  settle_ref VARCHAR(80) NOT NULL DEFAULT '',
+  settled_at DATETIME NULL,
+  settled_by VARCHAR(80) NOT NULL DEFAULT '',
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY ux_pret_no (ret_no),
+  KEY ix_pret_sup (supplier_id, status),
+  KEY ix_pret_po (po_id),
+  KEY ix_pret_bill (bill_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE pur_return_lines (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  return_id INT UNSIGNED NOT NULL,
+  po_line_id INT UNSIGNED NOT NULL,
+  option_id INT UNSIGNED NOT NULL,
+  colour VARCHAR(60) NOT NULL DEFAULT '',
+  qty DECIMAL(12,2) NOT NULL DEFAULT 0,
+  rate DECIMAL(12,2) NOT NULL DEFAULT 0,
+  gst_pct DECIMAL(5,2) NOT NULL DEFAULT 0,
+  reason VARCHAR(60) NOT NULL DEFAULT '',
+  PRIMARY KEY (id),
+  KEY ix_pretl_ret (return_id),
+  KEY ix_pretl_line (po_line_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO counters (name, prefix, use_yymm, pad, next_no) VALUES ('pur_ret', 'DN-', 1, 3, 1);
+
+-- ---------- phase 81 · supplier quotes and the price comparison ----------
+CREATE TABLE pur_quotes (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  supplier_id INT UNSIGNED NOT NULL,
+  option_id INT UNSIGNED NOT NULL,
+  rate DECIMAL(12,2) NOT NULL DEFAULT 0,
+  gst_pct DECIMAL(5,2) NOT NULL DEFAULT 18,
+  moq DECIMAL(12,2) NOT NULL DEFAULT 0,
+  lead_days SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  quote_date DATE NOT NULL,
+  valid_till DATE NULL,
+  note VARCHAR(160) NOT NULL DEFAULT '',
+  by_name VARCHAR(80) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY ix_pq_opt (option_id, supplier_id, quote_date),
+  KEY ix_pq_sup (supplier_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

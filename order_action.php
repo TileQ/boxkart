@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Orders · every save for an order
+ * Boxkart · Orders · every save for an order
  *   save       create or edit (while To approve)      approve    To approve -> Payment due
  *   payment    record a receipt or refund             pay_check  the bank check of a receipt
  *   to_prod    Payment due -> In production           ready      In production -> Ready to dispatch
@@ -143,7 +143,7 @@ if ($do === 'quote_lines') {
         $no = next_no('order');
         $pin = isset($r['pincode']) && preg_match('/^[1-9][0-9]{5}$/', (string) $r['pincode']) ? (string) $r['pincode'] : '';
         $id = insert('orders', array('order_no' => $no, 'client_id' => $cl['id'], 'channel' => 'box', 'title' => mb_substr(isset($r['name']) ? (string) $r['name'] : '', 0, 150), 'order_date' => today(), 'site_address' => (string) $cl['address'],
-            'gst_pct' => (float) setting('order_gst_pct', 18), 'advance_pct' => (float) setting('order_advance_pct', 50), 'source' => 'office', 'qf_state' => 'review', 'site_pincode' => $pin, 'gst_intra' => substr((string) $cl['gstin'], 0, 2) === '33' || $cl['gstin'] === '' ? 1 : 0,
+            'gst_pct' => (float) setting('order_gst_pct', 18), 'advance_pct' => (float) setting('order_advance_pct', 80), 'source' => 'office', 'qf_state' => 'review', 'site_pincode' => $pin, 'gst_intra' => substr((string) $cl['gstin'], 0, 2) === '33' || $cl['gstin'] === '' ? 1 : 0,
             'spec_name' => mb_substr(isset($r['specName']) ? (string) $r['specName'] : '', 0, 100)));
         order_log($id, 'Order placed by the office in the client\'s name, on Box Units');
         $first = true;
@@ -202,7 +202,7 @@ $move = function ($from, $set, $note) use ($o, $id, $back) {
 };
 
 if ($do === 'estimate' || $do === 'quotation') {
-    // steps 3 and 5: B360 sends the estimation (again after each revision), and after the client accepts it, the quotation
+    // steps 3 and 5: Boxkart sends the estimation (again after each revision), and after the client accepts it, the quotation
     if ($o['stage'] !== 'confirm') {
         flash('warn', $o['order_no'] . ' has already moved. Check its stage.');
         redirect($back);
@@ -383,7 +383,7 @@ if ($do === 'deliver') {
     redirect($back);
 }
 if ($do === 'chg_answer') {
-    // the client asked for a change on Track Orders: B360 agrees (the lines are changed here) or declines, with a note
+    // the client asked for a change on Track Orders: Boxkart agrees (the lines are changed here) or declines, with a note
     $cg = row("SELECT * FROM order_changes WHERE id = ? AND order_id = ? AND status = 'open'", array((int) post('chg'), $id));
     $agree = post('answer') === 'agree';
     $note = mb_substr(post('note'), 0, 500);

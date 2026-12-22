@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Quotation · download the design file of a quotation (only for signed-in users) */
+/** Boxkart · Job Work · Quotation · download the design file of a quotation (only for signed-in users) */
 require __DIR__ . '/includes/init.php';
 
 $q = row('SELECT design_file, design_file_name FROM jw_quotations WHERE id = ?', array((int) get('id')));

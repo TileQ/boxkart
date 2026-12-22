@@ -1,5 +1,5 @@
 <?php
-/** B360 · the public website and the client portal: client sign-in, page frame, prices a client sees */
+/** Boxkart · the public website and the client portal: client sign-in, page frame, prices a client sees */
 if (!defined('APP_NAME')) {
     exit;
 }
@@ -41,10 +41,10 @@ function assist_note($what, $ref = '')
     insert('assist_log', array('user_id' => $a['by'], 'user_name' => $a['name'], 'client_id' => $a['client_id'], 'what' => $what, 'ref' => $ref));
 }
 
-/** In assisted mode B360 prepares the work; accepting, approving and paying stay with the client. */
+/** In assisted mode Boxkart prepares the work; accepting, approving and paying stay with the client. */
 function assist_blocked_msg()
 {
-    return 'In assisted mode B360 prepares the work. The client accepts, approves and pays in their own login.';
+    return 'In assisted mode Boxkart prepares the work. The client accepts, approves and pays in their own login.';
 }
 
 function portal_client()
@@ -64,7 +64,7 @@ function portal_client()
             $__as = assist_on();
             if ($__as) {
                 $c['must_change'] = 0;
-                $c['person'] = 'B360 (' . $__as['name'] . ') for ' . $c['name'];
+                $c['person'] = 'Boxkart (' . $__as['name'] . ') for ' . $c['name'];
             }
             if (!empty($_SESSION['cmid'])) {
                 $m = row("SELECT * FROM client_members WHERE id = ? AND client_id = ? AND status = 'Active'", array((int) $_SESSION['cmid'], $c['id']));
@@ -110,8 +110,11 @@ function require_client()
 function portal_attempt_login($login_id, $password)
 {
     $bad = 'The Client ID or password is not correct.';
-    $a = row('SELECT * FROM client_accounts WHERE login_id = ?', array(mb_strtoupper(trim($login_id))));
-    $mem = $a ? null : row('SELECT m.*, a.status AS firm_status FROM client_members m JOIN client_accounts a ON a.id = m.account_id WHERE m.login_id = ?', array(mb_strtoupper(trim($login_id))));
+    // B360 is now Boxkart: a login typed with its old B360- ID is read as the BK- ID, and the other way round
+    $__id = mb_strtoupper(trim($login_id));
+    $__alt = strpos($__id, 'B360-') === 0 ? 'BK-' . substr($__id, 5) : (strpos($__id, 'BK-') === 0 ? 'B360-' . substr($__id, 3) : $__id);
+    $a = row('SELECT * FROM client_accounts WHERE login_id IN (?, ?) ORDER BY login_id = ? DESC LIMIT 1', array($__id, $__alt, $__id));
+    $mem = $a ? null : row('SELECT m.*, a.status AS firm_status FROM client_members m JOIN client_accounts a ON a.id = m.account_id WHERE m.login_id IN (?, ?) ORDER BY m.login_id = ? DESC LIMIT 1', array($__id, $__alt, $__id));
     if ($mem) {
         // a team login of a client firm: the same rules as the firm's own login
         if ($mem['status'] !== 'Active' || $mem['firm_status'] !== 'Active') {
@@ -141,7 +144,7 @@ function portal_attempt_login($login_id, $password)
         return array(false, $bad);
     }
     if ($a['status'] !== 'Active') {
-        return array(false, 'This login is disabled. Please call B360.');
+        return array(false, 'This login is disabled. Please call Boxkart.');
     }
     if ($a['locked_until'] && strtotime($a['locked_until']) > time()) {
         return array(false, 'Too many wrong passwords. Try again in ' . (int) ceil((strtotime($a['locked_until']) - time()) / 60) . ' minutes.');
@@ -315,10 +318,14 @@ function portal_head($title, $active = '')
         unset($nav['catalogue.php']);
     }
     $n = $c && !empty($_SESSION['cart']) ? count($_SESSION['cart']) : 0;
-    echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . e($title) . ' · ' . e(setting('company_name', APP_NAME)) . '</title>'
+    echo '<!doctype html><html lang="en"><head><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . e($title) . ' · ' . e(setting('company_name', BRAND)) . '</title>'
         . '<meta name="description" content="' . e(setting('site_intro')) . '">'
-        . '<link rel="stylesheet" href="assets/css/app.css?v=2"><link rel="stylesheet" href="assets/css/theme.css?v=5"><link rel="stylesheet" href="assets/css/site.css?v=9"><link rel="stylesheet" href="assets/css/boxpic.css?v=1"></head><body class="site">'
-        . '<header class="sitebar"><a class="sbrand" href="' . ($c ? 'portal.php' : 'home.php') . '"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4ea72e"/><path d="M16 6.5 7.5 10.8v10.4L16 25.5l8.5-4.3V10.8z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 10.8 16 15l8.5-4.2M16 15v10.5M11.7 8.7l8.6 4.3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg><b>B360</b><span>' . e(APP_TAGLINE) . '</span></a><nav>';
+        . '<link rel="stylesheet" href="assets/css/app.css?v=2"><link rel="stylesheet" href="assets/css/theme.css?v=5"><link rel="stylesheet" href="assets/css/site.css?v=10"><link rel="stylesheet" href="assets/css/boxpic.css?v=1"></head><body class="site">'
+        . '<header class="sitebar"><a class="sbrand" href="' . ($c ? 'portal.php' : 'home.php') . '"><img src="assets/logo.svg" alt="Boxkart" style="height:32px;width:auto;display:block"><span>' . e(BRAND_TAG) . '</span></a><nav>';
+    if ($c && function_exists('cu_ready') && cu_ready()) {
+        $__cu = cu_unseen($c['id']);
+        $nav['portal_updates.php'] = 'Daily updates' . ($__cu ? ' (' . $__cu . ')' : '');
+    }
     foreach ($nav as $href => $label) {
         echo '<a href="' . $href . '"' . ($active === $href ? ' class="on"' : '') . '>' . e($label) . '</a>';
     }
@@ -338,7 +345,7 @@ function portal_head($title, $active = '')
     if ($__as) {
         // the HTML's assisted-session bar
         assist_note('Opened ' . $title);
-        echo '<div class="as-bar" role="status" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#7a4b00;color:#fff;padding:9px 18px;font-size:14px"><span><b>B360 assisting ' . e($c['company']) . '</b> · you are ' . e($__as['name'])
+        echo '<div class="as-bar" role="status" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#7a4b00;color:#fff;padding:9px 18px;font-size:14px"><span><b>Boxkart assisting ' . e($c['company']) . '</b> · you are ' . e($__as['name'])
             . '. Everything here is saved on the client\'s account and logged; the client reviews, approves and pays in their own login.</span><form method="post" action="assist_action.php" style="margin:0">' . csrf_field()
             . '<input type="hidden" name="do" value="end"><button class="btn" type="submit" style="background:#fff;color:#7a4b00">End assisted session</button></form></div>';
     }
@@ -362,12 +369,12 @@ function portal_foot()
             $ways[] = array('home.php?way=' . $k . '#ways', $n);
         }
     }
-    echo '</main><footer class="sitefoot cols"><div class="about"><b>B360</b> <span>by ' . e(setting('company_legal', 'Homik Industries')) . '</span><p>Carcasses, shutters, panels and complete modular units, factory-made in standard or custom sizes to your specification, for interior designers, architects, engineers, carpenters and interior professionals.</p>'
+    echo '</main><footer class="sitefoot cols"><div class="about"><b>Boxkart</b> <span>by ' . e(setting('company_legal', 'Homik Industries')) . '</span><p>Carcasses, shutters, panels and complete modular units, factory-made in standard or custom sizes to your specification, for interior designers, architects, engineers, carpenters and interior professionals.</p>'
         . ($ph !== '' ? '<p><a href="tel:' . e($tel) . '"><b>Call ' . e($ph) . '</b></a></p>' : '') . '<p>' . nl2br(e(setting('company_address'))) . '</p>' . (setting('company_gstin') ? '<p>GSTIN ' . e(setting('company_gstin')) . '</p>' : '') . '</div>'
         . $col('WAYS TO ORDER', $ways)
-        . $col('ACCOUNT', array(array('portal_login.php', 'Login'), array('join.php', 'Request a login'), array('partner_join.php', 'Join as a partner'), array('fxp_login.php', 'Fixio partner login'), array('fxt_login.php', 'Fixio technician login'), array('login.php', 'B360 team login')))
-        . $col('HELP', array_merge(array(array('catalogue.php', 'Box prices'), array('home.php#faq', 'FAQ'), array('home.php#access', 'How to get access'), array('service.php', 'Fixio service')), $ph !== '' ? array(array('tel:' . $tel, 'Call us · ' . $ph)) : array()))
-        . '<p class="fine">&copy; ' . date('Y') . ' B360 by ' . e(setting('company_legal', 'Homik Industries')) . '. Prices are per box, before GST. Delivery is from our Coimbatore factory.</p></footer>'
+        . $col('ACCOUNT', array(array('portal_login.php', 'Login'), array('join.php', 'Request a login'), array('partner_join.php', 'Join as a partner'), array('fxp_login.php', 'Fixio partner login'), array('fxt_login.php', 'Fixio technician login'), array('login.php', 'Boxkart team login')))
+        . $col('HELP', array_merge(array(array('catalogue.php', 'Box prices'), array('home.php#nh-how', 'How Boxkart works'), array('service.php', 'Fixio service'), array('policy.php?p=terms', 'Terms of use'), array('policy.php?p=privacy', 'Privacy policy'), array('policy.php?p=refund', 'Refund and cancellation')), $ph !== '' ? array(array('tel:' . $tel, 'Call us · ' . $ph)) : array()))
+        . '<p class="fine">&copy; ' . date('Y') . ' Boxkart by ' . e(setting('company_legal', 'Homik Industries')) . '.</p></footer>'
                 . (portal_client() ? '' : site_float())
         . '<div class="toast" id="toast" role="status"></div><script src="assets/js/app.js?v=2"></script></body></html>';
 }
@@ -441,7 +448,7 @@ function portal_quote_html($client)
     }
     $tax = round($sub * $gst / 100);
     return $h . '</div><div class="qp-tot"><div><span>Boxes</span><b>' . money($sub) . '</b></div><div><span>GST ' . qty($gst) . '%</span><b>' . money($tax) . '</b></div><div class="g"><span>Total</span><b>' . money($sub + $tax) . '</b></div></div>'
-        . '<a class="btn qp-go" href="portal_cart.php">Review and submit</a><p class="qp-note">Prices are checked again when you submit. B360 confirms the order and tells you the advance to pay.</p>';
+        . '<a class="btn qp-go" href="portal_cart.php">Review and submit</a><p class="qp-note">Prices are checked again when you submit. Boxkart confirms the order and tells you the advance to pay.</p>';
 }
 
 /* ---------- the client's quotes in progress and saved specifications (Box Units page), in tables ---------- */
@@ -707,7 +714,7 @@ function portal_engine_orders($clientId)
         $qf['st'] = $r['qf_state'] !== '' ? $r['qf_state'] : 'approved';
         $qf['est'] = array();
         if ($r['est_no'] !== '') {
-            $qf['est'][] = array('no' => $r['est_no'], 'rev' => (int) $r['est_rev'], 'at' => $ms($r['est_at']), 'valid' => $ms($r['est_valid'] . ' 23:59:59'), 'amt' => (float) $r['est_amount'], 'note' => '', 'by' => 'B360');
+            $qf['est'][] = array('no' => $r['est_no'], 'rev' => (int) $r['est_rev'], 'at' => $ms($r['est_at']), 'valid' => $ms($r['est_valid'] . ' 23:59:59'), 'amt' => (float) $r['est_amount'], 'note' => '', 'by' => 'Boxkart');
         }
         $qf['revs'] = array();
         foreach (rows('SELECT message, created_at FROM order_revisions WHERE order_id = ? ORDER BY id', array($r['id'])) as $v) {
@@ -783,7 +790,7 @@ function portal_engine_orders($clientId)
             $o['assist'] = array('by' => 'U' . (int) $r['assist_by'], 'name' => $r['assist_name'], 'at' => $ms($r['assist_at']));
         }
         $qs = $r['qf_state'];
-        // the engine's own "quote ready" state needs B360's quote built inside the engine; here the quotation steps carry the estimation and quotation instead
+        // the engine's own "quote ready" state needs Boxkart's quote built inside the engine; here the quotation steps carry the estimation and quotation instead
         $o['status'] = $r['stage'] === 'cancelled' ? 'cancelled' : (in_array($qs, array('estimate', 'revise', 'accepted', 'quoted', 'approved'), true) || $r['stage'] !== 'confirm' ? 'estimation'
             : ($o['kind'] === 'm2d' ? (in_array($r['visit_state'], array('scheduled', 'measured'), true) ? $r['visit_state'] : 'booked') : 'received'));
         if ($o['kind'] === 'm2d' && $r['visit_at']) {
@@ -793,7 +800,7 @@ function portal_engine_orders($clientId)
         }
         $qf = array('src' => $o['kind'], 'docs' => array(), 'st' => $qs !== '' ? $qs : 'review', 'est' => array(), 'revs' => array(), 'qt' => null, 'ap' => null);
         if ($r['est_no'] !== '') {
-            $qf['est'][] = array('no' => $r['est_no'], 'rev' => (int) $r['est_rev'], 'at' => $ms($r['est_at']), 'valid' => $ms($r['est_valid'] . ' 23:59:59'), 'amt' => (float) $r['est_amount'], 'note' => '', 'by' => 'B360');
+            $qf['est'][] = array('no' => $r['est_no'], 'rev' => (int) $r['est_rev'], 'at' => $ms($r['est_at']), 'valid' => $ms($r['est_valid'] . ' 23:59:59'), 'amt' => (float) $r['est_amount'], 'note' => '', 'by' => 'Boxkart');
         }
         foreach (rows('SELECT message, created_at FROM order_revisions WHERE order_id = ? ORDER BY id', array($r['id'])) as $v) {
             $qf['revs'][] = array('at' => $ms($v['created_at']), 'msg' => $v['message']);
@@ -830,7 +837,7 @@ function portal_engine_orders($clientId)
     return array('orders' => $orders, 'pays' => $pays, 'ids' => $ids, 'biz' => $biz, 'reqs' => $reqs, 'm2d' => array('cap' => $mc['cap'], 'hrs' => $mc['hrs'], 'slots' => $slots, 'fee' => array('fee' => $mc['fee1'], 'farFee' => $mc['fee2'], 'fee3' => $mc['fee3'])));
 }
 
-/* ---------- chat and support tickets between a client and B360 ---------- */
+/* ---------- chat and support tickets between a client and Boxkart ---------- */
 
 /** The financial year of a date, as on invoices: 2026-27. */
 function fy_of($date)

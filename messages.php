@@ -1,5 +1,5 @@
 <?php
-/** B360 · Orders · Messages: chats and support tickets from clients (Box Units portal). Read a thread, reply, and close or reopen a ticket. */
+/** Boxkart · Orders · Messages: chats and support tickets from clients (Box Units portal). Read a thread, reply, and close or reopen a ticket. */
 require __DIR__ . '/includes/init.php';
 
 if (!order_can('office')) {

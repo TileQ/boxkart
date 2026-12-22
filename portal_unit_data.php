@@ -1,5 +1,5 @@
 <?php
-/** B360 · client portal · data for the Box Units page: the price and choices of one box (JSON), and the quote panel (HTML). Prices come from the server price table. */
+/** Boxkart · client portal · data for the Box Units page: the price and choices of one box (JSON), and the quote panel (HTML). Prices come from the server price table. */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 
@@ -11,6 +11,7 @@ if (get('do') === 'costing') {
     $__F = (float) $__c['F'];
     unset($__c['F']);
     $__c['cat'] = engine_catalog();
+    $__c['cat']['cmx'] = null; // the Cost management masters are for the office only
     if (is_array($__c['cat']['uxr'])) {
         array_walk_recursive($__c['cat']['uxr'], function (&$v) use ($__F) {
             if (is_int($v) || is_float($v)) {
@@ -72,7 +73,7 @@ if ($err === '') {
     }
     if (empty($out['price'])) {
         $out['ok'] = false;
-        $out['msg'] = 'This box has no price in that size yet. Ask B360.';
+        $out['msg'] = 'This box has no price in that size yet. Ask Boxkart.';
     }
 }
 echo json_encode($out);

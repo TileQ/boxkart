@@ -1,5 +1,5 @@
 <?php
-/** B360 · factory on the HTML's own screens: MySQL orders handed to the B360 engine, panel by panel. */
+/** Boxkart · factory on the HTML's own screens: MySQL orders handed to the Boxkart engine, panel by panel. */
 
 /** Stages of an order that are in the factory. */
 function factory_stages()
@@ -341,4 +341,29 @@ function factory_engine_staff()
         }
     }
     return $out;
+}
+
+/**
+ * Every client's orders as the engine keeps them, for Cost management (dashboard, cost sheets, profitability, reports).
+ * Orders made before the Box Units screens, and drawing, M2D and cutlist requests, have no box lines of the engine and cannot be costed there; their count is returned in 'old'.
+ */
+function cost_engine_clients()
+{
+    $out = array();
+    $biz = array();
+    foreach (rows('SELECT c.* FROM jw_clients c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.client_id = c.id AND o.engine_json IS NOT NULL) ORDER BY c.id') as $c) {
+        $eo = portal_engine_orders((int) $c['id']);
+        $biz = $eo['biz'];
+        if ($eo['orders']) {
+            $out[] = array('id' => 'PHP-' . (int) $c['id'], 'firm' => $c['company'], 'name' => (string) $c['name'], 'phone' => (string) $c['phone'], 'addr' => (string) $c['address'], 'orders' => $eo['orders'], 'pays' => $eo['pays']);
+        }
+    }
+    $n = 0;
+    foreach ($out as $c) {
+        foreach ($c['orders'] as $o) {
+            $n += isset($o['stage']) && $o['stage'] === 'cancelled' ? 0 : 1;
+        }
+    }
+    // orders the engine cannot cost: made before the Box Units screens, and drawing, M2D and cutlist requests (no box lines of the engine)
+    return array('clients' => $out, 'biz' => $biz, 'old' => max(0, (int) val("SELECT COUNT(*) FROM orders WHERE stage <> 'cancelled'") - $n));
 }

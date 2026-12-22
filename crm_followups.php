@@ -1,5 +1,5 @@
 <?php
-/** B360 · Customers · Follow-ups and reactivations */
+/** Boxkart · Customers · Follow-ups and reactivations */
 require __DIR__ . '/includes/init.php';
 
 $tab = in_array(get('tab'), array('open', 'today', 'overdue', 'done', 'all'), true) ? get('tab') : 'open';

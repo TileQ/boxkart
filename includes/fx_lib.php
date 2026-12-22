@@ -1,5 +1,5 @@
 <?php
-/** B360 · Fixio (installation and service) and the partner network */
+/** Boxkart · Fixio (installation and service) and the partner network */
 if (!defined('APP_NAME')) {
     exit;
 }
@@ -59,7 +59,7 @@ function fx_orders($where = '', $params = array())
     return rows("SELECT o.*, t.name AS team FROM fx_orders o LEFT JOIN fx_teams t ON t.id = o.team_id WHERE 1 = 1 $where ORDER BY o.id DESC", $params);
 }
 
-/** Is this timeline line about B360's own cost (a sub-contractor, a payment to one, an expense)? The client never sees such a line. */
+/** Is this timeline line about Boxkart's own cost (a sub-contractor, a payment to one, an expense)? The client never sees such a line. */
 function fx_log_internal($note)
 {
     return (bool) preg_match('/^(Work offered to|Work taken back|Sub-contract|Sub-contractor|Paid the partner|Paid to the sub-contractor|Payment to the partner|Extra claim|Approved extra for the partner|Expense|Offer withdrawn)|sub-contractor|claimed extra work/i', (string) $note);
@@ -72,7 +72,7 @@ function fx_log($id, $note, $who = null)
     if ($who !== null && ($__t = alert_for_fx_note($note)) !== null) {
         // a customer, a technician or a partner firm did this: the office hears about it
         $__no = (string) val('SELECT wo_no FROM fx_orders WHERE id = ?', array($id));
-        alert_add(array('admin'), $__t . ' · ' . $__no, preg_replace('/ \(client\)$/', '', $who) . ': ' . $note, 'fx_orders.php?open=' . $__no, 'B360 Fixio · ' . $__t . ' · ' . $__no . '. ' . mb_substr($note, 0, 300) . ' Open B360 admin → Fixio → Work orders.');
+        alert_add(array('admin'), $__t . ' · ' . $__no, preg_replace('/ \(client\)$/', '', $who) . ': ' . $note, 'fx_orders.php?open=' . $__no, 'Boxkart Fixio · ' . $__t . ' · ' . $__no . '. ' . mb_substr($note, 0, 300) . ' Open Boxkart admin → Fixio → Work orders.');
     }
 }
 
@@ -113,13 +113,13 @@ function pjob_engine_map()
 function partner_log_add($partnerId, $t, $msg = '', $who = null)
 {
     global $USER;
-    insert('partner_log', array('partner_id' => $partnerId, 'who' => mb_substr($who !== null ? $who : (isset($USER['name']) ? $USER['name'] : 'B360'), 0, 100), 't' => mb_substr($t, 0, 200), 'msg' => mb_substr($msg, 0, 1000)));
+    insert('partner_log', array('partner_id' => $partnerId, 'who' => mb_substr($who !== null ? $who : (isset($USER['name']) ? $USER['name'] : 'Boxkart'), 0, 100), 't' => mb_substr($t, 0, 200), 'msg' => mb_substr($msg, 0, 1000)));
 }
 
 function pjob_log_add($jobId, $t, $msg = '', $who = null)
 {
     global $USER;
-    insert('partner_job_log', array('job_id' => $jobId, 'who' => mb_substr($who !== null ? $who : (isset($USER['name']) ? $USER['name'] : 'B360'), 0, 100), 't' => mb_substr($t, 0, 200), 'msg' => mb_substr($msg, 0, 1000)));
+    insert('partner_job_log', array('job_id' => $jobId, 'who' => mb_substr($who !== null ? $who : (isset($USER['name']) ? $USER['name'] : 'Boxkart'), 0, 100), 't' => mb_substr($t, 0, 200), 'msg' => mb_substr($msg, 0, 1000)));
 }
 
 /** Step 1 of every site visit (site conditions, rooms, lists) in the shape of the HTML's form, keyed by assignment. */
@@ -457,7 +457,7 @@ function partner_engine_data($only = null)
         $jm[$m['job_id']][] = array('at' => $ms($m['at']), 'from' => $m['sender'] === 'fl' ? 'fl' : 'b360', 'name' => $m['name'], 'text' => $m['body']);
     }
     $meas = array();
-    // a B360 designer's measurement, entered on the PHP page: one line per wall
+    // a Boxkart designer's measurement, entered on the PHP page: one line per wall
     foreach (rows('SELECT s.job_id, r.name, r.ceiling, r.a_len, r.b_len, r.c_len, r.d_len, r.note FROM site_surveys s JOIN survey_rooms r ON r.survey_id = s.id JOIN partner_jobs pj ON pj.id = s.job_id WHERE pj.user_id IS NOT NULL ORDER BY r.id') as $r) {
         foreach (array('A' => 'a_len', 'B' => 'b_len', 'C' => 'c_len', 'D' => 'd_len') as $w => $col) {
             if ((int) $r[$col] > 0) {
@@ -601,7 +601,7 @@ function fx_booking_fields($pre, $for_client)
         . f_input('site_name', 'Site name', $v('site_name'), array('maxlength' => 150)) . f_input('address', 'Address', $v('address'), array('required' => 1, 'maxlength' => 255)) . f_input('city', 'Area or city', $v('city'), array('maxlength' => 80))
         . f_input('pincode', 'Pincode', $v('pincode'), array('maxlength' => 10)) . f_input('map_link', 'Map link', $v('map_link'), array('type' => 'url', 'maxlength' => 255, 'placeholder' => 'https://maps.app.goo.gl/…')) . f_input('floor_no', 'Floor number', $v('floor_no'), array('maxlength' => 20))
         . f_input('access_note', 'Floor and access (lift, stairs, parking)', $v('access_note'), array('maxlength' => 200)) . f_input('visit_date', 'Preferred date', $v('visit_date'), array('type' => 'date', 'min' => today()))
-        . f_select('slot', 'Preferred time', array_merge(array(''), fx_list_setting('fx_slots')), $v('slot')) . f_input('order_ref', 'Linked B360 order', $v('order_ref'), array('maxlength' => 40)) . '</div>'
+        . f_select('slot', 'Preferred time', array_merge(array(''), fx_list_setting('fx_slots')), $v('slot')) . f_input('order_ref', 'Linked Boxkart order', $v('order_ref'), array('maxlength' => 40)) . '</div>'
         . sec('3 · SHUTDOWN DETAILS') . '<div class="form" style="grid-template-columns:repeat(4,1fr)">' . $yn('sd_on', 'Scheduled shutdown', $v('sd_on', 0)) . f_input('sd_date', 'Shutdown date', $v('sd_date'), array('type' => 'date'))
         . f_input('sd_hours', 'Hours (from to)', $v('sd_hours'), array('maxlength' => 40, 'placeholder' => '10 am to 2 pm')) . f_input('sd_note', 'Shutdown note', $v('sd_note'), array('maxlength' => 200)) . '</div>'
         . sec('4 · FACILITIES FOR THE CREW') . '<div class="form" style="grid-template-columns:repeat(4,1fr)">' . $yn('fac_stay', 'Accommodation available', $v('fac_stay', 0)) . $yn('fac_food', 'Food provided', $v('fac_food', 0)) . $yn('fac_bath', 'Bathroom facility', $v('fac_bath', 0))
@@ -791,7 +791,10 @@ function fx_pnl($o)
     $extra = (float) val("SELECT COALESCE(SUM(c.amount), 0) FROM fx_claims c JOIN fx_sub_jobs j ON j.id = c.sub_job_id WHERE j.order_id = ? AND c.status = 'Approved'", array($o['id']));
     $charge = (float) $o['amount'];
     $partner = $agreed + $extra;
-    return array('charge' => $charge, 'partner' => $partner, 'expense' => $m['expense'], 'profit' => $charge - $partner - $m['expense'], 'margin' => $charge > 0 ? ($charge - $partner - $m['expense']) / $charge * 100 : null,
+    // site labour from attendance: hours × hourly rate goes into the project's cost
+    $lab = lab_job('fx', $o['id']);
+    $m['expense'] += $lab['cost'];
+    return array('charge' => $charge, 'partner' => $partner, 'expense' => $m['expense'], 'labour' => $lab['cost'], 'labour_h' => $lab['h'], 'labour_unrated' => $lab['unrated'], 'profit' => $charge - $partner - $m['expense'], 'margin' => $charge > 0 ? ($charge - $partner - $m['expense']) / $charge * 100 : null,
         'received' => $m['receipt'], 'client_due' => max(0, round($charge * (1 + $o['gst_pct'] / 100)) - $m['receipt']), 'partner_paid' => $m['partner'], 'partner_due' => max(0, $partner - $m['partner']));
 }
 
@@ -827,7 +830,7 @@ function fxp_attempt($login_id, $pin)
         return array(false, $bad);
     }
     if (!$s['is_active']) {
-        return array(false, 'This login is disabled. Please call B360.');
+        return array(false, 'This login is disabled. Please call Boxkart.');
     }
     if ($s['locked_until'] && strtotime($s['locked_until']) > time()) {
         return array(false, 'Too many wrong PINs. Try again in ' . (int) ceil((strtotime($s['locked_until']) - time()) / 60) . ' minutes.');
@@ -969,7 +972,7 @@ function partner_attempt($login, $pw)
     $p = partner_find($login);
     if (!$p || $p['pw_hash'] === '') {
         password_verify($pw, '$2y$10$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG');
-        return array(false, $p && in_array($p['status'], array('approved', 'active'), true) ? 'Activate your account first, with the code B360 sent you.' : 'That ID and password do not match.');
+        return array(false, $p && in_array($p['status'], array('approved', 'active'), true) ? 'Activate your account first, with the code Boxkart sent you.' : 'That ID and password do not match.');
     }
     if (($lock = partner_lock_note($p)) !== '') {
         return array(false, $lock);
@@ -979,7 +982,7 @@ function partner_attempt($login, $pw)
         return array(false, 'That ID and password do not match.');
     }
     if ($p['status'] !== 'active') {
-        return array(false, 'This account is suspended. Contact B360.');
+        return array(false, 'This account is suspended. Contact Boxkart.');
     }
     partner_start($p);
     return array(true);
@@ -1371,7 +1374,7 @@ function fixio_engine_data()
             $j['appr'] = array('at' => $j['done'], 'by' => $o['approved_by'] !== '' ? $o['approved_by'] : 'admin', 'rating' => (int) $o['rating'], 'fb' => $o['feedback']);
         }
         if ($o['status'] === 'cancelled') {
-            $j['cancel'] = array('by' => 'B360', 'why' => $o['cancel_reason'], 'at' => $j['at']);
+            $j['cancel'] = array('by' => 'Boxkart', 'why' => $o['cancel_reason'], 'at' => $j['at']);
         }
         $jobs[] = $j;
     }
@@ -1426,7 +1429,19 @@ function fixio_engine_data()
             $amc[$i]['to'] = null;
         }
     }
-    return array('jobs' => $jobs, 'techs' => $techs, 'teams' => $teams, 'reqs' => $reqs, 'parts' => $parts, 'amc' => $amc, 'plans' => $plans, 'subs' => $subs,
+    // site labour from attendance, for the project's profit or loss (office screens only): each entry with the rate it is costed at
+    $att = array();
+    $attRate = array();
+    if (lab_ready()) {
+        foreach (rows("SELECT * FROM site_att WHERE job_kind = 'fx' ORDER BY in_at DESC LIMIT 5000") as $a) {
+            $att[] = array('id' => 'php' . $a['id'], 'who' => fx_tech_code($a['who_id']), 'kind' => 'fx', 'job' => $a['job_no'], 'acct' => '', 'in' => $ms($a['in_at']), 'out' => $a['out_at'] ? $ms($a['out_at']) : null, 'inLoc' => null, 'outLoc' => null,
+                'rate' => (float) $a['rate'] > 0 ? (float) $a['rate'] : '');
+        }
+        foreach (rows("SELECT who_id, rate FROM site_rates WHERE who_kind = 'fx' AND rate > 0") as $r) {
+            $attRate[fx_tech_code($r['who_id'])] = (float) $r['rate'];
+        }
+    }
+    return array('jobs' => $jobs, 'techs' => $techs, 'teams' => $teams, 'reqs' => $reqs, 'parts' => $parts, 'amc' => $amc, 'plans' => $plans, 'subs' => $subs, 'att' => $att, 'attRate' => (object) $attRate,
         'set' => array('warranty' => (int) setting('fx_warranty_months', 12), 'slots' => (string) setting('fx_slots', ''), 'branches' => (string) setting('fx_branches', 'Coimbatore'), 'rates' => (object) array(), 'gst' => $gst));
 }
 
@@ -1523,7 +1538,7 @@ function fx_file_keep_data($orderId, $progressId, $moneyId, $name, $dataUrl, $by
     return array(insert('fx_files', array('order_id' => $orderId, 'progress_id' => $progressId, 'money_id' => $moneyId, 'name' => $name, 'stored' => $stored, 'size_kb' => (int) ceil(strlen($bytes) / 1024), 'by_name' => mb_substr($by, 0, 100))), '');
 }
 
-/** Fixio for one client, for the HTML's client pages: only that client's jobs, requests and AMC, and nothing about B360's own cost. */
+/** Fixio for one client, for the HTML's client pages: only that client's jobs, requests and AMC, and nothing about Boxkart's own cost. */
 function fixio_client_data($clientId)
 {
     $all = fixio_engine_data();
@@ -1545,7 +1560,7 @@ function fixio_client_data($clientId)
         }
         $j['hist'] = $h;
         foreach (isset($j['daily']) ? $j['daily'] : array() as $i => $d) {
-            // who posted a day's update is shown as B360 or the team, never a partner firm's name
+            // who posted a day's update is shown as Boxkart or the team, never a partner firm's name
             $j['daily'][$i]['by'] = 'the Fixio team';
         }
         foreach (array('tech', 'sup', 'qc') as $k) {
@@ -1664,12 +1679,23 @@ function fixio_tech_data($personId)
             }
         }
     }
-    return array('me' => $me, 'jobs' => $jobs, 'techs' => $techs, 'teams' => $teams, 'set' => $all['set']);
+    // site attendance: this person's entries and the others' hours on the same jobs; never a rate or a cost
+    $att = array();
+    $ids = array();
+    foreach ($jobs as $j) {
+        $ids[] = (int) $j['phpId'];
+    }
+    foreach (lab_engine_entries($ids) as $a) {
+        if ($a['who'] === $me || ($a['kind'] === 'fx' && $a['out'])) {
+            $att[] = $a;
+        }
+    }
+    return array('me' => $me, 'jobs' => $jobs, 'techs' => $techs, 'teams' => $teams, 'set' => $all['set'], 'att' => $att);
 }
 
 /* ---------- the Fixio partner (sub-contractor) app ---------- */
 
-/** Fixio for one sub-contractor firm: only the work offered or given to it. No client charge, payment or B360 expense; the site address and the client's contact only after the firm accepts. */
+/** Fixio for one sub-contractor firm: only the work offered or given to it. No client charge, payment or Boxkart expense; the site address and the client's contact only after the firm accepts. */
 function fixio_sub_data($sub)
 {
     $all = fixio_engine_data();
@@ -1715,7 +1741,7 @@ function fixio_sub_data($sub)
     return array('me' => $me, 'jobs' => $jobs, 'subs' => $subs, 'set' => $all['set']);
 }
 
-/** The HTML's work app for a B360 designer: their own record (as the HTML shows a designer in the work list) and the work the office gave to them. */
+/** The HTML's work app for a Boxkart designer: their own record (as the HTML shows a designer in the work list) and the work the office gave to them. */
 function staff_work_data($user)
 {
     $all = partner_engine_data();
@@ -1729,8 +1755,8 @@ function staff_work_data($user)
         }
     }
     $me = array('ref' => 'TEAM-' . (int) $user['id'], 'id' => $id, 'phpId' => 0, 'st' => 'active', 'staff' => 'U' . (int) $user['id'], 'team' => true, 'at' => time() * 1000, 'upd' => time() * 1000, 'agree' => true,
-        'name' => $user['name'] . ' · B360 designer', 'mobile' => '', 'wa' => '', 'email' => '', 'city' => '', 'role' => 'B360 designer', 'exp' => '', 'pwork' => '', 'avail' => '', 'skills' => '', 'port' => '', 'photo' => null, 'samples' => array(), 'docs' => array(),
-        'desk' => array('chk' => (object) array()), 'deskMsg' => '', 'code' => '', 'apAt' => 0, 'hasPw' => true, 'actAt' => time() * 1000, 'log' => array(array('at' => time() * 1000, 'who' => 'B360', 't' => 'B360 designer added to the work list', 'msg' => '')));
+        'name' => $user['name'] . ' · Boxkart designer', 'mobile' => '', 'wa' => '', 'email' => '', 'city' => '', 'role' => 'Boxkart designer', 'exp' => '', 'pwork' => '', 'avail' => '', 'skills' => '', 'port' => '', 'photo' => null, 'samples' => array(), 'docs' => array(),
+        'desk' => array('chk' => (object) array()), 'deskMsg' => '', 'code' => '', 'apAt' => 0, 'hasPw' => true, 'actAt' => time() * 1000, 'log' => array(array('at' => time() * 1000, 'who' => 'Boxkart', 't' => 'Boxkart designer added to the work list', 'msg' => '')));
     return array('me' => $me, 'asg' => $asg);
 }
 

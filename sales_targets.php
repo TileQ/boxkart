@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · 03 Targets: every target of the month against its actual */
+/** Boxkart · Sales Management · 03 Targets: every target of the month against its actual */
 require __DIR__ . '/includes/init.php';
 
 list($y, $m, $ym) = sales_ym();

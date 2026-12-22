@@ -1,5 +1,5 @@
 <?php
-/** B360 · Products and prices · Trade tiers: a % off the list price for each tier, and the tier of each client */
+/** Boxkart · Products and prices · Trade tiers: a % off the list price for each tier, and the tier of each client */
 require __DIR__ . '/includes/init.php';
 
 $tiers = rows('SELECT t.*, (SELECT COUNT(*) FROM jw_clients c WHERE c.tier_id = t.id) AS clients FROM trade_tiers t ORDER BY t.id');

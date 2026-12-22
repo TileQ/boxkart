@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Order Plan · open a job card from an approved quotation (the form) */
+/** Boxkart · Job Work · Order Plan · open a job card from an approved quotation (the form) */
 require __DIR__ . '/includes/init.php';
 
 $qid = (int) get('quotation_id');

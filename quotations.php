@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Orders · Quotations: every quote by the way of ordering, like the client sees them.
+ * Boxkart · Orders · Quotations: every quote by the way of ordering, like the client sees them.
  * Tabs: All · Box Units · Room Planner · Cutlist Pro · Drawing Upload · M2D Project, with counts. Requests and orders to estimate or quote,
  * and the Box Units and Room Planner quotes clients are still building (read only). An M2D booking is on M2D slots until the site is measured.
  */
@@ -139,7 +139,7 @@ foreach ($list as $x) {
     $steps = array('Received', 'Estimation', 'Estimation accepted', 'Quotation sent', 'Approved', 'Ordered');
     $at = $o['stage'] === 'cancelled' ? -1 : ($o['stage'] !== 'confirm' ? ($o['stage'] === 'pay' ? 4 : 5) : array_search($o['qf_state'], array('review', 'estimate', 'accepted', 'quoted', 'approved'), true));
     $at = $o['qf_state'] === 'revise' ? 1 : ($at === false ? 0 : $at); ?>
-    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><p class="aq-lab"><?= e($CH[$sel['k']]) ?> · <?= e($r['company']) ?> · <?= e($r['client_no']) ?></p><h3 class="mono"><?= e($o['order_no']) ?></h3><p class="note" style="margin:2px 0 0"><?= e($o['title']) ?> · sent <?= e(d(substr($r['created_at'], 0, 10))) ?><?= $r['assist_name'] !== '' ? ' · prepared by B360 (' . e($r['assist_name']) . ')' : '' ?></p></div><div><?= pill($sel['pill'][0], $sel['pill'][1]) ?></div></div>
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><p class="aq-lab"><?= e($CH[$sel['k']]) ?> · <?= e($r['company']) ?> · <?= e($r['client_no']) ?></p><h3 class="mono"><?= e($o['order_no']) ?></h3><p class="note" style="margin:2px 0 0"><?= e($o['title']) ?> · sent <?= e(d(substr($r['created_at'], 0, 10))) ?><?= $r['assist_name'] !== '' ? ' · prepared by Boxkart (' . e($r['assist_name']) . ')' : '' ?></p></div><div><?= pill($sel['pill'][0], $sel['pill'][1]) ?></div></div>
 <?php if ($o['stage'] !== 'cancelled') { ?><ol class="aq-steps"><?php foreach ($steps as $i => $n) { ?><li class="<?= $i < $at ? 'ok' : ($i === $at ? 'now' : '') ?>"><?= e($n) ?></li><?php } ?></ol><?php } ?>
     <div class="aq-next">
 <?php
@@ -153,7 +153,7 @@ foreach ($list as $x) {
         echo '<p><b>' . ($o['stage'] === 'pay' ? 'The client approved the quotation.' : 'Ordered.') . '</b> ' . ($o['stage'] === 'pay' ? 'The advance is due; production starts when it is recorded.' : 'It is in production and delivery.') . '</p>' . $open . 'Open the order</a>';
     } elseif (in_array($o['qf_state'], array('', 'review', 'revise'), true)) {
         if ($o['total'] <= 0) {
-            echo '<p><b>Next: prepare the quote.</b> B360 estimates the boxes from the ' . ($sel['k'] === 'm2d' ? 'site measurement' : ($sel['k'] === 'cutlist' ? 'cutlist' : 'drawings and sizes')) . ' at the client\'s specification. You check it before it goes out.</p>'
+            echo '<p><b>Next: prepare the quote.</b> Boxkart estimates the boxes from the ' . ($sel['k'] === 'm2d' ? 'site measurement' : ($sel['k'] === 'cutlist' ? 'cutlist' : 'drawings and sizes')) . ' at the client\'s specification. You check it before it goes out.</p>'
                 . '<a class="btn" href="order_quote.php?id=' . (int) $o['id'] . '">Prepare the quote with Box Units</a> <a class="btn ghost" href="order_form.php?id=' . (int) $o['id'] . '">Type the lines</a>';
         } else {
             echo '<p><b>Next: ' . ($o['qf_state'] === 'revise' ? 'revise the quote as the client asked, then send the estimation again.' : ($unchecked ? 'check the prices, then send the estimation.' : 'send the estimation.')) . '</b> The quote is ' . money($o['total']) . ' with GST.</p>'

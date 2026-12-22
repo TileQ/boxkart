@@ -1,5 +1,5 @@
 <?php
-/** B360 · Orders · Build the quote with Box Units: the office uses the same Box Units and Room Planner screens as the client (with the real rates) to price a request, change an order under review, or place a new order in a client's name. */
+/** Boxkart · Orders · Build the quote with Box Units: the office uses the same Box Units and Room Planner screens as the client (with the real rates) to price a request, change an order under review, or place a new order in a client's name. */
 require __DIR__ . '/includes/init.php';
 
 if (!order_can('office')) {
@@ -42,10 +42,10 @@ if ($o) {
 }
 $pin = $o && preg_match('/^[1-9][0-9]{5}$/', $o['site_pincode']) ? $o['site_pincode'] : '641001';
 $acc = array('id' => 'OFF-' . (int) $cl['id'], 'firm' => $cl['company'], 'name' => (string) $cl['name'], 'phone' => (string) $cl['phone'], 'email' => '', 'gstin' => (string) $cl['gstin'], 'addr' => (string) $cl['address'], 'office' => true,
-    'draft' => array('quotes' => array(array('id' => 'office1', 'name' => $o ? ($o['title'] !== '' ? $o['title'] : $o['order_no']) : 'New order', 'pincode' => $pin, 'lines' => $lines, 'status' => 'draft', 'spec' => null)), 'activeQ' => 'office1', 'library' => array()),
+    'draft' => array('quotes' => array(array('id' => 'office1', 'name' => $o ? ($o['title'] !== '' ? $o['title'] : $o['order_no']) : 'New order', 'pincode' => $pin, 'lines' => $lines, 'status' => 'draft', 'spec' => null, 'specName' => 'Standard')), 'activeQ' => 'office1', 'library' => array()),
     'orders' => array(), 'reqs' => array(), 'pays' => array(), 'chats' => array(), 'tickets' => array(), 'members' => array(), 'me' => '', 'pg' => '', 'sel' => '');
 ?><!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Build the quote · B360</title>
+<html lang="en"><head><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Build the quote · Boxkart</title>
 <style>html,body{margin:0;height:100%;background:#f4f5f0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #bar{position:fixed;left:0;right:0;top:0;height:44px;display:flex;align-items:center;gap:14px;padding:0 16px;background:#1f2a1c;color:#fff;font-size:14px;z-index:3}
 #bar a{color:#cfe8c5;text-decoration:none;font-weight:600}#st{margin-left:auto;font-size:13px;color:#cfd8c8}#st.err{color:#ffb4a8}

@@ -1,5 +1,5 @@
 <?php
-/** B360 · Fixio partner app on the HTML's own screens: Home, Offers, In hand, Completed, Payments, Profile and the job page. The firm sees only work offered or given to it; no client charge is sent, and the site address only after it accepts. */
+/** Boxkart · Fixio partner app on the HTML's own screens: Home, Offers, In hand, Completed, Payments, Profile and the job page. The firm sees only work offered or given to it; no client charge is sent, and the site address only after it accepts. */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 
@@ -7,7 +7,7 @@ $S = fxp_require();
 $data = fixio_sub_data($S);
 $biz = array('name' => setting('company_name'), 'phone' => setting('company_phone'), 'email' => setting('company_email'));
 ?><!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fixio partner · <?= e($S['firm']) ?></title>
+<html lang="en"><head><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fixio partner · <?= e($S['firm']) ?></title>
 <style>html,body{margin:0;height:100%;background:#f4f5f0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #f{position:fixed;inset:0;width:100%;height:100%;border:0}#f[hidden]{display:none}
 #st{position:fixed;right:12px;bottom:10px;z-index:5;font-size:13px;padding:6px 12px;border-radius:999px;background:#1f2a1c;color:#cfd8c8;max-width:80vw}#st:empty{display:none}#st.ok{color:#a9e39a}#st.err{color:#ffb4a8}

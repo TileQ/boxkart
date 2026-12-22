@@ -1,5 +1,5 @@
 <?php
-/** B360 · Quotes and invoices · Reports: conversion, invoiced, received, outstanding and overdue, by status, month and client */
+/** Boxkart · Quotes and invoices · Reports: conversion, invoiced, received, outstanding and overdue, by status, month and client */
 require __DIR__ . '/includes/init.php';
 
 $Qall = com_docs('q');

@@ -1,5 +1,5 @@
 <?php
-/** B360 · Dashboard: money to collect, the factory, orders by channel, and what needs the team */
+/** Boxkart · Dashboard: money to collect, the factory, orders by channel, and what needs the team */
 require __DIR__ . '/includes/init.php';
 
 $see_orders = can_open('orders.php');
@@ -40,7 +40,7 @@ $page = array('title' => 'Dashboard', 'crumb' => 'Orders', 'active' => 'dash');
 include __DIR__ . '/includes/header.php';
 ?>
 <div class="panel">
-  <?= panel_head('Dashboard', 'Good ' . (date('G') < 12 ? 'morning' : (date('G') < 17 ? 'afternoon' : 'evening')) . ', ' . $USER['name'] . '. This is where B360 stands today, ' . date('d-m-Y') . '.') ?>
+  <?= panel_head('Dashboard', 'Good ' . (date('G') < 12 ? 'morning' : (date('G') < 17 ? 'afternoon' : 'evening')) . ', ' . $USER['name'] . '. This is where Boxkart stands today, ' . date('d-m-Y') . '.') ?>
 <?php if ($USER['role'] === 'super_admin'):
     // billing = payments confirmed in the bank, by month
     $target = (float) setting('billing_target', 0);

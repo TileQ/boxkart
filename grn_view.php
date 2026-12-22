@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Material · one GRN, laid out to print */
+/** Boxkart · Job Work · Material · one GRN, laid out to print */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

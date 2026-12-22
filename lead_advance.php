@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Leads · move a lead to its next stage (the form). Winning a lead creates the client account. */
+/** Boxkart · Job Work · Leads · move a lead to its next stage (the form). Winning a lead creates the client account. */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

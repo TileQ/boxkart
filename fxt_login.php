@@ -1,5 +1,5 @@
 <?php
-/** B360 · Fixio technician login: technicians, supervisors and quality inspectors sign in with their technician ID and PIN */
+/** Boxkart · Fixio technician login: technicians, supervisors and quality inspectors sign in with their technician ID and PIN */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 

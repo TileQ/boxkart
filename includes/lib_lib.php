@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Material library: the rules in one place.
+ * Boxkart · Material library: the rules in one place.
  * One material, three prices, each from its buy rate:
  *   Units           the costing margin, used when boxes are costed
  *   Finished panels buy rate + overheads + the panels markup, rounded to ₹10
@@ -133,7 +133,7 @@ function lib_stock_move($m)
         insert('lib_stock', array('option_id' => $m['option_id'], 'colour' => $m['colour'], 'qty' => round($m['qty'], 2)));
     }
     $u = current_user();
-    $m['by_name'] = $u ? $u['name'] : 'B360';
+    $m['by_name'] = $u ? $u['name'] : 'Boxkart';
     insert('lib_stock_moves', $m);
     return (float) val('SELECT COALESCE(SUM(qty), 0) FROM lib_stock WHERE option_id = ?', array($m['option_id']));
 }

@@ -1,5 +1,5 @@
 <?php
-/** B360 · client portal · Box Units: every box with its picture, size pickers and price, the quote beside it, and the box studio to set one box in full. */
+/** Boxkart · client portal · Box Units: every box with its picture, size pickers and price, the quote beside it, and the box studio to set one box in full. */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 
@@ -8,7 +8,7 @@ if (get('pg') !== 'fixio' && !see('ch_box')) {
     redirect('portal.php');
 }
 if (get('simple') === '') {
-    // the Box Units page itself is the B360 engine (the same page as the HTML file), signed in as this client
+    // the Box Units page itself is the Boxkart engine (the same page as the HTML file), signed in as this client
     $dr = portal_draft_load($C['id']);
     $em = val('SELECT email FROM login_requests WHERE client_id = ? ORDER BY id DESC LIMIT 1', array($C['id']));
     $eo = portal_engine_orders($C['id']);
@@ -42,14 +42,14 @@ if (get('simple') === '') {
         assist_note('Opened ' . (isset($__names[$pg]) ? $__names[$pg] : $pg));
     }
     if ($pg === 'fixio') {
-        // Fixio: only this client's jobs, requests and AMC; nothing about B360's own cost leaves the server
+        // Fixio: only this client's jobs, requests and AMC; nothing about Boxkart's own cost leaves the server
         $acc['fx'] = fixio_client_data($C['id']);
         $acc['fxTab'] = in_array(get('tab'), array('home', 'book', 'jobs', 'sr', 'war'), true) ? get('tab') : 'home';
         $acc['fxSel'] = preg_match('/^[A-Za-z0-9-]{3,30}$/', get('sel')) ? get('sel') : '';
         $acc['fxFile'] = 'portal_fx_file.php?id=';
     }
     ?><!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= $pg === 'track' ? 'Track Orders' : ($pg === 'specs' ? 'Specifications' : ($pg === 'fixio' ? 'Fixio' : ($pg === 'dashboard' ? 'Dashboard' : 'Box Units'))) ?> · B360</title>
+<html lang="en"><head><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= $pg === 'track' ? 'Track Orders' : ($pg === 'specs' ? 'Specifications' : ($pg === 'fixio' ? 'Fixio' : ($pg === 'dashboard' ? 'Dashboard' : 'Box Units'))) ?> · Boxkart</title>
 <style>html,body{margin:0;height:100%;background:#f4f5f0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}#f{position:fixed;inset:0;width:100%;height:100%;border:0}#f[hidden]{display:none}
 #w{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#3c4a3a;font-size:15px}#w i{width:34px;height:34px;border:3px solid #cfd8c8;border-top-color:#3d8b2f;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
 #t{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1f2a1c;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:5}#t[hidden]{display:none}</style></head>
@@ -87,7 +87,7 @@ if (get('simple') === '') {
     else { o.do = 'change_req'; o.data = JSON.stringify(data); }
     post(o).then(function (j) { if (!j.ok) { toast(j.msg || 'Not saved.'); setTimeout(function () { location.href = 'portal_units.php?pg=track&no=' + encodeURIComponent(no); }, 2500); } }).catch(function () { toast('Not saved. Check your connection.'); });
   };
-  // chat and support: what the client writes is stored; new replies from B360 are fetched every 40 seconds
+  // chat and support: what the client writes is stored; new replies from Boxkart are fetched every 40 seconds
   window.B360Comms = function (d, files) {
     if (files && files.length) { var fd = new FormData(); fd.append('_csrf', CSRF); fd.append('do', 'comms_sync'); fd.append('data', d); files.forEach(function (x) { fd.append('mf_mid[]', x.mid); fd.append('mf[]', x.file, x.file.name); });
       fetch('portal_action.php', { method: 'POST', credentials: 'same-origin', body: fd }).then(function (r) { return r.json(); }).then(function (j) { if (j.msg) toast(j.msg); }).catch(function () { toast('Your message is not saved yet. Check your connection.'); }); return; }
@@ -109,16 +109,16 @@ if (get('simple') === '') {
   try { var say = sessionStorage.getItem('b360-cfx-say'); if (say && ACC.fx) { sessionStorage.removeItem('b360-cfx-say'); setTimeout(function () { toast(say); }, 900); } } catch (e) {}
   // Team: the firm's super admin adds a person, gives a new password, turns a login off or on, changes a role
   window.B360Team = function (o, done) { o.do = 'team'; post(o).then(done).catch(function () { toast('Not saved. Check your connection.'); }); };
-  // Drawing Upload and M2D: the request and its files go to B360
+  // Drawing Upload and M2D: the request and its files go to Boxkart
   window.B360ReqSend = function (json, files) {
     var fd = new FormData(); fd.append('_csrf', CSRF); fd.append('do', 'req_submit'); fd.append('data', json); (files || []).forEach(function (x) { fd.append('files[]', x, x.name); });
-    toast('Sending to B360…');
+    toast('Sending to Boxkart…');
     fetch('portal_action.php', { method: 'POST', credentials: 'same-origin', body: fd }).then(function (r) { return r.json(); }).then(function (j) { if (j.ok) location.href = 'portal_units.php?pg=quotes'; else toast(j.msg || 'Not sent.'); }).catch(function () { toast('Not sent. Check your connection and send it again.'); });
   };
   window.B360MartCart = function (d) { post({ do: 'mart_cart', data: d }).catch(function () {}); };
   window.B360MartSend = function (d, note) {
-    if (busy) return; busy = true; toast('Sending to B360…');
-    post({ do: 'mart_send', data: d, note: note }).then(function (j) { busy = false; if (j.ok) { toast('Sent ' + j.no + '. B360 confirms the price and delivery.'); setTimeout(function () { location.href = 'portal_units.php?pg=mart'; }, 1200); } else toast(j.msg || 'Not sent.'); }).catch(function () { busy = false; toast('Not sent. Check your connection.'); });
+    if (busy) return; busy = true; toast('Sending to Boxkart…');
+    post({ do: 'mart_send', data: d, note: note }).then(function (j) { busy = false; if (j.ok) { toast('Sent ' + j.no + '. Boxkart confirms the price and delivery.'); setTimeout(function () { location.href = 'portal_units.php?pg=mart'; }, 1200); } else toast(j.msg || 'Not sent.'); }).catch(function () { busy = false; toast('Not sent. Check your connection.'); });
   };
   window.B360OrderPage = function (no) { location.href = IDS[no] ? 'portal_order.php?id=' + IDS[no] : 'portal_orders.php'; };
   window.B360UnitsCheckout = function (pay) {
@@ -134,9 +134,13 @@ if (get('simple') === '') {
     var n = 0; (function wait() {
       var ok = false; try { ok = f.contentWindow.B360Units && f.contentWindow.B360Studio.ready(); } catch (e) {}
       if (!ok) { if (++n > 240) { location.replace('portal_units.php?simple=1'); return; } return setTimeout(wait, 250); }
+      // the visitor's basket is taken out before the engine starts, and put into the client's quote once it has
+      var BK = null; try { var bj = JSON.parse(localStorage.getItem('bk-basket') || 'null'); BK = bj && Array.isArray(bj.lines) ? bj.lines.filter(function (l) { return l && /^[a-z0-9_-]{1,40}$/i.test(String(l.pid)) && +l.qty > 0; }).map(function (l) { return { pid: String(l.pid), H: +l.H, W: +l.W, D: +l.D, qty: Math.min(999, Math.max(1, Math.round(+l.qty))) }; }).slice(0, 200) : null; localStorage.removeItem('bk-basket'); f.contentWindow.__ev('GB_LINES=[];'); } catch (e) {}
       var r; try { r = f.contentWindow.B360Units.start(ACC); } catch (e) { r = String(e); }
       if (r !== 'ok') { location.replace('portal_units.php?simple=1'); return; }
       f.hidden = false; document.getElementById('w').style.display = 'none'; f.focus();
+      // boxes a visitor put in the basket on the home page go into a draft quote (never the sample quote), as in the HTML
+      if (BK && BK.length) { try { var nb = f.contentWindow.__ev("(function(it){var r=gbIntoQuote(it);try{if(S.view!=='catalog')setView('catalog');else renderGrid();}catch(e){}setTimeout(function(){try{openDrawer();}catch(e){}},400);return r.n;})(" + JSON.stringify(BK) + ")"); if (nb) toast(nb + (nb === 1 ? ' box' : ' boxes') + ' from your basket added to your quote'); } catch (e) {} }
     })();
   }).catch(function () { location.replace('portal_units.php?simple=1'); });
 })();
@@ -169,7 +173,7 @@ $opt = function ($csv, $sel) {
 portal_head('Box Units', 'portal_units.php');
 ?>
 <div class="bu-head">
-  <div class="eyebrow">B360 · MODULAR UNITS ORDER PLATFORM</div>
+  <div class="eyebrow">Boxkart · MODULAR UNITS ORDER PLATFORM</div>
   <h1>Order boxes by size, specification and quantity.</h1>
   <p class="lead">Pick a standard or custom size and see the box in 2D, 3D or 360°. Prices follow your project specification, and you can change the construction and the inside for a single box.</p>
   <div class="bu-chips"><span>Made for designers &amp; architects</span><span>Custom sizes</span><span>2D, 3D &amp; 360° views</span><span>Dispatch in 5 to 15 working days</span></div>
@@ -180,7 +184,7 @@ portal_head('Box Units', 'portal_units.php');
   <label><span>SIZES ALSO IN</span><div class="bpall" id="buUnit"><button type="button" data-unit="mm" aria-pressed="true">mm only</button><button type="button" data-unit="ft">ft-in</button><button type="button" data-unit="in">inches</button></div></label>
   <label class="grow"><span>SEARCH</span><input type="search" id="buQ" placeholder="Name or code, e.g. WU-2S"></label>
 </div>
-<?php if (see('ch_room')): ?><div class="bu-note"><div><small>ROOM PLANNER</small><b>Know the room size?</b> Send the room with its doors and windows, and B360 fits the boxes wall by wall.</div><a class="btn ghost" href="portal_request.php?ch=room">Open the room planner</a></div><?php endif; ?>
+<?php if (see('ch_room')): ?><div class="bu-note"><div><small>ROOM PLANNER</small><b>Know the room size?</b> Send the room with its doors and windows, and Boxkart fits the boxes wall by wall.</div><a class="btn ghost" href="portal_request.php?ch=room">Open the room planner</a></div><?php endif; ?>
 <div class="bu-grid">
   <aside class="bu-cats" id="buCats"><h4>CATEGORIES</h4>
     <button type="button" data-cat="" aria-pressed="true">All units <i><?= count($all) ?></i></button>
@@ -200,7 +204,7 @@ portal_head('Box Units', 'portal_units.php');
         <div class="uc-dims"><label><span>H MM</span><select data-d="h"><?= $opt($s['h'], $b['def_h']) ?></select></label><label><span>W MM</span><select data-d="w"><?= $opt($s['w'], $b['def_w']) ?></select></label><label><span>D MM</span><select data-d="d"><?= $opt($s['d'], $b['def_d']) ?></select></label></div>
         <div class="uc-foot"><div><b data-price><?= money($price) ?></b><small>+ GST each</small></div><div class="uc-act"><input type="number" min="1" max="200" value="1" aria-label="Quantity" data-qty><button type="button" class="btn" data-add>Add to quote</button></div></div>
         <button type="button" class="uc-more" data-studio>Open the box studio: size, look, inside and full specification</button>
-<?php else: ?><div class="uc-foot"><div><small>Price on request. Ask B360.</small></div></div><?php endif; ?>
+<?php else: ?><div class="uc-foot"><div><small>Price on request. Ask Boxkart.</small></div></div><?php endif; ?>
       </div>
     </article>
 <?php endforeach; ?>
@@ -222,5 +226,5 @@ portal_head('Box Units', 'portal_units.php');
 </div>
 <script src="assets/js/boxpic.js?v=1"></script>
 <script>window.B360U = <?= json_encode(array('csrf' => csrf_token(), 'tier' => $tier, 'cons' => box_constructions(), 'tops' => box_tops(), 'opens' => box_openings())) ?>;</script>
-<script src="assets/js/units.js?v=2"></script>
+<script src="assets/js/units.js?v=3"></script>
 <?php portal_foot();

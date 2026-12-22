@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Leads · export every lead to Excel (CSV), or download the import template */
+/** Boxkart · Job Work · Leads · export every lead to Excel (CSV), or download the import template */
 require __DIR__ . '/includes/init.php';
 
 $head = array('Lead No', 'Name', 'Phone', 'Company', 'Source', 'Work Type', 'Value', 'Stage', 'Owner', 'Next Follow-up', 'Remarks');

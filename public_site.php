@@ -1,5 +1,5 @@
 <?php
-/** B360 · Customers · Public site: what visitors see before they log in (Material Mart, box prices, Material Mart rates) and the home page text. */
+/** Boxkart · Customers · Public site: what visitors see before they log in (Material Mart, box prices, Material Mart rates) and the home page text. */
 require __DIR__ . '/includes/init.php';
 
 $groups = array(
@@ -34,7 +34,7 @@ include __DIR__ . '/includes/header.php';
     <label style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer"><input type="checkbox" name="<?= $k ?>" value="1"<?= $on ? ' checked' : '' ?> style="margin-top:3px">
       <span><b style="font-size:15px"><?= e($it[0]) ?></b> <?= $on ? pill($it[2], 'green') : pill($it[3], 'red') ?><span class="sub" style="display:block"><?= e($it[1]) ?></span></span></label>
 <?php endforeach; ?>
-<?php if ($title === 'MATERIAL MART'): ?><p class="note" style="max-width:none">Your Material Mart catalogue, rates and material orders stay in the office either way.</p><?php else: ?><p class="note" style="max-width:none">Hidden rates show "Log in to see the rate" with Log in and Request a login buttons. Logged-in clients and the B360 team always see every rate.</p><?php endif; ?>
+<?php if ($title === 'MATERIAL MART'): ?><p class="note" style="max-width:none">Your Material Mart catalogue, rates and material orders stay in the office either way.</p><?php else: ?><p class="note" style="max-width:none">Hidden rates show "Log in to see the rate" with Log in and Request a login buttons. Logged-in clients and the Boxkart team always see every rate.</p><?php endif; ?>
 <?php endforeach; ?>
     <?= sec('PUBLIC HOME PAGE') ?>
     <div class="form"><?= f_input('site_headline', 'Headline', setting('site_headline'), array('maxlength' => 120, 'full' => 1)) ?><?= f_area('site_intro', 'Introduction', setting('site_intro'), array('maxlength' => 300, 'full' => 1, 'rows' => 3)) ?></div>

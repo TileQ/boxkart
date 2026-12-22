@@ -1,4 +1,4 @@
-B360 by Homik Industries - PHP + MySQL build (phases 1, 2 and 3 part 1)
+Boxkart by Homik Industries - PHP + MySQL build (phases 1, 2 and 3 part 1)
 =====================================================================
 
 WHAT IS BUILT SO FAR
@@ -14,7 +14,7 @@ WHAT IS BUILT SO FAR
   Settings: Change password, Activity.
 
 DESIGN (25 Nov 2026)
-  Every screen follows the B360 Admin look of the approved HTML: white top bar and side menu with every group
+  Every screen follows the Boxkart Admin look of the approved HTML: white top bar and side menu with every group
   open, the page title on the page, white cards, strip tabs. Inter font is kept in assets/fonts (no internet needed).
   The look is in assets/css/theme.css. Files only, no database change.
 
@@ -27,7 +27,7 @@ PHASE 4 · BOX LIST AND BOX PRICES (25 Nov 2026)
   Products and prices > Box list, Box builder, Price master, Standard specifications.
   171 box models in 26 categories. Each box has a price list: cost and selling price for every standard
   size in four specifications (Economy, Essential, Standard, Premium) - 16,432 prices taken from the
-  approved B360 costing in the HTML. A size in between is priced at the next standard size up.
+  approved Boxkart costing in the HTML. A size in between is priced at the next standard size up.
   Create quotation / invoice > "Add a box from the Box list" puts the box, size and rate on the document
   and uses the client's trade tier as the line discount.
   UPGRADE from phase 3: replace the files, then import database/phase4.sql once (adds 4 tables, keeps all data).
@@ -58,7 +58,7 @@ PHASE 7 · CUSTOMERS (25 Nov 2026)
   Customers: revenue, profit on boxes, margin, orders, billing gap, outstanding, growth, status (New, Active, At risk,
   Reactivation required, Dormant) and segments (VIP, Growth, Low profit), with Excel and print. A billing is an approved order.
   Follow-ups: add, mark done with an outcome, and "Run the rules now" makes reactivation follow-ups.
-  Client accounts: the Client ID (B360-1001...) and a temporary password for the client portal; reset, disable.
+  Client accounts: the Client ID (BK-1001...) and a temporary password for the client portal; reset, disable.
   Login requests: approve (makes the client and its login) or reject with a reason.
   UPGRADE from phase 6: replace the files, then import database/phase7.sql once (adds 3 tables, keeps all data).
 
@@ -75,7 +75,7 @@ PHASE 9 · PUBLIC WEBSITE AND CLIENT PORTAL (25 Nov 2026)
   Public site (no login): home.php, catalogue.php (boxes and prices), mart.php (Material Mart), join.php (ask for a client login),
   service.php (Fixio request), partner_join.php (partner registration). The site address itself opens home.php.
   Client portal: portal_login.php with the Client ID from Customers > Client accounts. A client orders boxes at their own price,
-  sends a requirement with files (Cutlist Pro, Drawing Upload, Room Planner, M2D), follows each order, tells B360 about a payment
+  sends a requirement with files (Cutlist Pro, Drawing Upload, Room Planner, M2D), follows each order, tells Boxkart about a payment
   (it waits under Order payments > To check with the bank), opens invoices, and edits their contact details.
   Orders and requirements from the portal arrive in Orders at To approve; a requirement has no price until the office edits it.
   Customers > Public site switches Material Mart and the public rates on or off and holds the home page headline.
@@ -113,14 +113,14 @@ PHASE 11 · UPDATED TO HTML v219, PART 2: FIXIO (30 Nov 2026)
   Lead Management; Sales Management update.
 
 PHASE 12 · UPDATED TO HTML v219, PART 3: M2D (30 Nov 2026)
-  Partners > Partner assignments: a site visit or design job can go to a network partner or to a B360 designer (team login),
+  Partners > Partner assignments: a site visit or design job can go to a network partner or to a Boxkart designer (team login),
   and can be tied to an M2D, drawing or room order. The order page has "Assign a site visit or design work".
   Partners > My site work: the designer sees the jobs given to them, accepts, fills the site measurement and hands it in.
   Site measurement (survey.php): 1A site conditions once per job (building, readiness, work and installation) and 1B one card
   per room (sizes, condition, walls A to D with side and length, openings, service points, list of work). Site alerts are
   worked out from the answers (no lift above floor 2, restricted truck access, flooring or power not ready, shutdown).
   A visit or design job cannot be handed in without at least one room; the office approves it or sends it back.
-  Client portal > Send a requirement: a material specification step (decide later, a B360 specification, or the client's own:
+  Client portal > Send a requirement: a material specification step (decide later, a Boxkart specification, or the client's own:
   carcass, shutter, finishes, edge band, hardware, handle, counter top, colour theme). It shows on the order for the office.
   Box picker (office order form and client portal): box construction, top and shutter opening are chosen per box and are
   written on the order line. They do not change the price.
@@ -134,7 +134,7 @@ PHASE 13 · UPDATED TO HTML v219, PART 4: LEAD DESK AND SALES (30 Nov 2026)
   Capture inbox: login requests from the website appear on the Lead desk; Make a lead (owner given in turn, first call due
   today) or Dismiss. A request with the phone number of an open lead is linked to that lead instead.
   Master > Lead stages: each stage now has a chance of winning % used by the forecast and the score.
-  Sales Management > Live from B360: order value booked and money received against the month's sales master target, leads,
+  Sales Management > Live from Boxkart: order value booked and money received against the month's sales master target, leads,
   win rate, orders by stage, pieces on the factory floor and a six-month table, all read from the software's own records.
   UPGRADE from phase 12: replace the files, then import database/phase13.sql once.
   (From phase 11 straight to 13: import phase12.sql first, then phase13.sql.)
@@ -256,7 +256,7 @@ PHASE 18 · COSTING AND RATES (1 Dec 2026)
   changed by the super admin: boards, back sheets and laminates per sheet, edge band per metre, hardware, factory work,
   packing and transport, yield, overheads and margin, and the per sq.ft rate card with the price mode (cost sheet / rate card).
   Recalculate box prices: works out every box price again from these rates and saves it in box_prices. It runs in the super
-  admin's browser with the B360 pricing engine taken from the HTML (assets/engine/engine.html) and takes under a minute.
+  admin's browser with the Boxkart pricing engine taken from the HTML (assets/engine/engine.html) and takes under a minute.
   Clients and staff always get prices from the table on the server, so a client cannot change a price.
   Checked: with the default rates the recalculation gives exactly the prices already in the table.
   UPGRADE from phase 17: replace the files, then import database/phase18.sql once.
@@ -298,7 +298,7 @@ Install
 PHASE 21 · CLIENT BOX UNITS PAGE = THE HTML PAGE (1 Dec 2026, phase21.sql)
 --------------------------------------------------------------------------
 What is new
-- Client > Box Units is now the same page as the HTML file, run by the B360 engine (assets/engine):
+- Client > Box Units is now the same page as the HTML file, run by the Boxkart engine (assets/engine):
   every card has 2D / 3D / Open / 360, size pickers and custom size, Fronts, Minifix, the
   specification summary, handle, handle position, shutter design, "Change the specification for
   this box", note for the factory, price build-up, price per sq.ft, dispatch days, quantity and
@@ -359,13 +359,13 @@ PHASE 23 · THE BOX BUILDER SAVES TO MYSQL (1 Dec 2026, phase23.sql)
 PHASE 24 · QUOTES IN TABLES, CHECKOUT, ESTIMATION / REVISION / QUOTATION / APPROVAL (1 Dec 2026, phase24.sql)
 --------------------------------------------------------------------------------------------------------------
 - The client's quotes on the Box Units page are stored in tables: portal_quotes, portal_quote_lines, portal_specs.
-- "Review and submit" opens the HTML's own checkout. "Submit for B360 confirmation" saves the order in MySQL
+- "Review and submit" opens the HTML's own checkout. "Submit for Boxkart confirmation" saves the order in MySQL
   with every checkout field: company GSTIN, billing address, site contact, site address and pincode, needed-by
   date, PO number, payment terms, notes, box fitting, delivery charge, and CGST + SGST or IGST.
 - The order then follows the steps of the HTML:
-    office  > order page > Check the studio prices > Send the estimation   (B360-EST-yymmdd-nnn, /R2, /R3 ...)
+    office  > order page > Check the studio prices > Send the estimation   (BK-EST-yymmdd-nnn, /R2, /R3 ...)
     client  > order page > Accept the estimation, or Ask for a revision (at least 5 characters)
-    office  > Send the quotation                                          (B360-QT-yymmdd-nnn)
+    office  > Send the quotation                                          (BK-QT-yymmdd-nnn)
     client  > Approve the quotation  -> the order is confirmed and the advance becomes due
 - Orders the office creates itself keep the old "Approve the order" button.
 - NEW: database/phase24.sql.  CHANGED: portal_units.php, portal_action.php, portal_order.php, order_view.php,
@@ -378,10 +378,10 @@ PHASE 25 · TRACK ORDERS AND SPECIFICATIONS AS IN THE HTML (1 Dec 2026, phase25.
 - Client > Track Orders is the HTML's own screen (portal_units.php?pg=track): the order list with its filters,
   the 10-step bar, the next-step box, the estimation and quotation documents, the order summary and the history.
   It is filled from MySQL. Accept the estimation, Ask for a revision and Approve the quotation save in MySQL.
-- After "Submit for B360 confirmation" the client lands on Track Orders with the new order open.
+- After "Submit for Boxkart confirmation" the client lands on Track Orders with the new order open.
 - Client > Specifications is the HTML's own page (portal_units.php?pg=specs). Saved specifications are stored in
   portal_specs.
-- "Pay" and "Message B360 about this order" open the PHP order page. "Ask B360 to cancel" and "Request a change"
+- "Pay" and "Message Boxkart about this order" open the PHP order page. "Ask Boxkart to cancel" and "Request a change"
   are hidden: they are not connected yet.
 - Orders made by the office, or sent before this phase, are on the PHP order list (portal_orders.php) only.
 - NEW: database/phase25.sql.  CHANGED: portal_units.php, portal_action.php, includes/portal_lib.php,
@@ -393,8 +393,8 @@ PHASE 26 · PAY WINDOW, CANCEL REQUEST, CHANGE REQUEST, PAYMENTS AND QUOTATIONS 
 ---------------------------------------------------------------------------------------------------------------
 - Track Orders > Pay opens the HTML's pay window (UPI QR, bank transfer, card). The reported payment is saved in
   order_payments as "To check"; the office confirms it in Payments as before.
-  Fill Settings: company_upi, company_bank, company_ifsc, so the window shows B360's UPI ID and bank account.
-- Track Orders > Ask B360 to cancel saves the request; the office sees it at the top of the order page.
+  Fill Settings: company_upi, company_bank, company_ifsc, so the window shows Boxkart's UPI ID and bank account.
+- Track Orders > Ask Boxkart to cancel saves the request; the office sees it at the top of the order page.
 - Track Orders > Request a change saves the new sizes / quantities and the note in order_changes. On the order page
   the office presses "Agree and change the order" (the lines and the total are changed) or "Decline" with a note.
   The client can withdraw an open request.
@@ -407,7 +407,7 @@ PHASE 26 · PAY WINDOW, CANCEL REQUEST, CHANGE REQUEST, PAYMENTS AND QUOTATIONS 
 PHASE 27 · CHAT, SUPPORT TICKETS AND INVOICES FOR THE CLIENT (2 Dec 2026, phase27.sql)
 ---------------------------------------------------------------------------------------
 - Client > Chat and Support are the HTML's own pages (portal_units.php?pg=chat, ?pg=support). What the client
-  writes is stored in portal_threads and portal_messages. "Message B360 about this order" opens the order's thread.
+  writes is stored in portal_threads and portal_messages. "Message Boxkart about this order" opens the order's thread.
 - Office > Orders > Messages (messages.php): every chat and ticket, unread count, reply, ticket status.
 - Client > Invoices is the HTML's own page (portal_units.php?pg=invoices). An order gets its proforma invoice
   number when it is confirmed (PI/2026-27/0001) and its tax invoice number when it is dispatched (INV/2026-27/0001).
@@ -420,7 +420,7 @@ PHASE 27 · CHAT, SUPPORT TICKETS AND INVOICES FOR THE CLIENT (2 Dec 2026, phase
 PHASE 28 · CLIENT TEAM LOGINS; BUILDER TABS COST MANAGEMENT AND UNIT MANAGEMENT (2 Dec 2026, phase28.sql)
 ----------------------------------------------------------------------------------------------------------
 - Client > Team (portal_units.php?pg=team) is the HTML's own page. The firm's own login adds a person with a role;
-  the login ID (for example B360-1002-2) and a temporary password are shown once. New password, turn off / on and
+  the login ID (for example BK-1002-2) and a temporary password are shown once. New password, turn off / on and
   change of role work. The person signs in on the normal client login page and must set a password first.
   Roles: super admin (everything), admin (no team), designer (no payment, no team), site engineer (Track Orders,
   chat, support; amounts hidden), viewer (reads only). The server checks the role on every action.
@@ -450,7 +450,7 @@ PHASE 29 · ROOM PLANNER AND NEW PROJECT FOR THE CLIENT (2 Dec 2026, phase29.sql
 
 PHASE 30 · DRAWING UPLOAD AND M2D BOOKING AS IN THE HTML (2 Dec 2026, no SQL)
 -----------------------------------------------------------------------------
-- Client > Drawing Upload (portal_units.php?pg=drawing) is the HTML's own page. "Send to B360" creates a drawing
+- Client > Drawing Upload (portal_units.php?pg=drawing) is the HTML's own page. "Send to Boxkart" creates a drawing
   request in Orders with the real files (uploads/orders) and the areas the client entered. The office prices it on
   the order form and sends the estimation; the client accepts, asks for a revision, and approves the quotation on
   the Quotations page. After approval the client opens the order to pay.
@@ -649,7 +649,7 @@ PHASE 46 · PARTNERS: REGISTRATION DESK, ASSIGNMENTS AND PARTNERS ON THE HTML'S 
   saved to MySQL at once (the top bar says "Saved in the database").
 - Until the partner login is built, an approved partner is made active with "Mark activated by the office".
 - The public form partner_join.php asks four more details (WhatsApp, work location, skills, portfolio link).
-- B360 designers' page My site work understands "Changes asked" and writes to the assignment timeline.
+- Boxkart designers' page My site work understands "Changes asked" and writes to the assignment timeline.
 - NEW: includes/partner_engine.php, database/phase46.sql.  CHANGED: partner_desk.php, partner_jobs.php,
   partners.php, partner_action.php, partner_join.php, public_action.php, design_work.php, survey.php,
   dashboard_super.php, includes/fx_lib.php, assets/engine/engine.html, database/b360.sql
@@ -797,7 +797,7 @@ PHASE 58 · TEAM ALERTS AND WHATSAPP MESSAGES (4 Dec 2026, phase58.sql)
 - Overall estimate after this phase: about 99% done, 1% left.
 
 
-PHASE 59 · ROOM PLANNER STEP FOR B360'S OWN DESIGNERS (4 Dec 2026, no SQL)
+PHASE 59 · ROOM PLANNER STEP FOR Boxkart'S OWN DESIGNERS (4 Dec 2026, no SQL)
 - A designer: Partners → My site work → Open my work app.
 - NEW: design_work_app.php.  CHANGED: design_work.php, partner_app_action.php, partner_file.php, includes/fx_lib.php.
 - Upgrade: replace the files (keep config/config.php). No SQL in this phase. Fresh: import only database/b360.sql.
@@ -805,3 +805,173 @@ PHASE 59 · ROOM PLANNER STEP FOR B360'S OWN DESIGNERS (4 Dec 2026, no SQL)
 - The conversion steps are finished. What is still partly different from the HTML is listed at the end of
   MIGRATION_TRACKER.txt. Before go-live: test on the real server, PHP 7.0 and a phone.
 
+
+
+FAVICON (8 Dec 2026, no SQL)
+- The Boxkart logo of the home page is now the browser tab icon on every page: assets/favicon.svg.
+  CHANGED: includes/portal_lib.php, includes/partner_engine.php, includes/fixio_engine.php, factory.php, portal_units.php,
+  fxp.php, fxt.php, design_work_app.php, partner_app.php, order_quote.php, box_builder.php. NEW: assets/favicon.svg.
+
+UPGRADE TO BOXKART (phase 60, 17 Dec 2026)
+- Replace the files, keep config/config.php. There is no SQL file for this step.
+- Sign in as super admin, open Settings > Data & backup > Rename records to Boxkart, take a database backup,
+  then press the button once. It renames the saved B360- numbers and client logins to BK-.
+- Clients can sign in with the old B360- ID or the new BK- ID.
+
+PHASE 61 (17 Dec 2026) · Material master
+- Upgrade: replace the files, keep config/config.php, then import database/phase61.sql once (after phase 58).
+  It has 5 statements; in a tool that runs one statement at a time, run its 5 blocks one by one.
+- Then open Purchasing & stock > Material master once: it brings every material in by itself.
+- Fresh install: only b360-full.sql (140 tables, 1650 columns).
+
+PHASE 62 (17 Dec 2026) · engine v266
+- Upgrade: replace the files (keep config/config.php), import database/phase62.sql (one statement; it sets the
+  advance for new orders to 80%. Skip it to stay on 50%).
+- Then sign in as super admin and press Costing and rates > Recalculate box prices once.
+- uploads/cache must be writable (the client's copy of the engine is rebuilt there on the first visit).
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62.
+
+PHASE 63 (17 Dec 2026) · Cost management masters
+- Upgrade: replace the files, keep config/config.php. No SQL file.
+- Open Cost management > Cost management once as super admin: the starting masters are saved in the database.
+  They are the HTML's example figures; replace them with your own.
+
+PHASE 64 (17 Dec 2026) · purchase rate approval
+- Upgrade: replace the files, keep config/config.php, import database/phase64.sql (one statement).
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64. Fresh install: 141 tables, 1663 columns.
+
+PHASE 65 (17 Dec 2026) · Client material store
+- Upgrade: replace the files, keep config/config.php, import database/phase65.sql (one statement).
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64, 65. Fresh install: 142 tables, 1679 columns.
+
+PHASE 66 (17 Dec 2026) · Purchasing
+- Upgrade: replace the files, keep config/config.php, import database/phase66.sql (8 statements; in a tool that
+  runs one statement at a time, run its 8 blocks one by one).
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64, 65, 66. Fresh install: 149 tables, 1741 columns.
+
+PHASE 67 (17 Dec 2026) · quotation and invoice registers
+- Upgrade: replace the files, keep config/config.php. No SQL file.
+
+PHASE 68 (17 Dec 2026) · Calendar and bell
+- Upgrade: replace the files, keep config/config.php, import database/phase68.sql (one statement).
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64, 65, 66, 68. Fresh install: 150 tables, 1753 columns.
+
+PHASE 69 (17 Dec 2026) · Attendance, movement, daily report
+- Upgrade: replace the files, keep config/config.php, import database/phase69.sql (one statement).
+- The place at check-in needs the site on https (browsers give no location on plain http).
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64, 65, 66, 68, 69. Fresh install: 151 tables, 1765 columns.
+
+PHASE 70 (17 Dec 2026) · People
+- Upgrade: replace the files, keep config/config.php, import database/phase70.sql (8 statements; run the 8 blocks one by one in a one-statement tool).
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64, 65, 66, 68, 69, 70. Fresh install: 159 tables, 1835 columns.
+
+PHASE 71 (17 Dec 2026) · Cash flow and budget, machines, approvals
+- Upgrade: replace the files, keep config/config.php, import database/phase71.sql (5 statements; run the 5 blocks one by one in a one-statement tool).
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64, 65, 66, 68, 69, 70, 71. Fresh install: 164 tables, 1871 columns.
+
+PHASE 72 (17 Dec 2026) · Materials & brands
+- Upgrade: replace the files, keep config/config.php. No SQL file in this phase.
+- Replace assets/engine/engine.html and assets/engine/e.php together.
+
+PHASE 73 (18 Dec 2026) · New public home page, box shop and basket, policy pages
+- Upgrade: replace the files, keep config/config.php. No SQL file in this phase.
+- New folders and files to upload: assets/home/, assets/css/home266.css, assets/js/basket.js, policy.php, includes/home_static.php, includes/policy_text.php.
+- Read the three policy texts (policy.php) before going live: they are the HTML's drafts.
+
+PHASE 74 (18 Dec 2026) · Way pages, six languages, new demo pictures
+- Upgrade: replace the files, keep config/config.php. No SQL file in this phase.
+- New: way.php, assets/lang/, assets/js/lang.js, includes/home_slides.php, includes/way_static.php. The folder assets/tour/ is replaced (60 new pictures).
+
+PHASE 75 (18 Dec 2026) · Client daily updates
+- Upgrade: replace the files, keep config/config.php, import database/phase75.sql (1 statement).
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64, 65, 66, 68, 69, 70, 71, 75. Fresh install: 165 tables, 1880 columns.
+
+PHASE 76 (18 Dec 2026) · Material Management, part 1
+- Upgrade: replace the files, keep config/config.php, import database/phase76.sql (5 statements; run the 5 blocks one by one in a one-statement tool).
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64, 65, 66, 68, 69, 70, 71, 75, 76. Fresh install: 169 tables, 1920 columns.
+
+PHASE 77 (18 Dec 2026) · Cost dashboard, cost sheets by order, profitability, cost reports
+- Upgrade: replace the files, keep config/config.php. No SQL file in this phase.
+- Replace assets/engine/engine.html together with the PHP files.
+
+PHASE 78 (18 Dec 2026) · Accountant export, payslip, leave and payroll settings
+- Upgrade: replace the files, keep config/config.php. No SQL file in this phase.
+
+PHASE 79 (18 Dec 2026) · Calendar notes board and task board; site labour attendance and labour cost
+- Upgrade: replace the files, keep config/config.php, import database/phase79.sql (5 statements; run the 5 blocks one
+  by one in a one-statement tool, each block once). Fresh install: import only database/b360.sql.
+- Home > Calendar now has four views: Month, List, Notes Board, Task Board (also in the menu).
+  Notes Board: every entry the teams added, in five columns by status (Scheduled, In progress, On hold, Postponed,
+  Completed). Task Board: the tasks in seven stages (Assigned, Accepted, In Progress, Waiting Material, Waiting
+  Client, QC Review, Completed), with eight totals, Kanban View and Table View (All, Overdue, Upcoming, Completed,
+  search), Task Summary, Today's Schedule, Team Productivity by department and Upcoming Deadlines.
+  A card is dragged to another column, or moved with the list on the card (phones). A task gets a number (TK-0001),
+  an assignee, priority, project or site, room, department, list of work and progress. Completed = done on the
+  calendar and the bell. The person who added an entry, the person it is given to, or the office may change it.
+- People > Site labour (labour.php): who checked in at which site and for how long, on site now (the office can check
+  someone out), the points on the grid with Google Maps links, by person, the register (CSV), and the hourly rates.
+  Fixio technicians check in and out on each job in their app; Boxkart site staff on each order under Site work.
+  Hours × hourly rate = labour cost; a check-out keeps the rate of that day. A Fixio job's site labour is in its
+  Project P&L. A team member's site check-in counts as the check-in for the day.
+TESTED: see MIGRATION_TRACKER.txt, phase 79.
+NOT TESTED: a phone at a real site (GPS), Railway, PHP 7.0.
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64, 65, 66, 68, 69, 70, 71, 75, 76, 79. Fresh install: 171 tables, 1952 columns.
+
+PHASE 80 (18 Dec 2026) · Material needs from the cutting plans; purchase returns with a debit note
+- Upgrade: replace the files, keep config/config.php, import database/phase80.sql (3 statements; run the 3 blocks one
+  by one in a one-statement tool, each block once). Fresh install: import only database/b360.sql.
+- Purchasing > Material needs now starts with "Board sheets needed": for every order paid for and not yet cut (design
+  check or production, no panel scanned as cut), the 8 × 4 ft sheets its optimised cutting plan needs, by board and
+  thickness, against stock and open purchase orders, with what is short. Tick, choose the supplier: the purchase order
+  is filled in. A board is matched to the Material library through the Material master (the library item must stand
+  for the same master material as the box builder's board); where none does, the row says "Link a library material".
+- Purchasing > Purchase returns (new tab; pur_return.php): choose the purchase order, enter what goes back and why.
+  Posting takes the material out of stock and raises a debit note (DN-…) that is taken off what Boxkart owes the
+  supplier. The office closes it one of three ways: the supplier's credit note set against one of their bills (the
+  bill's due falls), a refund, or the material replaced (it comes back into stock). Print, WhatsApp, CSV report.
+TESTED: see MIGRATION_TRACKER.txt, phase 80.
+NOT TESTED: Railway, PHP 7.0; the sheet counts against a real day of cutting.
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64, 65, 66, 68, 69, 70, 71, 75, 76, 79, 80. Fresh install: 173 tables, 1979 columns.
+
+PHASE 81 (18 Dec 2026) · The row of tabs at the top of a page; supplier price comparison
+- Upgrade: replace the files, keep config/config.php, import database/phase81.sql (1 statement). Fresh install: import
+  only database/b360.sql.
+- The menu now shows one line for each menu entry (as the HTML's v260 menu): the pages of the entry open from a row
+  of tabs at the top of the page. Example: Purchasing & stock > Purchasing opens Material needs, with the tabs
+  Material needs, Purchase orders, Purchase returns, Price comparison, Suppliers. No page was removed and no access
+  changed. An entry that holds a full-screen Boxkart screen (factory, Fixio, box builder, cost management, partner
+  desk, lead desk) stays opened out in the menu, because those screens have their own bar and not this header.
+- Purchasing > Price comparison (new tab): type in each supplier's quote for a material (rate, GST, minimum order,
+  delivery days, valid till). For one material the page sets supplier against supplier: latest quote, the quote
+  before, what was last bought from them, lowest, and "the pick" = the lowest valid quote that arrives within 7 days.
+  "Order" drafts a purchase order on that supplier at the quoted rate. WhatsApp link to ask the others for a quote.
+  History of quotes; CSV. A quote changes no rate and no price.
+TESTED: see MIGRATION_TRACKER.txt, phase 81.
+NOT TESTED: Railway, PHP 7.0, the menu on a phone.
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64, 65, 66, 68, 69, 70, 71, 75, 76, 79, 80, 81. Fresh install: 174 tables, 1991 columns.
+
+PHASE 82 (18 Dec 2026) · Menu follows each page's own rule; Find a page; debit notes in the accountant export
+- Upgrade: replace the files, keep config/config.php. No SQL file in this phase.
+- The menu no longer shows a line whose page would send the login back (Messages, M2D slots, Material orders, New
+  order, New order with Box Units, Assisted submission: super admin and admin; Order payments: also accounts;
+  Box builder: super admin; Sheets and panels: the factory roles).
+- "Find a page" at the top of the menu: type part of a page's name; the list shows every page the login may open,
+  with its group and entry; Enter opens the first, the arrow keys move.
+- Accountant export: a purchase return is a Debit Note voucher on the day the material left (supplier debited,
+  Purchases credited); a refund received is a Receipt; a replacement is a Purchase voucher that undoes the debit
+  note. The purchase register lists debit notes with a minus total.
+TESTED: see MIGRATION_TRACKER.txt, phase 82.
+NOT TESTED: an import into a real Tally company; Railway; PHP 7.0.
+
+PHASE 83 (18 Dec 2026) · Site labour in the order cost report; GST inside supplier bills
+- Upgrade: replace the files, keep config/config.php, import database/phase83.sql (1 statement, once). Fresh install:
+  import only database/b360.sql.
+- Purchasing & stock > Store > Stock reports > "Material and labour by order": each order's material from the store
+  and its site labour (hours checked in at the site × hourly rates), together and as a share of the order value.
+  The order page shows the site labour too. A login that may not open People > Site labour sees hours, not cost.
+- Finance > Payables: a supplier bill can be booked with "Of which GST". Taxable value = amount less GST. CGST + SGST,
+  or IGST when the supplier's GSTIN begins with another state's code. Bills booked before stay as one amount.
+- Accountant export: such a bill goes to Purchases at the taxable value and to Input CGST / SGST / IGST (ledger names
+  on the page); the purchase register has Taxable, CGST, SGST, IGST. A debit note takes its GST back off the input
+  ledgers when that supplier's bills are booked with GST.
+- Upgrade order of SQL files: phases 1 to 54, 58, 61, 62, 64, 65, 66, 68, 69, 70, 71, 75, 76, 79, 80, 81, 83. Fresh install: 174 tables, 1994 columns.

@@ -1,5 +1,5 @@
 <?php
-/** B360 · Design check: production design checks every paid order and releases it to production, or asks the office */
+/** Boxkart · Design check: production design checks every paid order and releases it to production, or asks the office */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

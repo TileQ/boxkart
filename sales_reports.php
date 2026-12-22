@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · Reports: month on month, every month that has a sales master */
+/** Boxkart · Sales Management · Reports: month on month, every month that has a sales master */
 require __DIR__ . '/includes/init.php';
 
 $months = array();

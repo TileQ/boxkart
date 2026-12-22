@@ -1,5 +1,5 @@
 <?php
-/** B360 · Products and prices · Material rates: every material and option in one table — buy rate, sell rate, and the rate clients see */
+/** Boxkart · Products and prices · Material rates: every material and option in one table — buy rate, sell rate, and the rate clients see */
 require __DIR__ . '/includes/init.php';
 
 $only = get('only') === '1';

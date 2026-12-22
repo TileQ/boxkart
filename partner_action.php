@@ -1,5 +1,5 @@
 <?php
-/** B360 · Partners · every save of the Registration desk and Partner assignments screens (JSON): fl_partner, fl_job, fl_bridge, fl_read */
+/** Boxkart · Partners · every save of the Registration desk and Partner assignments screens (JSON): fl_partner, fl_job, fl_bridge, fl_read */
 require __DIR__ . '/includes/init.php';
 
 function pa_out($a)
@@ -141,12 +141,12 @@ if ($do === 'fl_job') {
                 pa_out(array('ok' => false, 'msg' => 'Say what should change.'));
             }
             $set = array('status' => 'changes', 'review' => $m, 'review_by' => $USER['name'], 'review_at' => date('Y-m-d H:i:s'));
-            pjob_log_add($id, 'Changes asked by B360', $m);
+            pjob_log_add($id, 'Changes asked by Boxkart', $m);
             q("UPDATE site_surveys SET status = 'draft' WHERE job_id = ?", array($id));
             $said[] = $j['job_no'] . ' sent back to ' . $j['who'];
         } elseif ($to === 'cancelled' && !in_array($now, array('approved', 'cancelled'), true)) {
             $set = array('status' => 'cancelled');
-            pjob_log_add($id, 'Cancelled by B360');
+            pjob_log_add($id, 'Cancelled by Boxkart');
             log_activity('Partner assignment cancelled', $j['job_no'], (string) $j['who']);
             $said[] = $j['job_no'] . ' cancelled';
         } else {
@@ -177,7 +177,7 @@ if ($do === 'fl_job') {
     pa_out(array('ok' => true, 'id' => $id, 'no' => $j['job_no'], 'say' => $said ? implode(' · ', $said) : 'Saved in the database'));
 }
 
-/* ---------- B360 is the bridge: an update for the client in the order's own chat; the partner is not shown ---------- */
+/* ---------- Boxkart is the bridge: an update for the client in the order's own chat; the partner is not shown ---------- */
 if ($do === 'fl_bridge') {
     $j = row('SELECT j.id, j.job_no, o.order_no, o.client_id FROM partner_jobs j JOIN orders o ON o.id = j.order_id WHERE j.id = ?', array((int) post('id')));
     $t = mb_substr(trim(preg_replace('/\s+/', ' ', isset($_POST['t']) ? (string) $_POST['t'] : '')), 0, 2000);
@@ -192,7 +192,7 @@ if ($do === 'fl_bridge') {
     $mid = insert('portal_messages', array('thread_id' => $tid, 'uid' => 'tmp' . uniqid(), 'from_who' => 'b360', 'body' => $t, 'by_name' => $USER['name'], 'created_at' => date('Y-m-d H:i:s')));
     q('UPDATE portal_messages SET uid = ? WHERE id = ?', array('S' . $mid, $mid));
     q('UPDATE portal_threads SET last_at = NOW(), office_read_at = NOW() WHERE id = ?', array($tid));
-    pjob_log_add($j['id'], 'Update sent to the client by B360', $t);
+    pjob_log_add($j['id'], 'Update sent to the client by Boxkart', $t);
     pa_out(array('ok' => true, 'say' => 'Sent to the client in the chat of ' . $j['order_no']));
 }
 pa_out(array('ok' => false, 'msg' => 'Unknown request.'));

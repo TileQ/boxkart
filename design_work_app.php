@@ -1,5 +1,5 @@
 <?php
-/** B360 · My site work · the HTML's work app for a B360 designer: the work the office gave to this login, with Step 1 (initial site measurement) and Step 2 (Room Planner). */
+/** Boxkart · My site work · the HTML's work app for a Boxkart designer: the work the office gave to this login, with Step 1 (initial site measurement) and Step 2 (Room Planner). */
 require __DIR__ . '/includes/init.php';
 
 $__d = staff_work_data($USER);
@@ -7,7 +7,7 @@ $P = array('name' => $USER['name']);
 $data = array('ap' => array($__d['me']), 'asg' => $__d['asg']);
 $biz = array('name' => setting('company_name'), 'phone' => setting('company_phone'), 'email' => setting('company_email'));
 ?><!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My site work · <?= e($P['name']) ?></title>
+<html lang="en"><head><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My site work · <?= e($P['name']) ?></title>
 <style>html,body{margin:0;height:100%;background:#f4f5f0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #f{position:fixed;inset:0;width:100%;height:100%;border:0}#f[hidden]{display:none}
 #st{position:fixed;right:12px;bottom:10px;z-index:5;font-size:13px;padding:6px 12px;border-radius:999px;background:#1f2a1c;color:#cfd8c8;max-width:80vw}#st:empty{display:none}#st.ok{color:#a9e39a}#st.err{color:#ffb4a8}

@@ -1,4 +1,4 @@
-/* B360 · client Box Units page: filters, size pickers with live price, the quote panel, and the box studio. Every price comes from the server. */
+/* Boxkart · client Box Units page: filters, size pickers with live price, the quote panel, and the box studio. Every price comes from the server. */
 (function () {
   var U = window.B360U, $ = function (id) { return document.getElementById(id); }, cards = [].slice.call(document.querySelectorAll('.ucard')), cat = '', unit = 'mm';
   function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
@@ -30,7 +30,7 @@
   });
   $('buQuote').addEventListener('click', function (e) { var b = e.target.closest('[data-qdel]'); if (!b) return; post({ do: 'cart_del', i: b.dataset.qdel }).then(quote); });
 
-  /* the full box studio: the B360 engine in a frame, with its costing from the server. The simple studio below is the fallback. */
+  /* the full box studio: the Boxkart engine in a frame, with its costing from the server. The simple studio below is the fallback. */
   var EF = null, efState = '';
   function engine() {
     if (efState) return;
@@ -38,7 +38,7 @@
     get('do=costing').then(function (c) {
       try { localStorage.setItem('b360-costing-v1', JSON.stringify(c.cost)); } catch (e) {}
       try { if (c.cat && c.cat.uxr) localStorage.setItem('b360-unit-rates-v1', JSON.stringify(c.cat.uxr)); else localStorage.removeItem('b360-unit-rates-v1'); } catch (e) {}
-      EF = document.createElement('iframe'); EF.id = 'studioFrame'; EF.title = 'Box studio'; EF.src = 'assets/engine/engine.html?studio=1&v=219b'; EF.hidden = true; document.body.appendChild(EF);
+      EF = document.createElement('iframe'); EF.id = 'studioFrame'; EF.title = 'Box studio'; EF.src = 'assets/engine/e.php?studio=1&v=266'; EF.hidden = true; document.body.appendChild(EF);
       var n = 0; (function wait() { var ok = false; try { ok = EF.contentWindow.B360Studio && EF.contentWindow.B360Studio.ready(); } catch (e) {} if (ok) { EF.contentWindow.B360Studio.quiet(c.F); try { EF.contentWindow.B360Studio.catalog(c.cat); } catch (e) {} efState = 'ready'; if (engine.then) { var f = engine.then; engine.then = null; f(); } return; } if (++n > 160) { efState = 'fail'; if (engine.then) { var g = engine.then; engine.then = null; g(); } return; } setTimeout(wait, 250); })();
     }).catch(function () { efState = 'fail'; });
   }

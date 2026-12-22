@@ -1,5 +1,5 @@
 <?php
-/** B360 · Products and prices · Costing and rates: every rate the box price is made from. The super admin changes them and recalculates every box price. */
+/** Boxkart · Products and prices · Costing and rates: every rate the box price is made from. The super admin changes them and recalculates every box price. */
 require __DIR__ . '/includes/init.php';
 
 $super = $USER['role'] === 'super_admin';
@@ -36,12 +36,12 @@ include __DIR__ . '/includes/header.php';
 </div>
 <?php if ($super): ?>
 <div class="panel" id="recalc">
-  <?= panel_head('Recalculate box prices', 'Works out the price of every box, in every specification and standard size, from the rates above, and saves it in the price table. It runs in this browser with the B360 pricing engine and takes a few minutes. Keep this page open until it finishes.') ?>
+  <?= panel_head('Recalculate box prices', 'Works out the price of every box, in every specification and standard size, from the rates above, and saves it in the price table. It runs in this browser with the Boxkart pricing engine and takes a few minutes. Keep this page open until it finishes.') ?>
   <div class="tools"><button class="btn" type="button" id="rcGo">Recalculate box prices</button><span class="note" id="rcMsg"><?= (int) val('SELECT COUNT(*) FROM box_prices WHERE raw IS NOT NULL') ?> prices of <?= (int) val('SELECT COUNT(DISTINCT box_id) FROM box_prices WHERE raw IS NOT NULL') ?> boxes will be recalculated.</span></div>
   <div style="height:8px;background:#e3e7df;border-radius:5px;overflow:hidden;margin-top:12px"><div id="rcBar" style="height:100%;width:0;background:#2f7d24;transition:width .2s"></div></div>
   <p class="note" style="margin-top:10px">A price typed by hand in the Box list is replaced by the recalculated price. Price master adjustments (the % up or down) still apply on top. Boxes added in the Box list that the engine does not know keep their price.</p>
 </div>
-<script src="assets/js/box_recalc.js?v=3"></script>
-<script>B360Recalc(<?= json_encode(csrf_token()) ?>);</script>
+<script src="assets/js/box_recalc.js?v=4"></script>
+<script>B360Recalc(<?= json_encode(csrf_token()) ?>);<?php if (get('auto') === '1' && $stale): ?> setTimeout(function () { var g = document.getElementById('rcGo'); if (g && !g.disabled) { g.scrollIntoView({ block: 'center' }); g.click(); } }, 400);<?php endif; ?></script>
 <?php endif; ?>
 <?php include __DIR__ . '/includes/footer.php';

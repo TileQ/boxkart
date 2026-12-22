@@ -1,5 +1,5 @@
 <?php
-/** B360 · Settings · Demo videos: the video behind "Watch demo" for each client module. Without a link the built-in walkthrough plays. Super admin only, as in the HTML. */
+/** Boxkart · Settings · Demo videos: the video behind "Watch demo" for each client module. Without a link the built-in walkthrough plays. Super admin only, as in the HTML. */
 require __DIR__ . '/includes/init.php';
 
 if ($USER['role'] !== 'super_admin') {

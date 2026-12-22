@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · Sales records · new record / update the steps of a record (the form) */
+/** Boxkart · Sales Management · Sales records · new record / update the steps of a record (the form) */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

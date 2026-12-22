@@ -1,5 +1,5 @@
 <?php
-/** B360 · Fixio office on the HTML's own screens: dashboard, work orders, schedule, service requests, warranty and AMC, teams and technicians, partner desk, sub-contractors, project P&L. The B360 engine draws the screen from MySQL; every change is saved to MySQL. $FTAB = fxdash | fxbook | fxsched | fxreq | fxwar | fxtech | fxpart | fxsub | fxpl. A work order opens on the same screen, with its schedule and quotation, daily progress, sub-contract and expenses. */
+/** Boxkart · Fixio office on the HTML's own screens: dashboard, work orders, schedule, service requests, warranty and AMC, teams and technicians, partner desk, sub-contractors, project P&L. The Boxkart engine draws the screen from MySQL; every change is saved to MySQL. $FTAB = fxdash | fxbook | fxsched | fxreq | fxwar | fxtech | fxpart | fxsub | fxpl. A work order opens on the same screen, with its schedule and quotation, daily progress, sub-contract and expenses. */
 $tabs = array('fxdash' => array('Dashboard', 'fixio.php'), 'fxbook' => array('Work orders', 'fx_orders.php'), 'fxsched' => array('Schedule', 'fx_schedule.php'), 'fxreq' => array('Service requests', 'fx_requests.php'), 'fxwar' => array('Warranty and AMC', 'fx_warranty.php'),
     'fxtech' => array('Teams and technicians', 'fx_teams.php'), 'fxsub' => array('Sub-contractors', 'fx_subs.php'), 'fxpl' => array('Project P&L', 'fx_pnl.php'), 'fxpart' => array('Partner desk', 'fx_partners.php'));
 $data = fixio_engine_data();
@@ -13,7 +13,7 @@ if (!empty($_SESSION['flash'])) {
 }
 $add = array('fxbook' => array('+ Full booking form', 'fx_order_form.php'), 'fxreq' => array('+ Request by phone', 'fx_add.php?what=request'), 'fxwar' => array('+ Add a cover', 'fx_add.php?what=cover'), 'fxpart' => array('+ Register a partner', 'fx_add.php?what=partner'));
 ?><!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= e($tabs[$FTAB][0]) ?> · Fixio · B360</title>
+<html lang="en"><head><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= e($tabs[$FTAB][0]) ?> · Fixio · Boxkart</title>
 <style>html,body{margin:0;height:100%;background:#f4f5f0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #bar{position:fixed;left:0;right:0;top:0;height:44px;display:flex;align-items:center;gap:14px;padding:0 16px;background:#1f2a1c;color:#fff;font-size:14px;z-index:3;overflow-x:auto;white-space:nowrap}
 #bar a{color:#cfe8c5;text-decoration:none;font-weight:600}#st{margin-left:auto;font-size:13px;color:#cfd8c8;padding-left:14px}#st.ok{color:#a9e39a}#st.err{color:#ffb4a8}#st.keep{color:#fff;background:#2f7d1f;padding:5px 12px;border-radius:999px;font-weight:650}

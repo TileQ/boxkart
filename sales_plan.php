@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · 02 Plan: the monthly, weekly and daily plan, all derived from the sales master */
+/** Boxkart · Sales Management · 02 Plan: the monthly, weekly and daily plan, all derived from the sales master */
 require __DIR__ . '/includes/init.php';
 
 list($y, $m, $ym) = sales_ym();

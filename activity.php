@@ -1,5 +1,5 @@
 <?php
-/** B360 · activity: every saved action, newest first */
+/** Boxkart · activity: every saved action, newest first */
 require __DIR__ . '/includes/init.php';
 
 $list = rows('SELECT a.*, u.name AS user FROM activity_log a LEFT JOIN users u ON u.id = a.user_id ORDER BY a.id DESC LIMIT 500');

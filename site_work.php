@@ -1,5 +1,5 @@
 <?php
-/** B360 · Site work: receive each load at the site, report short or damaged pieces, and mark boxes fixed */
+/** Boxkart · Site work: receive each load at the site, report short or damaged pieces, and mark boxes fixed */
 require __DIR__ . '/includes/init.php';
 
 $list = prod_orders("AND o.stage IN ('transit', 'done') AND (o.stage = 'transit' OR o.delivered_at >= DATE_SUB(NOW(), INTERVAL 60 DAY))");
@@ -27,6 +27,7 @@ echo tbl(array(array('t' => 'Order'), array('t' => 'Site'), array('t' => 'Stage'
 if ($cur):
     $pieces = rows('SELECT p.*, l.load_no, l.vehicle_no FROM order_pieces p JOIN order_loads l ON l.id = p.load_id WHERE p.order_id = ? ORDER BY l.id, p.package_no, p.id', array($cur['id'])); ?>
   <?= sec($cur['order_no'] . ' · ' . mb_strtoupper($cur['company'])) ?>
+<?php if (lab_ready()) { echo lab_card('user', $USER['id'], 'order', $cur['id'], $cur['order_no'], 'site_att_action.php', 'site_work.php?order=' . (int) $cur['id']); $__lab = lab_job('order', $cur['id']); if ($__lab['n'] && is_office()) { echo '<p class="sub" style="margin:8px 0 0">Site labour on ' . e($cur['order_no']) . ': ' . e(att_hm($__lab['h'])) . ($__lab['cost'] ? ' · ' . money($__lab['cost']) : ' · set hourly rates under People › Site labour') . ($__lab['cost'] && $__lab['unrated'] ? ' (some people have no rate yet)' : '') . '</p>'; } } ?>
   <form method="post" action="site_action.php" id="site"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $cur['id'] ?>">
 <?php
     $out = array();

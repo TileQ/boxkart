@@ -1,5 +1,5 @@
 <?php
-/** B360 · change my password */
+/** Boxkart · change my password */
 require __DIR__ . '/includes/init.php';
 
 if (is_post()) {

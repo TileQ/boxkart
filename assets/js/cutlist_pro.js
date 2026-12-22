@@ -1,4 +1,4 @@
-/* B360 · Cutlist Pro Panel List: panel entry, edge tapes, cutting-plan optimiser, pressing list, costing and labels.
+/* Boxkart · Cutlist Pro Panel List: panel entry, edge tapes, cutting-plan optimiser, pressing list, costing and labels.
    The engine is the approved one; only loading and saving were changed to use the database. */
 /* ================= masters ================= */
 const THICKS=['0.5','0.8','1.3','2'];
@@ -694,7 +694,7 @@ function rLabels(){
   drawQRs('tab-labels');
 }
 
-/* ================= B360: load from and save to the database ================= */
+/* ================= Boxkart: load from and save to the database ================= */
 (function(){
   const h=INIT.head||{};
   hTitle.value=h.title||''; hClient.value=h.client||''; hDate.value=h.date||''; hBy.value=h.by||'';

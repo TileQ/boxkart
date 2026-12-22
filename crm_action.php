@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Customers · every save
+ * Boxkart · Customers · every save
  *   add / done / rules      follow-ups           acc_make / acc_reset / acc_toggle   client logins
  *   req_add / req_ok / req_no   login requests   see   what clients see               rules_save   CRM settings
  */

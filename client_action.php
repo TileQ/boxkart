@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Clients · save a client (create or edit) */
+/** Boxkart · Job Work · Clients · save a client (create or edit) */
 require __DIR__ . '/includes/init.php';
 
 if (!is_post()) {

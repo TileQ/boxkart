@@ -1,5 +1,5 @@
 <?php
-/** B360 · Products and prices · Stock and purchases: record what B360 buys and what goes out; stock is kept per option and colour */
+/** Boxkart · Products and prices · Stock and purchases: record what Boxkart buys and what goes out; stock is kept per option and colour */
 require __DIR__ . '/includes/init.php';
 
 $items = lib_items();
@@ -27,7 +27,7 @@ foreach (lib_colours($cur) as $c) {
     $col_sel .= '<option>' . e($c) . '</option>';
 }
 $col_sel .= '</select>';
-$uses = lib_use_names();
+$uses = function_exists("mm_move_names") ? mm_move_names() : lib_use_names();
 $levels = rows("SELECT s.qty, s.colour, o.label, o.buy_rate, o.id AS option_id, i.id AS item_id, i.brand, i.name, i.unit, i.reorder_level, i.use_units, i.use_panels, i.show_mart, c.name AS cat_name,
                        (SELECT COALESCE(SUM(x.qty), 0) FROM lib_stock x WHERE x.option_id = o.id) AS opt_total
                   FROM lib_stock s JOIN lib_item_options o ON o.id = s.option_id JOIN lib_items i ON i.id = o.item_id JOIN lib_categories c ON c.code = i.cat
@@ -42,7 +42,7 @@ $page = array('title' => 'Stock and purchases', 'crumb' => 'Products and prices'
 include __DIR__ . '/includes/header.php';
 ?>
 <div class="panel">
-  <?= panel_head('Stock and purchases', 'Record what B360 buys and what goes out to units, finished panels and Material Mart. Stock is kept per thickness and colour.', search_box()) ?>
+  <?= panel_head('Stock and purchases', 'Record what Boxkart buys and what goes out to units, finished panels and Material Mart. Stock is kept per thickness and colour.', search_box()) ?>
   <form method="get" action="stock.php" style="margin-top:16px;max-width:520px">
     <div class="f"><label>Choose the material</label><select name="item" data-autosubmit>
 <?php $last = '';

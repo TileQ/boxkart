@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Order Plan · enter the quantity completed at a stage (the form) */
+/** Boxkart · Job Work · Order Plan · enter the quantity completed at a stage (the form) */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

@@ -1,5 +1,5 @@
 <?php
-/** B360 · Products and prices · one box: details, price for any size, and the full price list by size */
+/** Boxkart · Products and prices · one box: details, price for any size, and the full price list by size */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');
@@ -44,7 +44,7 @@ include __DIR__ . '/includes/header.php';
       <?= kv(array(array('Default size', $b['def_w'] . ' × ' . $b['def_h'] . ' × ' . $b['def_d'] . ' mm (W × H × D)'),
           array('Size limits', $b['max_w'] > 0 ? 'W ' . $b['min_w'] . '–' . $b['max_w'] . ' · H ' . $b['min_h'] . '–' . $b['max_h'] . ' · D ' . $b['min_d'] . '–' . $b['max_d'] . ' mm' : '—'),
           array('Fronts', e($b['fronts'] !== '' ? ucfirst($b['fronts']) . ($b['front_cols'] ? ' · ' . $b['front_cols'] . ' across' : '') : 'None')), array('Shelves', (int) $b['shelves']),
-          array('Price adjustment', $b['price_adj'] != 0 ? qty($b['price_adj']) . '% on this box' : 'None'), array('Type', $b['builtin'] ? 'B360 standard box' : 'Own box model'))) ?>
+          array('Price adjustment', $b['price_adj'] != 0 ? qty($b['price_adj']) . '% on this box' : 'None'), array('Type', $b['builtin'] ? 'Boxkart standard box' : 'Own box model'))) ?>
     </div>
     <div>
       <?= sec('PRICE FOR A SIZE') ?>

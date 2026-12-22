@@ -1,5 +1,5 @@
 <?php
-/** B360 · Settings · Team logins: who can sign in, with which role */
+/** Boxkart · Settings · Team logins: who can sign in, with which role */
 require __DIR__ . '/includes/init.php';
 
 $roles = roles();

@@ -1,5 +1,5 @@
 <?php
-/** B360 · factory on the HTML's screens · saves what the engine works out: the job card and the panels of an order */
+/** Boxkart · factory on the HTML's screens · saves what the engine works out: the job card and the panels of an order */
 require __DIR__ . '/includes/init.php';
 
 header('Content-Type: application/json');

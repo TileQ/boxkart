@@ -1,4 +1,4 @@
-B360 · COMPANY DOCUMENTS, PARTNERS AND FIXIO · HTML v219 COMPARED WITH THE PHP SOFTWARE
+Boxkart · COMPANY DOCUMENTS, PARTNERS AND FIXIO · HTML v219 COMPARED WITH THE PHP SOFTWARE
 (written 3 Dec 2026 after phase 44; the HTML is the master reference)
 
 HOW IT WAS COMPARED
@@ -46,7 +46,7 @@ B · PARTNER NETWORK (3 office screens + public registration + partner login)   
                                      site, brief), move its status, mark the fee paid.
                 MISSING in PHP:      client picker, review of submitted work (photos, documents, QC checklist with
                                      pass / fail), "Approve" and "Ask for changes" with a note, messages with the
-                                     partner, "Send to the client as B360" (the bridge), timeline, the M2D rooms and
+                                     partner, "Send to the client as Boxkart" (the bridge), timeline, the M2D rooms and
                                      the Room Planner record on a site-visit assignment, the 6 filters.
   Partners                  SIMPLER  PHP table has more money columns (rating, fees earned, to pay) but no Availability
                                      column, no Profile page and no "Assign work" from the row.
@@ -56,7 +56,7 @@ B · PARTNER NETWORK (3 office screens + public registration + partner login)   
   Partner login             MISSING  The HTML has a login for partners (ID + activation code, set a password):
                                      assigned work, accept or decline, instructions, timeline, uploads, site
                                      measurements, design files, QC checklist, submit, history and fees, messages
-                                     to B360 only. PHP has no partner login: the office moves every status itself.
+                                     to Boxkart only. PHP has no partner login: the office moves every status itself.
 
 ==========================================================================================================
 C · FIXIO (10 office screens + public page + client pages + technician app + partner login)   RESULT: SIMPLER
@@ -133,7 +133,7 @@ PROGRESS · PHASE 46 (3 Dec 2026) · PARTNERS STEP 1: THE THREE OFFICE SCREENS A
                                      Suspend / Reactivate, history. Saved in partners + partner_log.
   Partner assignments       SAME     6 filters, New assignment (work, partner, client, order, due, fee, title, site,
                                      instructions), review (Approve / Ask for changes), Mark fee paid, Cancel,
-                                     messages with the partner, Send to the client as B360, timeline.
+                                     messages with the partner, Send to the client as Boxkart, timeline.
                                      Saved in partner_jobs + partner_job_log + partner_job_msgs; the client update
                                      goes into the order's chat (portal_messages).
   Partners                  SAME     the HTML's table, Assign work, Profile.
@@ -161,13 +161,13 @@ PROGRESS · PHASE 47 (3 Dec 2026) · PARTNERS STEP 2: PARTNER LOGIN AND THE FULL
                                      it filled in. Password is checked on the server; 5 wrong tries lock for 15 min.
   Partner app               SAME     partner_app.php, the HTML's own screens: Dashboard, Assigned work, Assignment
                                      history, Fees, Profile, Rules; accept, decline, start; site photos, documents,
-                                     design upload; measurements; QC checklist; submit; messages with B360; timeline.
+                                     design upload; measurements; QC checklist; submit; messages with Boxkart; timeline.
   Office side               the Registration desk shows the photo, samples and documents; an assignment shows the
                                      partner's files, measurements, QC checklist and messages (with an unread count).
                                      The activation link, Send on WhatsApp and Send by email are back.
   STILL DIFFERENT
   - Room Planner record on a site visit or design assignment (HTML v203): NOT included. A visit can be submitted
-    with measurements, photos or documents. B360 designers keep PHP's own Site measurement form.
+    with measurements, photos or documents. Boxkart designers keep PHP's own Site measurement form.
   - Partner ID is PN-…, assignments PA-…; a Delivery QC assignment does not close the order's QC step.
   - Registration, status check and login are PHP pages with the same fields, not the HTML's pop-ups.
   - A partner's files are kept on the server (uploads/partners), each up to 2 MB.
@@ -288,7 +288,7 @@ PROGRESS · PHASE 52 (3 Dec 2026) · FIXIO STEP 4: TECHNICIAN APP AND FIXIO PART
   - The client's timeline shows "Fixio" instead of a staff or partner name.
   - Before a partner accepts: only the area and pincode are sent (the HTML hides the address on screen only).
   - A sub-contract is "accepted" until complete; the HTML's in-between word "working" is not stored.
-  - The decline reason replaces B360's note on that offer.
+  - The decline reason replaces Boxkart's note on that offer.
   - Team alerts raised by these apps in the HTML are not sent yet (alerts are a later step).
   FIXIO IS NOW COMPLETE on the HTML's screens: office, client, public page (PHP layout), technician, partner.
 
@@ -304,8 +304,8 @@ PROGRESS · PHASE 53 (4 Dec 2026) · SITE VISIT: STEP 1 AND THE ROOM PLANNER REC
   - The site alerts of Step 1 are not sent to the team (alerts are a later step).
   - The timeline says "Room Planner record started"; the HTML's line also counts rooms and doors.
   - The client's request does not get the line "Site visit recorded in the Room Planner".
-  - B360's own designers: PHP measurement page, no Room Planner step.
+  - Boxkart's own designers: PHP measurement page, no Room Planner step.
 
 PHASE 59 (4 Dec 2026)
-  B360's own designers now use the HTML's work app (Step 1 and Room Planner) for their site work.
+  Boxkart's own designers now use the HTML's work app (Step 1 and Room Planner) for their site work.
 

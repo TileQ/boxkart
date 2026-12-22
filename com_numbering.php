@@ -1,5 +1,5 @@
 <?php
-/** B360 · Quotes and invoices · Document numbering: prefixes and the next number for quotations and invoices */
+/** Boxkart · Quotes and invoices · Document numbering: prefixes and the next number for quotations and invoices */
 require __DIR__ . '/includes/init.php';
 
 $page = array('title' => 'Document numbering', 'crumb' => 'Quotes and invoices', 'active' => 'cnum');

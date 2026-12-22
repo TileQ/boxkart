@@ -1,5 +1,5 @@
 <?php
-/** B360 · Partners on the HTML's own screens: Registration desk, Partner assignments, Partners. The B360 engine draws the screen; the records come from MySQL and every change is saved to MySQL. $PTAB = fldesk | flwork | flnet. */
+/** Boxkart · Partners on the HTML's own screens: Registration desk, Partner assignments, Partners. The Boxkart engine draws the screen; the records come from MySQL and every change is saved to MySQL. $PTAB = fldesk | flwork | flnet. */
 $tabs = array('fldesk' => array('Registration desk', 'partner_desk.php'), 'flwork' => array('Partner assignments', 'partner_jobs.php'), 'flnet' => array('Partners', 'partners.php'));
 $data = partner_engine_data();
 $open = array('fl' => '', 'cid' => '', 'ref' => '', 'sel' => '', 'new' => get('new') ? 1 : 0);
@@ -19,7 +19,7 @@ if (get('sel') !== '') {
 }
 $biz = array('name' => setting('company_name'), 'phone' => setting('company_phone'), 'email' => setting('company_email'));
 ?><!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= e($tabs[$PTAB][0]) ?> · B360</title>
+<html lang="en"><head><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?= e($tabs[$PTAB][0]) ?> · Boxkart</title>
 <style>html,body{margin:0;height:100%;background:#f4f5f0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 #bar{position:fixed;left:0;right:0;top:0;height:44px;display:flex;align-items:center;gap:14px;padding:0 16px;background:#1f2a1c;color:#fff;font-size:14px;z-index:3;overflow-x:auto;white-space:nowrap}
 #bar a{color:#cfe8c5;text-decoration:none;font-weight:600}#st{margin-left:auto;font-size:13px;color:#cfd8c8}#st.ok{color:#a9e39a}#st.err{color:#ffb4a8}

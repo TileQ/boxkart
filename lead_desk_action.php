@@ -1,5 +1,5 @@
 <?php
-/** B360 · Lead desk · inbox (make a lead, dismiss), book next step, round-robin, hold */
+/** Boxkart · Lead desk · inbox (make a lead, dismiss), book next step, round-robin, hold */
 require __DIR__ . '/includes/init.php';
 
 if (!is_post()) {

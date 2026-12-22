@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Leads
+ * Boxkart · Job Work · Leads
  * Tabs: All leads, Today follow-up, Stage board, SLA breaches, Closed, Stage definitions, Funnel
  */
 require __DIR__ . '/includes/init.php';

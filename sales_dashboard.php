@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · 01 Dashboard: the month against its target, pace, coverage and trend */
+/** Boxkart · Sales Management · 01 Dashboard: the month against its target, pace, coverage and trend */
 require __DIR__ . '/includes/init.php';
 
 list($y, $m, $ym) = sales_ym();

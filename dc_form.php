@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Material · outward: delivery challan (the form)
+ * Boxkart · Job Work · Material · outward: delivery challan (the form)
  * Pick the job card first — the material received against it loads with its on-hand balance.
  */
 require __DIR__ . '/includes/init.php';

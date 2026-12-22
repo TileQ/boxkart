@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Quotes and invoices · every save for the settings pages
+ * Boxkart · Quotes and invoices · every save for the settings pages
  *   tpl_add | tpl_save | tpl_del       templates
  *   term_add | term_save | term_del    payment terms
  *   disc_add | disc_save | disc_del    discounts        maxdisc   the highest discount allowed

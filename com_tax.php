@@ -1,5 +1,5 @@
 <?php
-/** B360 · Quotes and invoices · Tax and GST: default rate, our state, HSN / SAC codes, validity and due days */
+/** Boxkart · Quotes and invoices · Tax and GST: default rate, our state, HSN / SAC codes, validity and due days */
 require __DIR__ . '/includes/init.php';
 
 $page = array('title' => 'Tax and GST settings', 'crumb' => 'Quotes and invoices', 'active' => 'ctx');

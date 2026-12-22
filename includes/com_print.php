@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Quotes and invoices: the printed quotation or tax invoice.
+ * Boxkart · Quotes and invoices: the printed quotation or tax invoice.
  * com_doc_html() draws one document from the array com_doc() gives (or from an unsaved form, for the preview).
  */
 if (!defined('APP_NAME')) {

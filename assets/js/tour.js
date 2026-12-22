@@ -1,4 +1,4 @@
-/* B360 · public home: the ways to order as tabs that change in place, each with its auto-playing demo */
+/* Boxkart · public home: the ways to order as tabs that change in place, each with its auto-playing demo */
 (function () {
   var D = window.B360_TOUR || {}, root = document.getElementById('ways'); if (!root) return;
   var tabs = [].slice.call(root.querySelectorAll('.hc-tab')), slides = [].slice.call(root.querySelectorAll('.hc-slide')), cur = 0, timer = 0, paused = false, st = {};

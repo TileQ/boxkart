@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Products and prices · every save for the material library, stock and trade tiers
+ * Boxkart · Products and prices · every save for the material library, stock and trade tiers
  *   markups   the three markups, the group markups and the overheads
  *   item      add or edit a material with its options      mart   show / hide in Material Mart      delete   remove a material
  *   rates     every buy and sell rate from the Material rates table
@@ -116,6 +116,7 @@ if ($do === 'item') {
             update('lib_item_options', $o, 'id = ?', array($oid));
         }
         $pdo->commit();
+        mat_after_save('lib');
     } catch (Exception $ex) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
@@ -151,6 +152,7 @@ if ($do === 'rates') {
         $n += q('UPDATE lib_item_options SET buy_rate = ?, sell_rate = ? WHERE id = ?', array(max(0, num($b)), isset($sell[$oid]) ? max(0, num($sell[$oid])) : 0, (int) $oid))->rowCount();
     }
     $pdo->commit();
+    mat_after_save('lib');
     log_activity('Changed material rates', '', $n . ' options');
     flash('ok', $n ? $n . ' rate' . ($n === 1 ? '' : 's') . ' changed.' : 'Nothing was changed.');
     redirect('library_rates.php' . (post('only') === '1' ? '?only=1' : ''));
@@ -188,10 +190,20 @@ if ($do === 'buy' || $do === 'issue') {
             $on = lib_stock_move(array('item_id' => $it['id'], 'option_id' => $opt['id'], 'colour' => $col, 'qty' => $qty, 'kind' => 'buy', 'rate' => $rate > 0 ? $rate : null,
                 'party' => mb_substr(post('party'), 0, 60), 'ref_no' => mb_substr(post('ref_no'), 0, 40), 'move_date' => $date));
             // the latest purchase rate becomes the buy rate of that option
-            if ($rate > 0) {
+            // a material in the Material master keeps its one rate: a purchase at another rate asks the super admin first
+            if (mat_ready()) {
+                mat_seed();
+            }
+            $__ask = 0;
+            if ($rate > 0 && !(mat_ready() && val('SELECT material_id FROM lib_item_options WHERE id = ?', array($opt['id'])))) {
                 update('lib_item_options', array('buy_rate' => $rate), 'id = ?', array($opt['id']));
+            } elseif ($rate > 0) {
+                $__ask = mat_ask_from_purchase($opt['id'], $rate, $qty, post('party'), post('ref_no'), $date);
             }
             $msg = 'Added ' . $pl($qty) . ' of ' . $it['brand'] . ' ' . $it['name'] . ', ' . $opt['label'] . '. On hand: ' . qty($on) . '.';
+            if ($__ask) {
+                $msg .= ' The rate differs from the Material master: the super admin has been asked to approve the new rate.';
+            }
             log_activity('Recorded a purchase', 'stock', $it['brand'] . ' ' . $it['name'] . ' ' . $opt['label'] . ' +' . qty($qty));
         } else {
             $kind = isset($uses[post('kind')]) && post('kind') !== 'buy' ? post('kind') : 'units';

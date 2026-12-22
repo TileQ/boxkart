@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · Live from B360: what the software itself recorded in the month, against the sales master */
+/** Boxkart · Sales Management · Live from Boxkart: what the software itself recorded in the month, against the sales master */
 require __DIR__ . '/includes/init.php';
 
 list($y, $m, $ym) = sales_ym();
@@ -17,11 +17,11 @@ for ($i = 5; $i >= 0; $i--) {
     $t = date('Y-m', strtotime($ym . '-01 -' . $i . ' month'));
     $trend[$t] = sales_live($t);
 }
-$page = array('title' => 'Live from B360', 'crumb' => 'Sales Management', 'active' => 's_live');
+$page = array('title' => 'Live from Boxkart', 'crumb' => 'Sales Management', 'active' => 's_live');
 include __DIR__ . '/includes/header.php';
 ?>
 <div class="panel">
-  <?= panel_head('Live from B360', 'Figures the software recorded itself in ' . $label . ': leads, orders, money and production. Nothing here is typed in Sales records.', sales_month_picker('sales_live.php', $y, $m)) ?>
+  <?= panel_head('Live from Boxkart', 'Figures the software recorded itself in ' . $label . ': leads, orders, money and production. Nothing here is typed in Sales records.', sales_month_picker('sales_live.php', $y, $m)) ?>
   <?= stats(array(array('Order value booked', money_short($L['booked'])), array('Money received', money_short($L['received'])), array('New leads', $L['leads']), array('Leads won', $L['won']),
       array('Win rate', $closed ? sales_pct($L['won'], $closed) . '%' : '—'), array('Orders dispatched', $L['dispatched']))) ?>
   <?= sec('AGAINST THE SALES MASTER OF ' . strtoupper($label)) ?>
@@ -33,7 +33,7 @@ include __DIR__ . '/includes/header.php';
         $s = sales_status($p);
         $out[] = array('<b>' . e($r[0]) . '</b>', $r[3] ? e(money($r[1])) : (int) $r[1], $r[3] ? e(money($r[2])) : (int) $r[2], $r[3] ? e(money($r[2] - $r[1])) : (int) ($r[2] - $r[1]), sales_meter($p, $s), pill($s, $s === 'Met' || $s === 'On track' ? 'green' : ($s === 'Behind' ? 'amber' : 'red')));
     }
-    echo tbl(array(array('t' => 'Measure'), array('t' => 'Target', 'n' => 1), array('t' => 'Actual from B360', 'n' => 1), array('t' => 'Gap', 'n' => 1), array('t' => 'Achievement'), array('t' => 'Status')), $out);
+    echo tbl(array(array('t' => 'Measure'), array('t' => 'Target', 'n' => 1), array('t' => 'Actual from Boxkart', 'n' => 1), array('t' => 'Gap', 'n' => 1), array('t' => 'Achievement'), array('t' => 'Status')), $out);
 endif; ?>
   <?= sec('LEADS AND ORDERS IN ' . strtoupper($label)) ?>
   <div class="box"><?= kv(array(array('New leads', $L['leads'] . ' · ' . $L['won'] . ' won · ' . $L['lost'] . ' lost'), array('Login requests from the website', $L['requests']), array('Job Work quotations', e(money($L['jw_quotes']))),

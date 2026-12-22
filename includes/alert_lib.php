@@ -1,5 +1,5 @@
 <?php
-/** B360 · alerts: what needs someone today, worked out from the data each time the page opens */
+/** Boxkart · alerts: what needs someone today, worked out from the data each time the page opens */
 if (!defined('APP_NAME')) {
     exit;
 }
@@ -194,7 +194,7 @@ function alert_from_order_logs($sinceId, $clientId, $company)
         foreach (rows('SELECT l.id, l.note, o.id AS oid, o.order_no FROM order_logs l JOIN orders o ON o.id = l.order_id WHERE l.id > ? AND o.client_id = ? ORDER BY l.id LIMIT 20', array((int) $sinceId, (int) $clientId)) as $l) {
             $x = alert_for_order_note($l['note']);
             if ($x) {
-                alert_add($x[0], $x[1] . ' · ' . $l['order_no'], $company . ': ' . $l['note'], 'order_view.php?id=' . (int) $l['oid'], 'B360 · ' . $x[1] . ' · ' . $l['order_no'] . '. ' . $company . ': ' . mb_substr($l['note'], 0, 300) . ' Open B360 admin → Orders.');
+                alert_add($x[0], $x[1] . ' · ' . $l['order_no'], $company . ': ' . $l['note'], 'order_view.php?id=' . (int) $l['oid'], 'Boxkart · ' . $x[1] . ' · ' . $l['order_no'] . '. ' . $company . ': ' . mb_substr($l['note'], 0, 300) . ' Open Boxkart admin → Orders.');
             }
         }
     } catch (Exception $e) {

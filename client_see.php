@@ -1,5 +1,5 @@
 <?php
-/** B360 · Customers · What clients see: a default for every client and a change for any one client. The same list as the HTML. */
+/** Boxkart · Customers · What clients see: a default for every client and a change for any one client. The same list as the HTML. */
 require __DIR__ . '/includes/init.php';
 
 $items = vis_items();

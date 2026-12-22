@@ -1,5 +1,5 @@
 <?php
-/** B360 · Products and prices · Standard specifications: what each specification level is made of */
+/** Boxkart · Products and prices · Standard specifications: what each specification level is made of */
 require __DIR__ . '/includes/init.php';
 
 $tiers = box_tiers();

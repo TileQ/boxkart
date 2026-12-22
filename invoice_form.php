@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Quotation · raise an invoice against a delivery challan (the form) */
+/** Boxkart · Job Work · Quotation · raise an invoice against a delivery challan (the form) */
 require __DIR__ . '/includes/init.php';
 
 $dc_id = (int) get('dc_id');

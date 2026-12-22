@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Payments · every save for a receipt
+ * Boxkart · Job Work · Payments · every save for a receipt
  *   do = save     record a receipt against a quotation
  *   do = status   mark a receipt as bounced, or cleared again
  */

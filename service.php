@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · public website · Fixio: book an installation without a login, track a job with its number and the mobile number, register as a Fixio partner.
+ * Boxkart · public website · Fixio: book an installation without a login, track a job with its number and the mobile number, register as a Fixio partner.
  * The fields and the rules are those of the HTML's public Fixio page. A visitor reaches one job only, and only with its number and its mobile number.
  */
 define('B360_PUBLIC', true);
@@ -147,7 +147,7 @@ if (is_post()) {
         } else {
             $pid = insert('fx_partners', array('firm' => $D['name'], 'contact' => $D['name'], 'phone' => $D['phone'], 'city' => $D['city'], 'services' => fx_keys_to_skills($keys, ', '), 'team_size' => $D['size'], 'prole' => $D['role'], 'exp_years' => $D['exp'], 'about' => $D['about']));
             log_activity('Fixio partner registration from the website', $D['name'], $D['city']);
-            alert_add(array('admin'), 'Fixio partner registration · ' . $D['name'], $D['city'] . ' · ' . $roles[$D['role']] . ' · ' . $D['phone'], 'fx_partners.php', 'B360 Fixio · new partner registration: ' . $D['name'] . ', ' . $D['city'] . ', ' . $D['phone'] . '. Open B360 admin → Fixio → Partner desk.');
+            alert_add(array('admin'), 'Fixio partner registration · ' . $D['name'], $D['city'] . ' · ' . $roles[$D['role']] . ' · ' . $D['phone'], 'fx_partners.php', 'Boxkart Fixio · new partner registration: ' . $D['name'] . ', ' . $D['city'] . ', ' . $D['phone'] . '. Open Boxkart admin → Fixio → Partner desk.');
             flash('ok', 'Thank you, ' . strtok($D['name'], ' ') . '. Your registration FXR-' . str_pad((string) $pid, 3, '0', STR_PAD_LEFT) . ' is with the Fixio team. We call you within two working days.');
             redirect('service.php?v=partner');
         }
@@ -240,7 +240,7 @@ portal_head('Fixio service', 'service.php');
       <label class="fxp-f"><span>Floor and access</span><select name="floor"><?php foreach ($floors as $s) { ?><option<?= isset($D['floor']) && $D['floor'] === $s ? ' selected' : '' ?>><?= e($s) ?></option><?php } ?></select></label>
       <div class="fxp-full"><label class="fxp-f"><span>Notes for the team (optional)</span><textarea name="notes" rows="2" maxlength="300"><?= $val('notes') ?></textarea></label></div></div>
     <?= isset($E['_']) ? '<p class="fxp-err" role="alert">' . e($E['_']) . '</p>' : '' ?><div class="mfoot" style="justify-content:flex-start"><button class="btn" type="submit">Book the installation</button></div>
-    <p class="lead" style="font-size:13px">We call you to confirm the team, the time and the charge. Have a B360 login? <a href="portal_login.php">Sign in</a> to book with the full work list and track every job.</p></form>
+    <p class="lead" style="font-size:13px">We call you to confirm the team, the time and the charge. Have a Boxkart login? <a href="portal_login.php">Sign in</a> to book with the full work list and track every job.</p></form>
 <?php } ?>
 </div>
 <?php portal_foot();

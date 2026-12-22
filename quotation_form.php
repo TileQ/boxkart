@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Quotation · the form
+ * Boxkart · Job Work · Quotation · the form
  *   ?src=current   work type × quantity × rate
  *   ?src=cutlist   panel sizes in mm, priced per sft
  *   ?src=box       boxes from the catalogue with a finish

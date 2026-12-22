@@ -1,5 +1,5 @@
 <?php
-/** B360 · Super admin dashboard: the whole of B360 on one page. Billing against the sales master target, leads to payment, operations, what needs attention, and six months of billing against target. */
+/** Boxkart · Super admin dashboard: the whole of Boxkart on one page. Billing against the sales master target, leads to payment, operations, what needs attention, and six months of billing against target. */
 require __DIR__ . '/includes/init.php';
 
 if ($USER['role'] !== 'super_admin') {
@@ -130,7 +130,7 @@ include __DIR__ . '/includes/header.php';
 .sd218-att a{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:10px 2px;font-size:13.5px;color:inherit;text-decoration:none}.sd218-att li:first-child a{border-top:0}.sd218-head a{margin-left:14px;font-size:13.5px}
 </style>
 <div class="panel">
-<?= panel_head('Super admin dashboard', 'The whole of B360 on one page: billing against target, leads to payment, operations and what needs attention.') ?>
+<?= panel_head('Super admin dashboard', 'The whole of Boxkart on one page: billing against target, leads to payment, operations and what needs attention.') ?>
 <div class="sd218">
   <div class="sd218-head"><p class="help"><?= e(date('l, j F Y')) ?> · day <?= (int) date('j') ?> of <?= $dim ?></p><div><a href="leads.php">Lead management ›</a><a href="sales_master.php">Sales management ›</a><a href="sales_dashboard.php">Sales dashboard ›</a><a href="dashboard.php">Dashboard ›</a></div></div>
   <div class="sd218-kpis">
@@ -144,7 +144,7 @@ include __DIR__ . '/includes/header.php';
   <section class="tm-card sd218-pace"><div class="sec-h"><p class="lab">Billing against the month's target</p><a href="sales_master.php">Targets ›</a></div>
     <div class="sd218-bar"><span>Month gone</span><i><u style="width:<?= $timeP ?>%"></u></i><b class="mono"><?= $timeP ?>%</b></div>
     <div class="sd218-bar <?= $pctT >= $timeP ? 'ok' : 'low' ?>"><span>Billed</span><i><u style="width:<?= min(100, $pctT) ?>%"></u></i><b class="mono"><?= $pctT ?>%</b></div>
-    <p class="help"><?= $pctT >= $timeP ? 'Ahead of pace.' : 'Behind pace by ' . e($cmp($target * $timeP / 100 - $billed)) . '.' ?> Billing is B360 orders with payment confirmed, at the order value before GST.</p></section>
+    <p class="help"><?= $pctT >= $timeP ? 'Ahead of pace.' : 'Behind pace by ' . e($cmp($target * $timeP / 100 - $billed)) . '.' ?> Billing is Boxkart orders with payment confirmed, at the order value before GST.</p></section>
 <?php endif; ?>
   <div class="sd218-two">
     <section class="tm-card"><div class="sec-h"><p class="lab">This month, enquiry to payment</p></div><ul class="sd218-fun"><?php foreach ($fun as $f): ?><li><span><?= e($f[0]) ?></span><i><u style="width:<?= (int) round($f[1] / $fMax * 100) ?>%"></u></i><b class="mono"><?= (int) $f[1] ?></b></li><?php endforeach; ?></ul></section>

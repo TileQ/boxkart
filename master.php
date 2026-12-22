@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Master
+ * Boxkart · Job Work · Master
  * Tabs: Work type master, Material norms, Production routes, Stage master, Lead stage master, Lead source master,
  *       Follow-up owners, Quotation sources, Box catalogue, UOM & materials, Staff, Pick lists
  */

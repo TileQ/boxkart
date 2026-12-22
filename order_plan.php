@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Order Plan
+ * Boxkart · Job Work · Order Plan
  * Tabs: Job cards, Factory floor, Production board, Stage-wise progress, Stage master, Delayed & on hold
  */
 require __DIR__ . '/includes/init.php';

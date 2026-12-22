@@ -1,5 +1,5 @@
 <?php
-/** B360 · Customers · CRM settings: the rules behind customer status and segments */
+/** Boxkart · Customers · CRM settings: the rules behind customer status and segments */
 require __DIR__ . '/includes/init.php';
 
 $R = crm_rules();

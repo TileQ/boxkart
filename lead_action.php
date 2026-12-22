@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Leads · every save for a lead
+ * Boxkart · Job Work · Leads · every save for a lead
  *   do = save      create or edit a lead
  *   do = advance   move one stage forward (to Won: also creates the client account)
  *   do = convert   make the lead a client now, at any stage (the lead stays open)

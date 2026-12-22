@@ -1,5 +1,5 @@
 <?php
-/** B360 · Customers · Login requests: firms asking for a client login */
+/** Boxkart · Customers · Login requests: firms asking for a client login */
 require __DIR__ . '/includes/init.php';
 
 $tab = in_array(get('tab'), array('Received', 'Approved', 'Rejected', 'all'), true) ? get('tab') : 'Received';

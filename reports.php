@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Reports
+ * Boxkart · Job Work · Reports
  * Tabs: Stage-wise production, Work type performance, Lead funnel, Quotation register, Material movement
  * Every report reads the saved records; the filters and Export work on the tab that is open.
  */

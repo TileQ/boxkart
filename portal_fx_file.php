@@ -1,5 +1,5 @@
 <?php
-/** B360 · client portal · Fixio: a photo of a day's update, of the client's own service request, or a drawing of the client's own booking. Never a bill of B360's expenses. */
+/** Boxkart · client portal · Fixio: a photo of a day's update, of the client's own service request, or a drawing of the client's own booking. Never a bill of Boxkart's expenses. */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 

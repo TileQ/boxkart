@@ -1,5 +1,5 @@
 <?php
-/** B360 · Problems: what the factory and the site reported, and the office's answer */
+/** Boxkart · Problems: what the factory and the site reported, and the office's answer */
 require __DIR__ . '/includes/init.php';
 
 $tab = get('tab') === 'closed' ? 'closed' : 'open';

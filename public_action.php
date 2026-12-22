@@ -1,5 +1,5 @@
 <?php
-/** B360 · public website · the three forms a visitor can send: a login request, a Fixio service request, a partner registration */
+/** Boxkart · public website · the three forms a visitor can send: a login request, a Fixio service request, a partner registration */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 
@@ -37,10 +37,10 @@ if ($do === 'enquiry') {
         flash('ok', 'We already have 3 enquiries from this mobile today. The team will call you back.');
         redirect('home.php');
     }
-    $no = 'B360-ENQ-' . str_pad((string) ((int) val('SELECT COALESCE(MAX(id), 0) FROM enquiries') + 1), 4, '0', STR_PAD_LEFT);
+    $no = 'BK-ENQ-' . str_pad((string) ((int) val('SELECT COALESCE(MAX(id), 0) FROM enquiries') + 1), 4, '0', STR_PAD_LEFT);
     insert('enquiries', array('enq_no' => $no, 'name' => mb_substr(post('name'), 0, 100), 'phone' => $ph, 'email' => mb_substr(post('email'), 0, 120), 'city' => mb_substr(post('city'), 0, 80),
         'topic' => in_array(post('topic'), enquiry_topics(), true) ? post('topic') : enquiry_topics()[0], 'message' => mb_substr(isset($_POST['msg']) ? trim((string) $_POST['msg']) : '', 0, 600)));
-    flash('ok', 'Thank you. Your enquiry number is ' . $no . '. The B360 team will call you back.');
+    flash('ok', 'Thank you. Your enquiry number is ' . $no . '. The Boxkart team will call you back.');
     redirect('home.php');
 }
 if ($do === 'join') {

@@ -1,5 +1,5 @@
 <?php
-/** B360 · Customers · Client accounts: the login each client uses on the client portal */
+/** Boxkart · Customers · Client accounts: the login each client uses on the client portal */
 require __DIR__ . '/includes/init.php';
 
 $list = rows('SELECT c.id, c.client_no, c.company, c.name, c.phone, c.gstin, a.id AS aid, a.login_id, a.status, a.must_change, a.last_login_at FROM jw_clients c LEFT JOIN client_accounts a ON a.client_id = c.id ORDER BY a.id IS NULL, c.company');
@@ -19,10 +19,10 @@ include __DIR__ . '/includes/header.php';
   <div class="flash ok" style="margin-top:16px">Give these to <?= e($new[0]) ?> now; the password is not shown again. Client ID <b><?= e($new[1]) ?></b> · temporary password <b style="font-family:ui-monospace,Menlo,Consolas,monospace"><?= e($new[2]) ?></b>
 <?php $__c = row('SELECT c.phone, (SELECT r.email FROM login_requests r WHERE r.client_id = c.id ORDER BY r.id DESC LIMIT 1) AS email FROM client_accounts a JOIN jw_clients c ON c.id = a.client_id WHERE a.login_id = ?', array($new[1]));
     $__url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/portal_login.php';
-    $__msg = 'Your B360 login for ' . $new[0] . ': Client ID ' . $new[1] . ', temporary password ' . $new[2] . '. Sign in at ' . $__url . ' and set your own password.';
+    $__msg = 'Your Boxkart login for ' . $new[0] . ': Client ID ' . $new[1] . ', temporary password ' . $new[2] . '. Sign in at ' . $__url . ' and set your own password.';
     $__ph = $__c ? preg_replace('/[^0-9]/', '', $__c['phone']) : ''; ?>
     <div class="tools" style="margin-top:10px"><?php if (strlen($__ph) >= 10): ?><a class="mini go" target="_blank" rel="noopener" href="https://wa.me/<?= (strlen($__ph) === 10 ? '91' : '') . e($__ph) ?>?text=<?= rawurlencode($__msg) ?>">Send on WhatsApp to <?= e($__c['phone']) ?></a><?php endif; ?>
-<?php if ($__c && $__c['email'] !== '' && $__c['email'] !== null): ?><a class="mini" href="mailto:<?= e($__c['email']) ?>?subject=<?= rawurlencode('Your B360 login') ?>&body=<?= rawurlencode($__msg) ?>">Send by email</a><?php endif; ?>
+<?php if ($__c && $__c['email'] !== '' && $__c['email'] !== null): ?><a class="mini" href="mailto:<?= e($__c['email']) ?>?subject=<?= rawurlencode('Your Boxkart login') ?>&body=<?= rawurlencode($__msg) ?>">Send by email</a><?php endif; ?>
       <button class="mini" type="button" onclick="navigator.clipboard.writeText(<?= e(json_encode($__msg)) ?>);this.textContent='Copied'">Copy the message</button></div>
   </div>
 <?php endif; ?>

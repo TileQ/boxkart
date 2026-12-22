@@ -1,5 +1,5 @@
 <?php
-/** B360 · Customers: revenue, profit, how often each client bills, and who is slowing down */
+/** Boxkart · Customers: revenue, profit, how often each client bills, and who is slowing down */
 require __DIR__ . '/includes/init.php';
 
 $all = crm_customers();

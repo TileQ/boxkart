@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Quotes and invoices: the list shared by Quotation management and Invoice management.
+ * Boxkart · Quotes and invoices: the list shared by Quotation management and Invoice management.
  * Set $COM_KIND to 'q' or 'i' before including it.
  */
 if (!defined('APP_NAME')) {

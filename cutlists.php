@@ -1,5 +1,5 @@
 <?php
-/** B360 · Cutlist Pro · Panel lists: every saved panel list */
+/** Boxkart · Cutlist Pro · Panel lists: every saved panel list */
 require __DIR__ . '/includes/init.php';
 
 $list = rows('SELECT c.*, u.name AS user FROM cutlists c LEFT JOIN users u ON u.id = c.created_by ORDER BY COALESCE(c.updated_at, c.created_at) DESC');
@@ -21,6 +21,6 @@ include __DIR__ . '/includes/header.php';
   <?= stats(array(array('Panel lists', count($list)), array('Panels on file', (int) val('SELECT COALESCE(SUM(qty), 0) FROM cutlist_panels')), array('Updated today', (int) val('SELECT COUNT(*) FROM cutlists WHERE DATE(COALESCE(updated_at, created_at)) = CURDATE()')))) ?>
   <?= tbl(array(array('t' => 'No.'), array('t' => 'Cutlist title'), array('t' => 'Client / Project'), array('t' => 'Work order'), array('t' => 'Room / Area'), array('t' => 'Date'), array('t' => 'Panels', 'n' => 1), array('t' => 'Prepared by'),
       array('t' => 'Last saved'), array('t' => 'Action')), $out, $hr, 'No panel list yet. Start the first one.') ?>
-  <div class="callout">The panel list opens on a full-width work screen, because the cutting plans and labels need the whole page. <b>Back to B360</b> at its top brings you here again.</div>
+  <div class="callout">The panel list opens on a full-width work screen, because the cutting plans and labels need the whole page. <b>Back to Boxkart</b> at its top brings you here again.</div>
 </div>
 <?php include __DIR__ . '/includes/footer.php';

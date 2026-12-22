@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Order Plan · put a job card on hold (the form) */
+/** Boxkart · Job Work · Order Plan · put a job card on hold (the form) */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

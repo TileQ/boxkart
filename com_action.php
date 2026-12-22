@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Quotes and invoices · every save for a quotation or an invoice
+ * Boxkart · Quotes and invoices · every save for a quotation or an invoice
  *   do = save       the form: go = save (draft) | preview (nothing saved) | share | gen
  *   do = mark       quotation: accepted | rejected | revise
  *   do = send       invoice: send to the client          do = cancel   cancel an invoice
@@ -195,7 +195,7 @@ if ($do === 'mark' && $q) {
     if ($to !== 'revise') {
         $set['decided_status'] = $to;
         $set['decided_at'] = date('Y-m-d H:i:s');
-        $set['decided_by'] = $USER['name'] . ' (B360)';
+        $set['decided_by'] = $USER['name'] . ' (Boxkart)';
     }
     update('com_docs', $set, 'id = ?', array($id));
     com_log($id, $labels[$to] . ($why !== '' ? ': ' . $why : ''));

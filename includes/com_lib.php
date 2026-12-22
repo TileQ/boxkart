@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Quotes and invoices: the rules in one place.
+ * Boxkart · Quotes and invoices: the rules in one place.
  * Line totals, discount, GST (CGST + SGST, or IGST for another state), status, numbering and the history
  * of a document are all worked out here, so the form, the list, the print and the reports always agree.
  */
@@ -171,7 +171,7 @@ function com_docs($kind)
 function com_log($doc_id, $note)
 {
     $u = current_user();
-    insert('com_doc_logs', array('doc_id' => $doc_id, 'who' => $u ? $u['name'] : 'B360', 'note' => mb_substr($note, 0, 250)));
+    insert('com_doc_logs', array('doc_id' => $doc_id, 'who' => $u ? $u['name'] : 'Boxkart', 'note' => mb_substr($note, 0, 250)));
 }
 
 /** 1234567 -> Rupees Twelve Lakh Thirty Four Thousand Five Hundred Sixty Seven Only */

@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · client portal · Fixio on the HTML's own pages: everything the client can send (JSON)
+ * Boxkart · client portal · Fixio on the HTML's own pages: everything the client can send (JSON)
  *   book      a new booking            qok      accept the charge         resch    ask for a new date      cancel   cancel the booking
  *   plan_ok   accept the schedule and quotation   plan_chg   ask for changes    paid     "I have paid" with the UTR
  *   approve   approve the completed work, with a rating   fix   something is not right   sr   a service request   amc   ask for an AMC plan
@@ -131,7 +131,7 @@ if ($op === 'book') {
     }
     $log($id, 'Booking received · ' . count($rows) . ' work' . (count($rows) === 1 ? '' : 's') . ', ' . number_format($sum, 2) . ' sq.ft');
     log_activity('Fixio booking from a client', $no, $C['company']);
-    pfx_out(array('ok' => true, 'tab' => 'jobs', 'sel' => $no, 'say' => 'Booked ' . $no . '. B360 confirms the team, the time and the charge.'));
+    pfx_out(array('ok' => true, 'tab' => 'jobs', 'sel' => $no, 'say' => 'Booked ' . $no . '. Boxkart confirms the team, the time and the charge.'));
 }
 
 /* ---------- a service request, and an AMC plan ---------- */
@@ -173,7 +173,7 @@ if ($op === 'amc') {
     $last = row('SELECT phone, address FROM fx_orders WHERE client_id = ? ORDER BY (site_name = ?) DESC, id DESC LIMIT 1', array($cid, $site));
     insert('fx_contracts', array('plan_id' => $p['id'], 'kind' => 'AMC', 'customer' => $C['company'], 'phone' => $last ? $last['phone'] : '', 'address' => $site !== '' ? $site : ($last ? $last['address'] : ''), 'covers' => '', 'start_date' => today(), 'end_date' => date('Y-m-d', strtotime('+' . max(1, (int) $p['months']) . ' months')), 'visits' => (int) $p['visits'], 'price' => (float) $p['price'], 'status' => 'requested', 'client_id' => $cid));
     log_activity('AMC requested by a client', $p['name'], $C['company']);
-    alert_add(array('admin'), 'AMC requested · ' . $C['company'], $p['name'] . ($site !== '' ? ' · ' . $site : ''), 'fx_warranty.php', 'B360 Fixio · AMC requested by ' . $C['company'] . ': ' . $p['name'] . '. Open B360 admin → Fixio → Warranty and AMC.');
+    alert_add(array('admin'), 'AMC requested · ' . $C['company'], $p['name'] . ($site !== '' ? ' · ' . $site : ''), 'fx_warranty.php', 'Boxkart Fixio · AMC requested by ' . $C['company'] . ': ' . $p['name'] . '. Open Boxkart admin → Fixio → Warranty and AMC.');
     pfx_out(array('ok' => true, 'tab' => 'war', 'sel' => '', 'say' => 'AMC requested. Fixio confirms the price and the start date.'));
 }
 
@@ -232,7 +232,7 @@ if ($op === 'paid') {
     }
     update('fx_orders', array('pay_state' => 'claimed', 'pay_mode' => 'UPI', 'pay_ref' => $utr, 'pay_at' => date('Y-m-d H:i:s')), 'id = ?', array($id));
     $log($id, 'Customer reported payment of ' . $money(round($o['amount'] * (1 + $gst / 100))) . ' · UTR ' . $utr);
-    $done($o, 'Thank you. B360 confirms the payment.');
+    $done($o, 'Thank you. Boxkart confirms the payment.');
 }
 if ($op === 'approve') {
     if ($o['status'] !== 'approval') {
@@ -268,7 +268,7 @@ if ($op === 'plan_ok' || $op === 'plan_chg') {
         }
         q("UPDATE fx_quotes SET status = 'changes', client_note = ?, decided_at = NOW() WHERE id = ?", array($why, $qt['id']));
         $log($id, 'Customer asked for changes to the schedule and quotation: ' . $why);
-        $done($o, 'Sent. B360 sends a revised schedule and quotation.');
+        $done($o, 'Sent. Boxkart sends a revised schedule and quotation.');
     }
     $ch = array_filter(explode(',', post('chosen')));
     $names = array('clean' => 'product cleaning', 'sheet' => 'floor protection sheet', 'deep' => 'deep cleaning');

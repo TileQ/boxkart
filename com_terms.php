@@ -1,5 +1,5 @@
 <?php
-/** B360 · Quotes and invoices · Payment terms: named terms with the advance and the wording printed on documents */
+/** Boxkart · Quotes and invoices · Payment terms: named terms with the advance and the wording printed on documents */
 require __DIR__ . '/includes/init.php';
 
 $list = rows('SELECT * FROM com_terms ORDER BY id');

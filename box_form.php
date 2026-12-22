@@ -1,5 +1,5 @@
 <?php
-/** B360 · Products and prices · Box builder: add a box model or edit one (the form) */
+/** Boxkart · Products and prices · Box builder: add a box model or edit one (the form) */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

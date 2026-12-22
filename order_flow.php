@@ -1,9 +1,9 @@
 <?php
-/** B360 · Orders · Quotation workflow: every order that is between "submitted" and "confirmed", by step, with who has to act. */
+/** Boxkart · Orders · Quotation workflow: every order that is between "submitted" and "confirmed", by step, with who has to act. */
 require __DIR__ . '/includes/init.php';
 
 $S = qf_states();
-$who = array('review' => 'B360', 'estimate' => 'Client', 'revise' => 'B360', 'accepted' => 'B360', 'quoted' => 'Client');
+$who = array('review' => 'Boxkart', 'estimate' => 'Client', 'revise' => 'Boxkart', 'accepted' => 'Boxkart', 'quoted' => 'Client');
 $all = rows("SELECT o.id, o.order_no, o.title, o.channel, o.qf_state, o.total, o.order_date, o.est_no, o.est_at, o.est_valid, o.qt_no, o.qt_at, o.qt_valid, o.accepted_at, c.company,
     (SELECT COUNT(*) FROM order_lines l WHERE l.order_id = o.id AND l.price_src = 'studio' AND l.price_checked = 0) AS unchecked,
     (SELECT MAX(created_at) FROM order_revisions r WHERE r.order_id = o.id) AS rev_at
@@ -19,8 +19,8 @@ $ch = array('box' => 'Box Units', 'drawing' => 'Drawing', 'm2d' => 'M2D', 'cutli
 
 $page = array('title' => 'Quotation workflow', 'crumb' => 'Orders', 'active' => 'qflow');
 include __DIR__ . '/includes/header.php';
-echo panel_head('Quotation workflow', 'Orders and requests between submission and confirmation. B360 reviews and sends the estimation; the client accepts or asks for a revision; B360 sends the quotation; the client approves it.');
-echo stats(array(array('Waiting for B360', $ours, $ours ? 'warn' : ''), array('Waiting for the client', count($by['estimate']) + count($by['quoted'])), array('Confirmed this month', (int) val("SELECT COUNT(*) FROM orders WHERE qf_state = 'approved' AND client_ok_at >= DATE_FORMAT(NOW(), '%Y-%m-01')"))));
+echo panel_head('Quotation workflow', 'Orders and requests between submission and confirmation. Boxkart reviews and sends the estimation; the client accepts or asks for a revision; Boxkart sends the quotation; the client approves it.');
+echo stats(array(array('Waiting for Boxkart', $ours, $ours ? 'warn' : ''), array('Waiting for the client', count($by['estimate']) + count($by['quoted'])), array('Confirmed this month', (int) val("SELECT COUNT(*) FROM orders WHERE qf_state = 'approved' AND client_ok_at >= DATE_FORMAT(NOW(), '%Y-%m-01')"))));
 foreach ($by as $k => $list) {
     echo sec(mb_strtoupper($S[$k][0]) . ' · ' . count($list) . ' · NEXT: ' . mb_strtoupper($who[$k]));
     $out = array();

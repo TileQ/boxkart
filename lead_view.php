@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Leads · one lead: stage, rule, activity and actions */
+/** Boxkart · Job Work · Leads · one lead: stage, rule, activity and actions */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

@@ -1,5 +1,5 @@
 <?php
-/** B360 · public website · ask for a client login */
+/** Boxkart · public website · ask for a client login */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 

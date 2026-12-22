@@ -1,5 +1,5 @@
 <?php
-/** B360 · client portal · download a file I sent with an order, or one attached to my chat or ticket */
+/** Boxkart · client portal · download a file I sent with an order, or one attached to my chat or ticket */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 

@@ -1,5 +1,5 @@
 <?php
-/** B360 · Fixio partner login · sign out */
+/** Boxkart · Fixio partner login · sign out */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 unset($_SESSION['fxp'], $_SESSION['fxpseen']);

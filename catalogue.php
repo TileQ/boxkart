@@ -1,5 +1,5 @@
 <?php
-/** B360 · public website · every box and unit with its picture (2D, 3D, open, 360°) and starting price. A signed-in client sees their own prices. */
+/** Boxkart · public website · every box and unit with its picture (2D, 3D, open, 360°) and starting price. A signed-in client sees their own prices. */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 

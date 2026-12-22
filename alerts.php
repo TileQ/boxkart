@@ -1,5 +1,5 @@
 <?php
-/** B360 · Alerts: everything that needs someone today */
+/** Boxkart · Alerts: everything that needs someone today */
 require __DIR__ . '/includes/init.php';
 
 $al = alerts_now();

@@ -1,5 +1,5 @@
 <?php
-/** B360 · Orders · Material orders: order requests sent by clients from Material Mart. Confirm the total, set the status and reply to the client. */
+/** Boxkart · Orders · Material orders: order requests sent by clients from Material Mart. Confirm the total, set the status and reply to the client. */
 require __DIR__ . '/includes/init.php';
 
 if (!order_can('office')) {

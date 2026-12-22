@@ -1,5 +1,5 @@
 <?php
-/** B360 · My site work: the site visits and design work the office gave to this B360 designer */
+/** Boxkart · My site work: the site visits and design work the office gave to this Boxkart designer */
 require __DIR__ . '/includes/init.php';
 
 $st = pjob_statuses();

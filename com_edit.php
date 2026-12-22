@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Quotes and invoices · Create quotation / Create invoice (the form)
+ * Boxkart · Quotes and invoices · Create quotation / Create invoice (the form)
  *   ?kind=q | i          a new document
  *   ?id=NN               edit a saved one
  *   ?kind=i&from=NN      an invoice drafted from accepted quotation NN

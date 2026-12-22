@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Quotation · every save for a quotation
+ * Boxkart · Job Work · Quotation · every save for a quotation
  *   do = save      create (current pattern / cutlist / box order / design upload)
  *   do = estimate  price a quotation that was awaiting an estimate
  *   do = approve   approve: the quotation moves to Billing and can open a job card

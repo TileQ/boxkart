@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Sales Management · every save
+ * Boxkart · Sales Management · every save
  *   do = master          create or edit the sales master of a month (targets, owner split, holidays)
  *   do = bands           save the two category thresholds
  *   do = record          create or update a sales record        do = record_delete   remove one

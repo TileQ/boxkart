@@ -1,5 +1,5 @@
 <?php
-/** B360 · sign out */
+/** Boxkart · sign out */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 if (current_user()) {

@@ -1,5 +1,5 @@
 <?php
-/** B360 · Labels and scan: print a label for every piece of an order, and look up any label */
+/** Boxkart · Labels and scan: print a label for every piece of an order, and look up any label */
 require __DIR__ . '/includes/init.php';
 
 $orders = prod_orders("AND o.stage IN ('prod', 'signoff', 'dispatch', 'transit')");

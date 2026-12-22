@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Master · every save for the masters
+ * Boxkart · Job Work · Master · every save for the masters
  *   do = worktype   create or edit a work type with its route and material norm
  *   do = save       the small masters (stage, lead stage, source, person, box, material, pick list)
  *   do = toggle     enable / disable a source, person, box or material
@@ -150,6 +150,9 @@ try {
             update($tables[$type], $data, 'id = ?', array($id));
         } else {
             insert($tables[$type], $data);
+        }
+        if ($type === 'material') {
+            mat_after_save('jw');
         }
     }
 } catch (PDOException $ex) {

@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · small building blocks every screen uses: pills, bars, stat tiles, tables, tabs, form fields
+ * Boxkart · small building blocks every screen uses: pills, bars, stat tiles, tables, tabs, form fields
  */
 
 if (!defined('APP_NAME')) {

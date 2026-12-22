@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Products and prices · every save for boxes and box prices
+ * Boxkart · Products and prices · every save for boxes and box prices
  *   save     add or edit a box model        status   Live / Hidden        prices   the price list of one box
  *   master   the price adjustments          revise   rewrite list prices  specs    the specification levels
  */
@@ -200,7 +200,7 @@ if ($do === 'store_save') {
     header('Content-Type: application/json');
     $k = (string) post('k');
     $d = isset($_POST['data']) ? (string) $_POST['data'] : '';
-    if (!preg_match('/^(b360-box-notes-v1|b360-cm-v1|b360-unit-rates-v1|b360-box-ph-[A-Za-z0-9_-]{1,40})$/', $k) || strlen($d) > 6000000) {
+    if (!preg_match('/^(b360-box-notes-v1|b360-cm-v1|b360-unit-rates-v1|b360-cmx249-v1|b360-cmx-sheets-v1|b360-mats-v1|b360-matm266-v1|b360-box-ph-[A-Za-z0-9_-]{1,40})$/', $k) || strlen($d) > 6000000) {
         echo json_encode(array('ok' => false, 'msg' => strlen($d) > 6000000 ? 'The photos are too large. Use smaller pictures.' : 'Not saved.'));
         exit;
     }
@@ -208,6 +208,13 @@ if ($do === 'store_save') {
         q('DELETE FROM engine_store WHERE k = ?', array($k));
     } else {
         q('INSERT INTO engine_store (k, data, updated_at, updated_by) VALUES (?, ?, NOW(), ?) ON DUPLICATE KEY UPDATE data = VALUES(data), updated_at = NOW(), updated_by = VALUES(updated_by)', array($k, $d, $USER['name']));
+    }
+    if ($k === 'b360-mats-v1' || $k === 'b360-matm266-v1') {
+        if ($k === 'b360-mats-v1') {
+            engine_mats_labels();
+            mat_after_save('cost');
+        }
+        log_activity($k === 'b360-mats-v1' ? 'Material list changed' : 'Brands and shades changed', 'Materials & brands');
     }
     if ($k === 'b360-unit-rates-v1') {
         save_setting('rates_changed_at', date('Y-m-d H:i:s'));

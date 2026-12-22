@@ -1,5 +1,5 @@
 <?php
-/** B360 · Orders · one order: what was ordered, money, the next step, and everything that happened */
+/** Boxkart · Orders · one order: what was ordered, money, the next step, and everything that happened */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');
@@ -32,6 +32,22 @@ if (get('csv') === 'cutlist') {
     }
 }
 include __DIR__ . '/includes/header.php';
+echo cmat_note_html('order', (int) $o['id']);
+
+// material the store issued to this order (Material issue slips), for logins that may open the store
+if (function_exists('mm_ready') && mm_ready() && can_open('stock_issue.php')) {
+    $__mc = mm_order_cost('AND order_id = ?', array($o['id']));
+    $__mc = isset($__mc[$o['id']]) ? $__mc[$o['id']] : null;
+    if ($__mc || in_array($o['stage'], array('design', 'prod', 'signoff', 'dispatch'), true)) {
+        echo '<div class="flash" style="background:#F4F5F1;border:1px solid var(--line);color:var(--ink)"><b>Material from the store:</b> ' . ($__mc ? money($__mc['net']) . ' at purchase rates on ' . $__mc['slips'] . ' slip' . ($__mc['slips'] === 1 ? '' : 's') . ($__mc['returned'] > 0 ? ' (' . money($__mc['issued']) . ' issued, ' . money($__mc['returned']) . ' returned)' : '') : 'nothing issued yet') . '.'
+            . (in_array($o['stage'], array('design', 'prod', 'signoff', 'dispatch'), true) ? ' <a href="stock_issue.php?new=issue&order=' . (int) $o['id'] . '">New issue slip</a>' : '') . ' · <a href="stock_issue.php?q=' . rawurlencode($o['order_no']) . '">Slips</a></div>';
+    }
+    $__lb = lab_job('order', $o['id']);
+    if ($__lb['n']) {
+        echo '<div class="flash" style="background:#F4F5F1;border:1px solid var(--line);color:var(--ink)"><b>Site labour:</b> ' . e(att_hm($__lb['h'])) . ' on site over ' . (int) $__lb['n'] . ' check-in' . ($__lb['n'] === 1 ? '' : 's') . (!can_open('labour.php') ? '' : ($__lb['cost'] > 0 ? ' · ' . money($__lb['cost']) . ($__lb['unrated'] ? ' (some hours have no rate yet)' : '') : ' · no hourly rate set yet'))
+            . (can_open('labour.php') ? ' · <a href="labour.php?p=month">Site labour</a>' : '') . '</div>';
+    }
+}
 ?>
 <div class="panel">
   <div class="pagehead">
@@ -39,13 +55,13 @@ include __DIR__ . '/includes/header.php';
       <p class="note"><?= e($ch[$o['channel']]) ?><?= $o['source'] === 'portal' ? ' · ' . pill('Sent from the client portal', 'blue') : '' ?> · <?= d($o['order_date']) ?><?= $o['title'] !== '' ? ' · ' . e($o['title']) : '' ?> · <a href="client_view.php?id=<?= (int) $o['client_id'] ?>" style="color:var(--green-dark);font-weight:600"><?= e($o['client_no']) ?></a></p></div>
     <div class="tools"><a class="btn ghost" href="orders.php">← Orders</a>
 <?php
-$__co = setting('company_name', APP_NAME);
+$__co = setting('company_name', BRAND);
 $__adv = round($o['total'] * $o['advance_pct'] / 100);
-$__wa = $o['stage'] === 'confirm' && $o['qf_state'] === 'estimate' ? $__co . ': estimation ' . $o['est_no'] . ' for ' . $o['order_no'] . ' is in your B360 login: ' . money($o['total']) . '. Please accept it or ask for a revision.'
-    : ($o['stage'] === 'confirm' && $o['qf_state'] === 'quoted' ? $__co . ': quotation ' . $o['qt_no'] . ' for ' . $o['order_no'] . ' is in your B360 login: ' . money($o['total']) . '. Please approve it to confirm the order.'
-    : ($o['stage'] === 'pay' ? $__co . ': your order ' . $o['order_no'] . ' is approved. The proforma invoice is in your B360 login.' . ($o['due'] > 0.5 ? ' Advance of ' . money($o['due']) . ' is due to start production.' : '')
+$__wa = $o['stage'] === 'confirm' && $o['qf_state'] === 'estimate' ? $__co . ': estimation ' . $o['est_no'] . ' for ' . $o['order_no'] . ' is in your Boxkart login: ' . money($o['total']) . '. Please accept it or ask for a revision.'
+    : ($o['stage'] === 'confirm' && $o['qf_state'] === 'quoted' ? $__co . ': quotation ' . $o['qt_no'] . ' for ' . $o['order_no'] . ' is in your Boxkart login: ' . money($o['total']) . '. Please approve it to confirm the order.'
+    : ($o['stage'] === 'pay' ? $__co . ': your order ' . $o['order_no'] . ' is approved. The proforma invoice is in your Boxkart login.' . ($o['due'] > 0.5 ? ' Advance of ' . money($o['due']) . ' is due to start production.' : '')
     : ($o['stage'] === 'transit' ? $__co . ': your order ' . $o['order_no'] . ' is on the way' . ($o['vehicle_no'] !== '' && $o['vehicle_no'] !== null ? ' in ' . $o['vehicle_no'] : '') . '. Please keep the site ready to receive it.'
-    : ($o['stage'] === 'dispatch' ? $__co . ': your order ' . $o['order_no'] . ' is made and packed. Please confirm in your B360 login that the site is ready.' : ''))));
+    : ($o['stage'] === 'dispatch' ? $__co . ': your order ' . $o['order_no'] . ' is made and packed. Please confirm in your Boxkart login that the site is ready.' : ''))));
 if ($office && $__wa !== '' && preg_match('/^[6-9]\d{9}$/', preg_replace('/^91(?=\d{10}$)/', '', preg_replace('/\D/', '', (string) $o['client_phone'])))): ?><a class="btn ghost" target="_blank" rel="noopener" href="<?= e(wa_href($o['client_phone'], $__wa)) ?>" title="Opens WhatsApp with the message written; you press send">WhatsApp the client</a><?php endif; ?>
 <?php if ($office && $o['stage'] === 'confirm'): ?><a class="btn ghost" href="order_form.php?id=<?= $id ?>">Edit</a><?php endif; ?>
 <?php if (in_array($o['stage'], array('prod', 'signoff', 'dispatch', 'transit', 'done'), true) && can_open('prod_order.php')): ?><a class="btn ghost" href="prod_order.php?id=<?= $id ?>">Pieces</a><?php endif; ?>

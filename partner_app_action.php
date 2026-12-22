@@ -1,5 +1,5 @@
 <?php
-/** B360 · Partner login · every save of the partner's app (JSON): accept, decline, start, files, measurements, QC checklist, submit, message to B360. A partner can change only their own assignments. */
+/** Boxkart · Partner login · every save of the partner's app (JSON): accept, decline, start, files, measurements, QC checklist, submit, message to Boxkart. A partner can change only their own assignments. */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 
@@ -10,7 +10,7 @@ function ppa_out($a, $code = 200)
     echo json_encode($a);
     exit;
 }
-// who is working: a partner in their own login, or a B360 designer (office login) on work the office gave to them
+// who is working: a partner in their own login, or a Boxkart designer (office login) on work the office gave to them
 $U = null;
 $P = null;
 if (post('as') === 'staff') {
@@ -47,7 +47,7 @@ $want = isset($a['st']) ? (string) $a['st'] : '';
 if ($st === 'open' && $want === 'cancelled' && !empty($a['declined'])) {
     update('partner_jobs', array('status' => 'declined'), 'id = ?', array($id));
     pjob_log_add($id, 'Declined by ' . $me, '', $me);
-    ppa_out(array('ok' => true, 'say' => 'Declined. B360 reassigns it.'));
+    ppa_out(array('ok' => true, 'say' => 'Declined. Boxkart reassigns it.'));
 }
 if ($st === 'open' && in_array($want, array('accepted', 'progress', 'submitted'), true)) {
     $st = 'accepted';
@@ -98,7 +98,7 @@ if ($live($st)) {
         $__sv = row('SELECT * FROM site_surveys WHERE job_id = ?', array($id));
         $__w = $__sv ? survey_alerts($__sv) : array();
         if ($__w) {
-            alert_add(array('admin'), 'Site alerts · ' . $j['job_no'], mb_substr(implode('; ', $__w), 0, 220), 'partner_jobs.php?sel=' . (int) $id, 'B360 · Site alerts for ' . $j['job_no'] . ': ' . mb_substr(implode('; ', $__w), 0, 400));
+            alert_add(array('admin'), 'Site alerts · ' . $j['job_no'], mb_substr(implode('; ', $__w), 0, 220), 'partner_jobs.php?sel=' . (int) $id, 'Boxkart · Site alerts for ' . $j['job_no'] . ': ' . mb_substr(implode('; ', $__w), 0, 400));
         }
         $said[] = 'Initial site measurement saved';
         $st = 'progress';
@@ -183,20 +183,20 @@ if ($live($st)) {
             ppa_out(array('ok' => false, 'msg' => 'Complete every line of the QC checklist first.'));
         }
         if (mb_strlen($note) < 5) {
-            ppa_out(array('ok' => false, 'msg' => 'Write a short summary for B360.'));
+            ppa_out(array('ok' => false, 'msg' => 'Write a short summary for Boxkart.'));
         }
         update('partner_jobs', array('report' => $note, 'submitted_at' => date('Y-m-d H:i:s')), 'id = ?', array($id));
         pjob_log_add($id, 'Completed work submitted for review', $note, $me);
         q("UPDATE site_surveys SET status = 'submitted' WHERE job_id = ?", array($id));
-        alert_add(array('admin'), 'Work submitted for review · ' . $j['job_no'], $me . ': ' . mb_substr($note, 0, 200), 'partner_jobs.php?sel=' . (int) $id, 'B360 · ' . $j['job_no'] . ' submitted for review by ' . $me . '. Open B360 admin → Partners → Partner assignments.');
+        alert_add(array('admin'), 'Work submitted for review · ' . $j['job_no'], $me . ': ' . mb_substr($note, 0, 200), 'partner_jobs.php?sel=' . (int) $id, 'Boxkart · ' . $j['job_no'] . ' submitted for review by ' . $me . '. Open Boxkart admin → Partners → Partner assignments.');
         $st = 'review';
-        $said[] = 'Submitted. B360 reviews it and lets you know.';
+        $said[] = 'Submitted. Boxkart reviews it and lets you know.';
     }
 }
 if ($st !== $j['status']) {
     update('partner_jobs', array('status' => $st), 'id = ?', array($id));
 }
-// messages to B360 written since the last save
+// messages to Boxkart written since the last save
 if ($j['status'] !== 'cancelled') {
     $have = (int) val('SELECT COUNT(*) FROM partner_job_msgs WHERE job_id = ?', array($id));
     $msgs = isset($a['msgs']) && is_array($a['msgs']) ? array_values($a['msgs']) : array();
@@ -205,7 +205,7 @@ if ($j['status'] !== 'cancelled') {
         if (mb_strlen($t) >= 2 && isset($msgs[$i]['from']) && $msgs[$i]['from'] === 'fl') {
             insert('partner_job_msgs', array('job_id' => $id, 'sender' => 'fl', 'name' => $me, 'body' => $t));
             q('UPDATE partner_jobs SET unread_office = unread_office + 1 WHERE id = ?', array($id));
-            $said[] = 'Sent to B360';
+            $said[] = 'Sent to Boxkart';
         }
     }
 }

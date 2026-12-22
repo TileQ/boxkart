@@ -1,4 +1,4 @@
-/* B360 · behaviour shared by every page */
+/* Boxkart · behaviour shared by every page */
 (function () {
   'use strict';
 

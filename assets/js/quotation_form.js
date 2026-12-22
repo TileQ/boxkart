@@ -1,4 +1,4 @@
-/* B360 · quotation form: line rows, panel rows, box rows and their running totals.
+/* Boxkart · quotation form: line rows, panel rows, box rows and their running totals.
    The server works every amount out again when the form is saved; these totals are only what the user sees while typing. */
 (function () {
   'use strict';

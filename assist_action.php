@@ -1,5 +1,5 @@
 <?php
-/** B360 · Orders · Assisted submission: start or end an assisted session on a client's account. Only the super admin and admins. */
+/** Boxkart · Orders · Assisted submission: start or end an assisted session on a client's account. Only the super admin and admins. */
 require __DIR__ . '/includes/init.php';
 
 if (!is_post()) {
@@ -26,7 +26,7 @@ if ($do === 'start') {
     $k = isset($go[post('k')]) ? post('k') : 'dash';
     $acc = row("SELECT a.id, a.status, c.id AS client_id, c.company FROM client_accounts a JOIN jw_clients c ON c.id = a.client_id WHERE c.id = ?", array((int) post('client')));
     if (!$acc) {
-        flash('err', 'Choose the client first. A client needs a login (Clients → Client logins) before B360 can work on their account.');
+        flash('err', 'Choose the client first. A client needs a login (Clients → Client logins) before Boxkart can work on their account.');
         redirect('assist.php');
     }
     if ($acc['status'] !== 'Active') {

@@ -1,9 +1,9 @@
 <?php
 /**
- * B360 · Fixio partner app: everything a sub-contractor firm can send (JSON)
+ * Boxkart · Fixio partner app: everything a sub-contractor firm can send (JSON)
  *   acc dec     accept or decline an offer        day     today's update with photos       done    our work is complete
  *   claim       extra work, with a photo or bill  prof    tax and payment details
- * A firm reaches only work offered or given to it. Amounts agreed and paid are B360's to set; none is taken from the browser.
+ * A firm reaches only work offered or given to it. Amounts agreed and paid are Boxkart's to set; none is taken from the browser.
  */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
@@ -74,7 +74,7 @@ if ($op === 'acc' || $op === 'dec') {
     $why = in_array(post('why'), array('Crew not free on these dates', 'Amount too low', 'Too far', 'Not our kind of work', 'Other'), true) ? post('why') : 'Other';
     q("UPDATE fx_sub_jobs SET status = 'declined', note = ?, decided_at = NOW() WHERE id = ? AND status = 'offered'", array($why, $j['id']));
     fx_log($oid, 'Sub-contractor ' . $firm . ' declined: ' . $why, $who);
-    fxs_out(array('ok' => true, 'close' => 1, 'say' => 'Declined. B360 has been told.'));
+    fxs_out(array('ok' => true, 'close' => 1, 'say' => 'Declined. Boxkart has been told.'));
 }
 if ($op === 'day') {
     $dt = date_or_null(post('date'));
@@ -116,7 +116,7 @@ if ($op === 'day') {
     }
     q("UPDATE fx_orders SET status = 'working' WHERE id = ? AND status IN ('scheduled', 'assigned', 'onsite', 'new', 'confirmed')", array($oid));
     fx_log($oid, 'Day ' . $dayNo . ' update: ' . $pct . '% done · ' . $n . ' ' . ($n === 1 ? 'photo' : 'photos') . ($rowd['issues'] !== '' ? ' · issue: ' . $rowd['issues'] : ''), $who);
-    fxs_out(array('ok' => true, 'say' => 'Day ' . $dayNo . ' update posted. The client and B360 can see it.'));
+    fxs_out(array('ok' => true, 'say' => 'Day ' . $dayNo . ' update posted. The client and Boxkart can see it.'));
 }
 if ($op === 'done') {
     if ($j['status'] !== 'accepted' || !$open) {
@@ -127,20 +127,20 @@ if ($op === 'done') {
     }
     q("UPDATE fx_sub_jobs SET status = 'complete', done_at = NOW() WHERE id = ? AND status = 'accepted'", array($j['id']));
     q("UPDATE fx_orders SET status = 'qc' WHERE id = ? AND status IN ('assigned', 'enroute', 'onsite', 'working', 'scheduled')", array($oid));
-    fx_log($oid, 'Sub-contractor ' . $firm . ' marked the work complete; B360 quality check next', $who);
-    fxs_out(array('ok' => true, 'say' => 'Marked complete. B360 checks the work next.'));
+    fx_log($oid, 'Sub-contractor ' . $firm . ' marked the work complete; Boxkart quality check next', $who);
+    fxs_out(array('ok' => true, 'say' => 'Marked complete. Boxkart checks the work next.'));
 }
 if ($op === 'claim') {
     $t = $txt('t', 160);
     $amt = round(num(post('amt')));
     if (!in_array($j['status'], array('accepted', 'complete'), true)) {
-        fxs_bad('Extra work can be claimed on work you have accepted and B360 has not closed.');
+        fxs_bad('Extra work can be claimed on work you have accepted and Boxkart has not closed.');
     }
     if (mb_strlen($t) < 3 || $amt <= 0 || $amt > 5000000) {
         fxs_bad('Write the extra work and the amount.');
     }
     if ((int) val("SELECT COUNT(*) FROM fx_claims WHERE sub_job_id = ? AND status = 'Claimed'", array($j['id'])) >= 5) {
-        fxs_bad('Five claims are already waiting for B360.');
+        fxs_bad('Five claims are already waiting for Boxkart.');
     }
     $cid = insert('fx_claims', array('sub_job_id' => $j['id'], 'note' => $t, 'amount' => $amt));
     $files = json_decode(isset($_POST['files']) ? (string) $_POST['files'] : '', true);
@@ -153,6 +153,6 @@ if ($op === 'claim') {
         }
     }
     fx_log($oid, $firm . ' claimed extra work: ' . $t . ' · ₹' . number_format($amt), $who);
-    fxs_out(array('ok' => true, 'say' => 'Claim sent. B360 approves or rejects it.'));
+    fxs_out(array('ok' => true, 'say' => 'Claim sent. Boxkart approves or rejects it.'));
 }
 fxs_bad('Unknown request.');

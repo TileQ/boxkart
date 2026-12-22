@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · 06 Funnel: the month's work, stage by stage */
+/** Boxkart · Sales Management · 06 Funnel: the month's work, stage by stage */
 require __DIR__ . '/includes/init.php';
 
 list($y, $m, $ym) = sales_ym();

@@ -1,5 +1,5 @@
 <?php
-/** B360 · Dispatch · send a load */
+/** Boxkart · Dispatch · send a load */
 require __DIR__ . '/includes/init.php';
 
 if (!is_post()) {

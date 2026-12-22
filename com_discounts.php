@@ -1,5 +1,5 @@
 <?php
-/** B360 · Quotes and invoices · Discounts: preset discounts and the highest discount allowed on a document */
+/** Boxkart · Quotes and invoices · Discounts: preset discounts and the highest discount allowed on a document */
 require __DIR__ . '/includes/init.php';
 
 $list = rows('SELECT * FROM com_discounts ORDER BY id');

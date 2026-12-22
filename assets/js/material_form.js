@@ -1,4 +1,4 @@
-/* B360 · GRN and delivery challan forms: add and remove item rows, and the running count */
+/* Boxkart · GRN and delivery challan forms: add and remove item rows, and the running count */
 (function () {
   'use strict';
   var form = document.getElementById('mform');

@@ -1,5 +1,5 @@
 <?php
-/** B360 · Top customers by revenue */
+/** Boxkart · Top customers by revenue */
 require __DIR__ . '/includes/init.php';
 
 $top = in_array((int) get('top'), array(10, 20, 50, 100, 0), true) ? (int) get('top') : 10;

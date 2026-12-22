@@ -1,5 +1,5 @@
 <?php
-/** B360 · Production planning: every order in the factory with its dates, priority and progress */
+/** Boxkart · Production planning: every order in the factory with its dates, priority and progress */
 require __DIR__ . '/includes/init.php';
 
 $list = prod_orders("AND o.stage IN ('pay', 'design', 'prod')");

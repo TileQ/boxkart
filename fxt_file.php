@@ -1,5 +1,5 @@
 <?php
-/** B360 · Fixio technician: a photo, video or drawing of a job I am on. Never a bill. */
+/** Boxkart · Fixio technician: a photo, video or drawing of a job I am on. Never a bill. */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 

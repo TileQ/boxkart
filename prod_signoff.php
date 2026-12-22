@@ -1,5 +1,5 @@
 <?php
-/** B360 · Supervisor sign-off: orders whose every piece is packed wait for the factory supervisor before dispatch can load them */
+/** Boxkart · Supervisor sign-off: orders whose every piece is packed wait for the factory supervisor before dispatch can load them */
 require __DIR__ . '/includes/init.php';
 
 $list = prod_orders("AND o.stage = 'signoff'");

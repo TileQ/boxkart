@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Order Plan · one job card: stages, material, dispatch and actions */
+/** Boxkart · Job Work · Order Plan · one job card: stages, material, dispatch and actions */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');
@@ -14,6 +14,7 @@ $logs = rows('SELECT l.*, s.stage_name, u.name AS user FROM jw_job_stage_logs l 
 
 $page = array('title' => $j['job_no'], 'crumb' => 'Job Work Management · Order Plan', 'active' => 'order');
 include __DIR__ . '/includes/header.php';
+echo cmat_note_html('job', (int) $id);
 ?>
 <div class="panel">
   <div class="pagehead">

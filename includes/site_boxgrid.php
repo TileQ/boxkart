@@ -1,4 +1,4 @@
-<?php /** B360 · public site · every box with its pictures and starting price; used by the home page and the Box / units & prices page. Needs $client, $cats, $tiers, $tier, $cat, $show, $all, $count, $pm, $gridTag. */ ?>
+<?php /** Boxkart · public site · every box with its pictures and starting price; used by the home page and the Box / units & prices page. Needs $client, $cats, $tiers, $tier, $cat, $show, $all, $count, $pm, $gridTag. */ ?>
 <div class="cathead">
   <div><div class="eyebrow">BOX / UNITS MODULES AND PRICES</div><<?= $gridTag ?>>Every box and unit we make<?= $show ? ', with its starting price' : '' ?>.</<?= $gridTag ?>>
     <p class="lead"><?= $show ? 'Starting prices are per box in the ' . e($tiers[$tier]['name']) . ' specification, before GST. ' . ($client ? 'Open a box to choose the size and specification and get the exact price.' : 'Log in to choose the size and specification and get the exact price for your project.') : 'Log in to see your prices and to order.' ?></p></div>

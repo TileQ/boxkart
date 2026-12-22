@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Quotation · the printed quotation (print it, or save it as a PDF from the print window) */
+/** Boxkart · Job Work · Quotation · the printed quotation (print it, or save it as a PDF from the print window) */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

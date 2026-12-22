@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Payments
+ * Boxkart · Job Work · Payments
  * Tabs: Receipts, Client ledger, Ageing
  */
 require __DIR__ . '/includes/init.php';
@@ -16,7 +16,7 @@ foreach ($clients as $c) {
         $buckets[$c['age']][1] += $c['balance'];
     }
 }
-$company = setting('company_name', APP_NAME);
+$company = setting('company_name', BRAND);
 
 $page = array('title' => 'Payments', 'crumb' => 'Job Work Management', 'active' => 'payment');
 include __DIR__ . '/includes/header.php';

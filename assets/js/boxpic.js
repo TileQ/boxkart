@@ -1,4 +1,4 @@
-/* B360 · box pictures: 2D drawing, 3D render, open view, and a 360° view that turns by itself and by dragging */
+/* Boxkart · box pictures: 2D drawing, 3D render, open view, and a 360° view that turns by itself and by dragging */
 (function () {
   var N = 12, B = 'assets/boxpics/';
   function src(k, m, i) { return B + k + (m === '2d' ? '-2d.svg' : m === 'open' ? '-open.webp' : m === '360' ? '-r' + (i || 0) + '.webp' : '-3d.webp'); }

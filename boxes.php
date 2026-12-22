@@ -1,5 +1,5 @@
 <?php
-/** B360 · Products and prices · Box list: every box model with its default size, cost, selling price and margin */
+/** Boxkart · Products and prices · Box list: every box model with its default size, cost, selling price and margin */
 require __DIR__ . '/includes/init.php';
 
 $cats = box_cats();
@@ -69,6 +69,6 @@ foreach ($list as $b) {
 }
 echo tbl(array(array('t' => 'Box ID'), array('t' => 'Name'), array('t' => 'Category'), array('t' => 'W × H × D, mm'), array('t' => 'Status'), array('t' => 'Ver.'), array('t' => 'Cost', 'n' => 1), array('t' => 'Selling', 'n' => 1), array('t' => 'Margin')), $out, $hrefs, 'No box matches.');
 ?>
-  <div class="callout"><b>Where the prices come from:</b> the cost and selling price of every standard size were worked out by the approved B360 costing and are kept as a price list. Change them for everything, for one specification or for one box in <a href="box_prices.php" style="font-weight:700;text-decoration:underline">Price master</a>.</div>
+  <div class="callout"><b>Where the prices come from:</b> the cost and selling price of every standard size were worked out by the approved Boxkart costing and are kept as a price list. Change them for everything, for one specification or for one box in <a href="box_prices.php" style="font-weight:700;text-decoration:underline">Price master</a>.</div>
 </div>
 <?php include __DIR__ . '/includes/footer.php';

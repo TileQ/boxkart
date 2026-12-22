@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · shared helpers: escaping, formatting, input, flash messages, settings, activity log
+ * Boxkart · shared helpers: escaping, formatting, input, flash messages, settings, activity log
  */
 
 if (!defined('APP_NAME')) {

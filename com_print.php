@@ -1,5 +1,5 @@
 <?php
-/** B360 · Quotes and invoices · the printed quotation or tax invoice (print it, or save it as a PDF from the print window) */
+/** Boxkart · Quotes and invoices · the printed quotation or tax invoice (print it, or save it as a PDF from the print window) */
 require __DIR__ . '/includes/init.php';
 
 $d = com_doc((int) get('id'));

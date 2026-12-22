@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · Category bands: the two thresholds that decide big, medium and small */
+/** Boxkart · Sales Management · Category bands: the two thresholds that decide big, medium and small */
 require __DIR__ . '/includes/init.php';
 
 $bands = sales_bands();

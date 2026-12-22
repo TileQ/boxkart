@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Cutlist Pro · the panel list work screen (new list, or ?id=NN to open a saved one)
+ * Boxkart · Cutlist Pro · the panel list work screen (new list, or ?id=NN to open a saved one)
  * A full-width page with its own approved design: panel entry, cutting plans, pressing list, costing and labels.
  * The list is read from the database here and saved back by cutlist_action.php.
  */
@@ -63,15 +63,15 @@ $json = json_encode($init, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title><?= e($c ? $c['cut_no'] . ' · ' . $c['title'] : 'New panel list') ?> · Cutlist Pro · <?= e(APP_NAME) ?></title>
+<title><?= e($c ? $c['cut_no'] . ' · ' . $c['title'] : 'New panel list') ?> · Cutlist Pro · <?= e(BRAND) ?></title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%235CA92F%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial%27 font-size=%2715%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3E360%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/css/cutlist_pro.css?v=1">
 </head>
 <body>
 <div class="b360bar">
-  <span class="lg">B<span>360</span></span>
-  <a href="cutlists.php">← Back to B360 · Panel lists</a>
+  <span class="lg" style="display:inline-flex;align-items:center;gap:7px"><img src="assets/favicon.svg" alt="" style="height:22px;width:22px;display:block">Boxkart</span>
+  <a href="cutlists.php">← Back to Boxkart · Panel lists</a>
   <span class="st" id="b360State"><?= $c ? 'Saved ' . e(date('d-m-Y H:i', strtotime($c['updated_at'] ? $c['updated_at'] : $c['created_at']))) : 'New list — not saved yet' ?></span>
   <span class="sp"></span>
   <span class="st"><?= e($USER['name']) ?></span>

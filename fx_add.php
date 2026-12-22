@@ -1,5 +1,5 @@
 <?php
-/** B360 · Fixio · three entries the office makes by hand, which the HTML screens have no form for: a service request from a phone call, a warranty or AMC cover, a partner firm that applied */
+/** Boxkart · Fixio · three entries the office makes by hand, which the HTML screens have no form for: a service request from a phone call, a warranty or AMC cover, a partner firm that applied */
 require __DIR__ . '/includes/init.php';
 
 $what = in_array(get('what'), array('request', 'cover', 'partner'), true) ? get('what') : 'request';

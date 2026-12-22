@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Leads · new lead / edit lead (the form) */
+/** Boxkart · Job Work · Leads · new lead / edit lead (the form) */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

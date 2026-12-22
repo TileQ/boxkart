@@ -1,5 +1,5 @@
 <?php
-/** B360 · Orders · New order (admin-assisted submission) and editing an order that is not approved yet */
+/** Boxkart · Orders · New order (admin-assisted submission) and editing an order that is not approved yet */
 require __DIR__ . '/includes/init.php';
 
 if (!is_office()) {
@@ -86,7 +86,7 @@ foreach (rows("SELECT b.id, b.code, b.name, b.def_w, b.def_h, b.def_d, c.name AS
     <?= sec('MONEY') ?>
     <div class="form" style="grid-template-columns:repeat(4,1fr)">
       <?= f_input('gst_pct', 'GST %', qty($v('gst_pct', setting('order_gst_pct', 18))), array('type' => 'number', 'min' => 0, 'max' => 28, 'step' => 'any')) ?>
-      <?= f_input('advance_pct', 'Advance before production %', qty($v('advance_pct', setting('order_advance_pct', 50))), array('type' => 'number', 'min' => 0, 'max' => 100, 'step' => '5')) ?>
+      <?= f_input('advance_pct', 'Advance before production %', qty($v('advance_pct', setting('order_advance_pct', 80))), array('type' => 'number', 'min' => 0, 'max' => 100, 'step' => '5')) ?>
       <div class="f"><label>Sub-total</label><input id="oSub" readonly></div>
       <div class="f"><label>Total with GST</label><input id="oTot" readonly></div>
       <?= f_input('note', 'Note for the team', $v('note'), array('maxlength' => 500, 'full' => 1)) ?>

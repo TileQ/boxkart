@@ -1,5 +1,5 @@
 <?php
-/** B360 · public website · register for the B360 Partner Network: the HTML's full form (profile, skills, portfolio, photo, work samples, resume and documents), and the update when the Registration desk asks for more */
+/** Boxkart · public website · register for the Boxkart Partner Network: the HTML's full form (profile, skills, portfolio, photo, work samples, resume and documents), and the update when the Registration desk asks for more */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 
@@ -76,7 +76,7 @@ if (is_post()) {
             $pid = insert('partners', $data + array('partner_no' => $no));
             partner_log_add($pid, 'Registration submitted', '', $data['name']);
         }
-        alert_add(array('admin'), ($upd ? 'Registration updated' : 'New partner registration') . ' · ' . $no, $data['name'] . ' · ' . $data['city'] . ' · ' . $data['phone'], 'partner_desk.php', 'B360 · ' . ($upd ? 'partner registration updated' : 'new partner registration') . ' ' . $no . ': ' . $data['name'] . ', ' . $data['city'] . '. Open B360 admin → Partners → Registration desk.');
+        alert_add(array('admin'), ($upd ? 'Registration updated' : 'New partner registration') . ' · ' . $no, $data['name'] . ' · ' . $data['city'] . ' · ' . $data['phone'], 'partner_desk.php', 'Boxkart · ' . ($upd ? 'partner registration updated' : 'new partner registration') . ' ' . $no . ': ' . $data['name'] . ', ' . $data['city'] . '. Open Boxkart admin → Partners → Registration desk.');
         $errs = array_merge(partner_files_posted('photo', 'photo', $pid, $data['name'], 1), partner_files_posted('samples', 'sample', $pid, $data['name']), partner_files_posted('docs', 'doc', $pid, $data['name']));
         $done = array('no' => $no, 'name' => $data['name'], 'upd' => (bool) $upd, 'errs' => $errs);
     }
@@ -99,11 +99,11 @@ portal_head('Partners', 'partner_join.php');
 <div class="narrow" style="max-width:860px">
 <?php if ($done): ?>
   <div class="card1"><p><?= pill($done['upd'] ? 'Update received' : 'Registration received', 'green') ?></p><h2 style="margin:10px 0 6px">Thank you, <?= e($done['name']) ?>.</h2>
-    <p class="lead">Your reference is <b style="font-family:ui-monospace,monospace"><?= e($done['no']) ?></b>. The B360 Registration Desk verifies your details, portfolio and credentials, usually within two working days. Once approved you receive your partner ID and an activation code.</p>
+    <p class="lead">Your reference is <b style="font-family:ui-monospace,monospace"><?= e($done['no']) ?></b>. The Boxkart Registration Desk verifies your details, portfolio and credentials, usually within two working days. Once approved you receive your partner ID and an activation code.</p>
 <?php if ($done['errs']): ?><div class="flash warn">Some files were not kept: <?= e(implode(' ', $done['errs'])) ?></div><?php endif; ?>
     <div class="mfoot" style="justify-content:flex-start"><a class="btn ghost" href="partner_status.php">Check my registration</a><a class="btn ghost" href="home.php">Close</a></div></div>
 <?php else: ?>
-  <h2><?= $upd ? 'Update your registration' : 'Partner registration' ?></h2><p class="lead">The B360 Registration Desk checks every registration. Approved partners get a login. Already registered? <a href="partner_status.php" style="color:var(--green-dark);font-weight:650">Check my registration</a> · <a href="partner_login.php" style="color:var(--green-dark);font-weight:650">Partner login</a></p>
+  <h2><?= $upd ? 'Update your registration' : 'Partner registration' ?></h2><p class="lead">The Boxkart Registration Desk checks every registration. Approved partners get a login. Already registered? <a href="partner_status.php" style="color:var(--green-dark);font-weight:650">Check my registration</a> · <a href="partner_login.php" style="color:var(--green-dark);font-weight:650">Partner login</a></p>
   <form class="card1" method="post" action="partner_join.php" enctype="multipart/form-data" novalidate><?= csrf_field() ?><div class="hp"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <?php if ($upd): ?><div class="flash warn">Updating registration <b><?= e($upd['partner_no']) ?></b>. <?= e($upd['desk_msg']) ?></div><?php endif; ?>
 <?php if (isset($E['_'])): ?><div class="flash err"><?= e($E['_']) ?></div><?php elseif ($E): ?><div class="flash err">Please correct the fields marked below.</div><?php endif; ?>
@@ -116,8 +116,8 @@ portal_head('Partners', 'partner_join.php');
       <?= $fld('samples', 'Work samples', '<input id="pj-samples" type="file" name="samples[]" accept="image/jpeg,image/png,image/webp,.pdf" multiple>', 'Images or PDFs, up to 6 files, 2 MB each') ?>
       <?= $fld('docs', 'Resume and documents', '<input id="pj-docs" type="file" name="docs[]" accept=".pdf,.doc,.docx,image/jpeg,image/png" multiple>', 'Resume, ID proof, certificates') ?></div>
 <?php if ($E): ?><p class="note" style="margin-top:8px">Choose the files again: a browser does not keep them when a form comes back.</p><?php endif; ?>
-    <details class="box" style="margin-top:16px"><summary style="cursor:pointer;font-weight:650">Partner communication rules</summary><ul style="margin:10px 0 0 18px;line-height:1.7"><li>Communicate only with the B360 team, through the platform.</li><li>Do not contact the client directly.</li><li>All instructions, updates, questions and submissions go through B360. B360 is the bridge between the client and you.</li><li>Client and project details are shared only as the assigned work needs them.</li><li>Do not negotiate, share quotations or discuss prices or commercial terms with clients.</li></ul></details>
-    <label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;cursor:pointer"><input type="checkbox" name="agree" value="1"<?= post('agree') === '1' || $upd ? ' checked' : '' ?> style="margin-top:3px"> <span>I agree to work through B360 and follow the communication rules.</span></label>
+    <details class="box" style="margin-top:16px"><summary style="cursor:pointer;font-weight:650">Partner communication rules</summary><ul style="margin:10px 0 0 18px;line-height:1.7"><li>Communicate only with the Boxkart team, through the platform.</li><li>Do not contact the client directly.</li><li>All instructions, updates, questions and submissions go through Boxkart. Boxkart is the bridge between the client and you.</li><li>Client and project details are shared only as the assigned work needs them.</li><li>Do not negotiate, share quotations or discuss prices or commercial terms with clients.</li></ul></details>
+    <label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;cursor:pointer"><input type="checkbox" name="agree" value="1"<?= post('agree') === '1' || $upd ? ' checked' : '' ?> style="margin-top:3px"> <span>I agree to work through Boxkart and follow the communication rules.</span></label>
 <?php if (isset($E['agree'])): ?><p style="color:#ab322d;font-size:13px;font-weight:600;margin:4px 0 0"><?= e($E['agree']) ?></p><?php endif; ?>
     <div class="mfoot"><a class="btn ghost" href="partner_status.php">Check my registration</a><button class="btn" type="submit"><?= $upd ? 'Send the update' : 'Submit registration' ?></button></div></form>
 <?php endif; ?>

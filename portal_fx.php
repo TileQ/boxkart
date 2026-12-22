@@ -1,5 +1,5 @@
 <?php
-/** B360 · client portal · a Fixio job opens on the B360 page itself */
+/** Boxkart · client portal · a Fixio job opens on the Boxkart page itself */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 $C = require_client();

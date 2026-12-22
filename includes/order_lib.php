@@ -1,5 +1,5 @@
 <?php
-/** B360 · orders: one order system for the five ways of ordering, from approval to delivery */
+/** Boxkart · orders: one order system for the five ways of ordering, from approval to delivery */
 if (!defined('APP_NAME')) {
     exit;
 }
@@ -66,10 +66,10 @@ function order_log($order_id, $note)
     insert('order_logs', array('order_id' => $order_id, 'note' => mb_substr($note, 0, 400), 'by_name' => $USER ? $USER['name'] : ''));
 }
 
-/** A history line that is B360's own working note (price checks, design queries, factory problems, job cards): the client does not see it. */
+/** A history line that is Boxkart's own working note (price checks, design queries, factory problems, job cards): the client does not see it. */
 function order_log_internal($note)
 {
-    return (bool) preg_match('/^(Box studio prices checked|Design check query|Office answered the design query|Factory problem|Job card|Package .* not found|Cutting planned)/i', (string) $note);
+    return (bool) preg_match('/^(Box studio prices checked|Design check query|Office answered the design query|Factory problem|Job card|Store slip|Package .* not found|Cutting planned)/i', (string) $note);
 }
 
 /** Totals of an order from its lines. */
@@ -194,7 +194,7 @@ function spec_rows($json)
     if (isset($s['mode']) && $s['mode'] === 'preset') {
         $t = box_tiers();
         $k = isset($s['tier']) ? $s['tier'] : '';
-        return isset($t[$k]) ? array(array('Specification', '<b>B360 ' . e($t[$k]['name']) . '</b>'), array('Carcass', e($t[$k]['box_mat'])), array('Shutter', e($t[$k]['shutter_mat'])), array('Back', e($t[$k]['back_mat']))) : array();
+        return isset($t[$k]) ? array(array('Specification', '<b>Boxkart ' . e($t[$k]['name']) . '</b>'), array('Carcass', e($t[$k]['box_mat'])), array('Shutter', e($t[$k]['shutter_mat'])), array('Back', e($t[$k]['back_mat']))) : array();
     }
     $rows = array(array('Specification', '<b>The client\'s own</b>'));
     foreach (spec_fields() as $k => $label) {
@@ -210,7 +210,7 @@ function spec_rows($json)
 function qf_states()
 {
     return array(
-        'review'   => array('With B360 for review', 'blue', 'Check the order, then send the estimation.'),
+        'review'   => array('With Boxkart for review', 'blue', 'Check the order, then send the estimation.'),
         'estimate' => array('Estimation sent', 'amber', 'The client accepts it or asks for a revision.'),
         'revise'   => array('Revision asked', 'red', 'Change the order as asked, then send the estimation again.'),
         'accepted' => array('Estimation accepted', 'green', 'Send the quotation.'),
@@ -219,11 +219,11 @@ function qf_states()
     );
 }
 
-/** The next estimation or quotation number, as in the HTML: B360-EST-yymmdd-nnn and B360-QT-yymmdd-nnn. */
+/** The next estimation or quotation number, as in the HTML: BK-EST-yymmdd-nnn and BK-QT-yymmdd-nnn. */
 function qf_no($kind)
 {
     $col = $kind === 'QT' ? 'qt_no' : 'est_no';
-    $pre = 'B360-' . $kind . '-' . date('ymd') . '-';
+    $pre = 'BK-' . $kind . '-' . date('ymd') . '-';
     $n = (int) val("SELECT COALESCE(MAX(CAST(SUBSTRING($col, ?, 3) AS UNSIGNED)), 0) FROM orders WHERE $col LIKE ?", array(strlen($pre) + 1, $pre . '%'));
     return $pre . str_pad((string) ($n + 1), 3, '0', STR_PAD_LEFT);
 }

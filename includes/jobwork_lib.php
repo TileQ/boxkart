@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work rules in one place.
+ * Boxkart · Job Work rules in one place.
  * Nothing here is typed by hand on the screens: days in stage, SLA, balances, ageing, job progress
  * and stock are all worked out from the saved records.
  */
@@ -395,7 +395,7 @@ function lead_next_owner($skip = 0)
     return null;
 }
 
-/** What B360 itself recorded in a month ('YYYY-MM'): leads, orders, money and production. */
+/** What Boxkart itself recorded in a month ('YYYY-MM'): leads, orders, money and production. */
 function sales_live($ym)
 {
     $a = $ym . '-01';

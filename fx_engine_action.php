@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Fixio · every save of the HTML's own office screens (JSON)
+ * Boxkart · Fixio · every save of the HTML's own office screens (JSON)
  *   team_add tech_add tech_pin tech_set            teams and technicians
  *   part_ok part_sub part_no                       partner desk
  *   sub_save sub_state sub_pin                     sub-contractors
@@ -277,7 +277,7 @@ if ($do === 'job') {
         $id = insert('fx_orders', array('wo_no' => $no, 'customer' => $g('name', 150), 'phone' => $ph, 'address' => $g('addr'), 'site_name' => $g('site', 150), 'pincode' => preg_match('/^\d{6}$/', $g('pin')) ? $g('pin') : '', 'floor_no' => $g('floor', 20),
             'service' => $svc[0], 'svc_list' => mb_substr(implode(', ', $svc), 0, 300), 'title' => $g('notes', 200), 'notes' => $g('notes', 600), 'order_ref' => $g('order', 40), 'pref_date' => date_or_null($g('date')), 'pref_slot' => $g('slot', 30),
             'status' => 'new', 'gst_pct' => num(setting('fx_gst', 18)), 'approve_code' => $pin4(), 'source' => 'office', 'created_by' => $USER['id']));
-        fx_log($id, 'Work order created by B360');
+        fx_log($id, 'Work order created by Boxkart');
         log_activity('Fixio work order booked', $no, $g('name'));
         $o = row('SELECT * FROM fx_orders WHERE id = ?', array($id));
         fxe_out(array('ok' => true, 'id' => $id, 'no' => $no, 'otp' => $o['approve_code'], 'say' => 'Work order ' . $no . ' created.'));
@@ -299,11 +299,11 @@ if ($do === 'job') {
     if ($st !== $o['status']) {
         $set['status'] = $st;
         if ($st === 'completed') {
-            $set += array('completed_at' => date('Y-m-d H:i:s'), 'warranty_months' => (int) setting('fx_warranty_months', 12), 'approval' => 'Marked complete by B360 (' . $USER['name'] . ')', 'approved_by' => 'admin');
+            $set += array('completed_at' => date('Y-m-d H:i:s'), 'warranty_months' => (int) setting('fx_warranty_months', 12), 'approval' => 'Marked complete by Boxkart (' . $USER['name'] . ')', 'approved_by' => 'admin');
             log_activity('Fixio work order completed', $o['wo_no'], $o['customer']);
         }
         if ($st === 'cancelled' && $o['cancel_reason'] === '') {
-            $set['cancel_reason'] = 'Cancelled by B360';
+            $set['cancel_reason'] = 'Cancelled by Boxkart';
         }
         $said[] = $flow[$st][0];
     }

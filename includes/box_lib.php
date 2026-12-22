@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · box catalogue and box prices
+ * Boxkart · box catalogue and box prices
  * Every box has a price list: one cost and one selling price for each standard size and each
  * specification level (Economy, Essential, Standard, Premium). A size in between is priced at
  * the next standard size up. Selling prices can be moved by a % for everything, for one
@@ -405,7 +405,7 @@ function engine_path_set(&$a, $path, $v)
  */
 function engine_costing($fold)
 {
-    $cost = array('mode' => setting('price_mode', 'cost') === 'rate' ? 'rate' : 'cost');
+    $cost = array('mode' => setting('price_mode', 'cost') === 'rate' ? 'rate' : 'cost', 'legs' => setting('cost_legs', 'box') === 'hw' ? 'hw' : 'box');
     $rate = array();
     $all = rows('SELECT src, rpath, rate, unit FROM cost_rates');
     $oh = 0;
@@ -475,7 +475,9 @@ function engine_catalog()
     // the rates of builder-made boxes that the super admin changed in the Box builder (Cost management)
     $ux = val("SELECT data FROM engine_store WHERE k = 'b360-unit-rates-v1'");
     $ux = $ux ? json_decode($ux, true) : null;
-    return array('custom' => $custom, 'over' => $over, 'adj' => $adj, 'uxr' => is_array($ux) && $ux ? $ux : null);
+    // the Cost management masters (markup, wastage, production, charges, Price Master), as the engine keeps them
+    $cmx = val("SELECT data FROM engine_store WHERE k = 'b360-cmx249-v1'");
+    return array('custom' => $custom, 'over' => $over, 'adj' => $adj, 'uxr' => is_array($ux) && $ux ? $ux : null, 'cmx' => $cmx ? (string) $cmx : null);
 }
 
 /* ---------- the engine as a client's browser gets it: no cost rate, overhead or margin inside ---------- */
@@ -545,7 +547,7 @@ function engine_overlay($a, $b)
 
 /**
  * The engine file for a client, a partner or a visitor: the cost tables written inside it are replaced by selling rates,
- * so neither B360's cost rates nor the overhead and margin (alone or multiplied together) reach that browser.
+ * so neither Boxkart's cost rates nor the overhead and margin (alone or multiplied together) reach that browser.
  * Returns the changed source, or null when a table was not found exactly once (then nothing is served).
  */
 function engine_client_source($src)
@@ -636,3 +638,113 @@ function engine_client_file()
     return array($file, $tag, null);
 }
 
+/* ---------- Materials & brands (engine v266): the material list and the brand and shade list, kept in engine_store ---------- */
+
+/** The two stored lists as array(key => json or null) */
+function engine_mats()
+{
+    $o = array('b360-mats-v1' => null, 'b360-matm266-v1' => null);
+    foreach (rows("SELECT k, data FROM engine_store WHERE k IN ('b360-mats-v1', 'b360-matm266-v1')") as $r) {
+        if (is_array(json_decode($r['data'], true))) {
+            $o[$r['k']] = (string) $r['data'];
+        }
+    }
+    return $o;
+}
+/**
+ * A script for the top of the engine page: every browser (office, client, partner, visitor) starts the engine with the
+ * material, brand and shade lists of the database, never with an old copy of its own. Holds names, thicknesses, brands,
+ * shades and selling rates only. Returns array(html, tag).
+ */
+function engine_mats_script()
+{
+    $m = engine_mats();
+    $js = '';
+    foreach ($m as $k => $v) {
+        $js .= $v === null ? 'localStorage.removeItem(' . json_encode($k) . ');' : 'localStorage.setItem(' . json_encode($k) . ',' . json_encode($v, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) . ');';
+    }
+    return array('<script id="php-mats">try{' . $js . '}catch(e){}</script>', substr(md5(json_encode($m)), 0, 10));
+}
+/**
+ * Cost lines for materials added in Materials & brands. $cost is the engine's costing sheet; a material that has no
+ * line in cost_rates yet gets one, so its purchase price is kept, shown in Costing and rates and sent to every browser.
+ * Returns the number of lines added.
+ */
+function engine_mats_cost_rows($cost, $who)
+{
+    $tpl = array('board' => 'board.', 'back' => 'back.', 'lam' => 'lam.', 'edge' => 'edge.', 'hinge' => 'hw.hinge.', 'channel' => 'hw.channel.', 'lift' => 'hw.lift.', 'handle' => 'hw.handle.');
+    $have = array();
+    foreach (rows("SELECT rpath FROM cost_rates WHERE src = 'cost'") as $r) {
+        $have[$r['rpath']] = 1;
+    }
+    $want = array();
+    foreach (array('board', 'back', 'lam', 'edge') as $g) {
+        if (isset($cost[$g]) && is_array($cost[$g])) {
+            foreach ($cost[$g] as $k => $v) {
+                if (is_numeric($v) && preg_match('/^[a-z0-9]{1,20}\|[a-z0-9.]{1,20}$/i', (string) $k)) {
+                    $want[$tpl[$g] . $k] = array($g, (float) $v);
+                }
+            }
+        }
+    }
+    foreach (array('hinge', 'channel', 'lift', 'handle') as $g) {
+        if (isset($cost['hw'][$g]) && is_array($cost['hw'][$g])) {
+            foreach ($cost['hw'][$g] as $k => $v) {
+                if (is_numeric($v) && preg_match('/^[a-z0-9]{1,20}$/i', (string) $k)) {
+                    $want[$tpl[$g] . $k] = array($g, (float) $v);
+                }
+            }
+        }
+    }
+    $n = 0;
+    foreach ($want as $path => $w) {
+        if (isset($have[$path]) || strlen($path) > 60) {
+            continue;
+        }
+        $like = row("SELECT grp, unit, seq FROM cost_rates WHERE src = 'cost' AND rpath LIKE ? ORDER BY seq DESC LIMIT 1", array($tpl[$w[0]] . '%'));
+        if (!$like) {
+            continue;
+        }
+        $v = max(0, min(10000000, round($w[1], 2)));
+        insert('cost_rates', array('src' => 'cost', 'rpath' => $path, 'grp' => $like['grp'], 'label' => mb_substr(substr($path, strlen($tpl[$w[0]])), 0, 90), 'unit' => $like['unit'], 'rate' => $v, 'def_rate' => $v, 'seq' => (int) $like['seq'] + 1,
+            'updated_at' => date('Y-m-d H:i:s'), 'updated_by' => mb_substr($who, 0, 80)));
+        $n++;
+    }
+    if ($n) {
+        engine_mats_labels();
+    }
+    return $n;
+}
+/** Give the cost lines of added materials their names from the material list (a line starts with its key as the name). */
+function engine_mats_labels()
+{
+    $m = engine_mats();
+    $M = $m['b360-mats-v1'] ? json_decode($m['b360-mats-v1'], true) : array();
+    if (!is_array($M)) {
+        return;
+    }
+    $name = function ($sec, $k) use ($M) {
+        return isset($M[$sec][$k]) && is_array($M[$sec][$k]) && !empty($M[$sec][$k]['added']) && !empty($M[$sec][$k]['n']) ? trim((string) $M[$sec][$k]['n']) : '';
+    };
+    $hw = array('hinge' => 'Hinge', 'channel' => 'Drawer channel, pair', 'lift' => 'Lift-up stay');
+    foreach (rows("SELECT id, rpath, label FROM cost_rates WHERE src = 'cost' AND (rpath LIKE 'board.%' OR rpath LIKE 'back.%' OR rpath LIKE 'lam.%' OR rpath LIKE 'edge.%' OR rpath LIKE 'hw.hinge.%' OR rpath LIKE 'hw.channel.%' OR rpath LIKE 'hw.lift.%' OR rpath LIKE 'hw.handle.%')") as $r) {
+        $lab = '';
+        if (preg_match('/^(board|back|edge)\.([a-z0-9]+)\|([0-9.]+)$/i', $r['rpath'], $x)) {
+            $n = $name($x[1], $x[2]);
+            $lab = $n !== '' ? $n . ' ' . $x[3] . ' mm' : '';
+        } elseif (preg_match('/^lam\.(inner|outer)\|([a-z0-9]+)$/i', $r['rpath'], $x)) {
+            $n = $name($x[1], $x[2]);
+            $lab = $n !== '' ? ($x[1] === 'inner' ? 'Inside · ' : 'Outside · ') . $n : '';
+        } elseif (preg_match('/^hw\.(hinge|channel|lift)\.([a-z0-9]+)$/i', $r['rpath'], $x)) {
+            $n = $name('hw', $x[2]);
+            $lab = $n !== '' ? $hw[$x[1]] . ' · ' . $n : '';
+        } elseif (preg_match('/^hw\.handle\.([a-z0-9]+)$/i', $r['rpath'], $x)) {
+            $n = $name('handle', $x[1]);
+            $lab = $n !== '' ? 'Handle · ' . $n : '';
+        }
+        $lab = mb_substr($lab, 0, 90);
+        if ($lab !== '' && $lab !== $r['label']) {
+            q('UPDATE cost_rates SET label = ? WHERE id = ?', array($lab, $r['id']));
+        }
+    }
+}

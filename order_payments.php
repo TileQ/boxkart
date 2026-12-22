@@ -1,5 +1,5 @@
 <?php
-/** B360 · Orders · Payments: receipts to check with the bank, amounts to collect, and recent receipts */
+/** Boxkart · Orders · Payments: receipts to check with the bank, amounts to collect, and recent receipts */
 require __DIR__ . '/includes/init.php';
 
 if (!order_can('pay')) {

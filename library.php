@@ -1,5 +1,5 @@
 <?php
-/** B360 · Products and prices · Material library: every material B360 buys, with brands, options, colours, rates, stock and where it is used */
+/** Boxkart · Products and prices · Material library: every material Boxkart buys, with brands, options, colours, rates, stock and where it is used */
 require __DIR__ . '/includes/init.php';
 
 $cats = lib_categories();
@@ -23,7 +23,7 @@ $page = array('title' => 'Material library', 'crumb' => 'Products and prices', '
 include __DIR__ . '/includes/header.php';
 ?>
 <div class="panel">
-  <?= panel_head('Material library', 'Every material B360 buys, with its brands, thicknesses, colours, rates and stock, and where it is used: making units, finished panels and Material Mart.',
+  <?= panel_head('Material library', 'Every material Boxkart buys, with its brands, thicknesses, colours, rates and stock, and where it is used: making units, finished panels and Material Mart.',
       '<input class="search" type="search" placeholder="Search brand or material" data-lib-filter><a class="btn" href="library_item.php' . ($cat !== 'all' ? '?cat=' . e($cat) : '') . '">+ Add an item</a>') ?>
 
   <form method="post" action="library_action.php" class="box" style="margin-top:16px">
@@ -45,7 +45,7 @@ include __DIR__ . '/includes/header.php';
   </form>
 
   <?= tabs('library.php', $tabs, $cat, '', 'cat') ?>
-  <p class="note" style="margin-top:12px;max-width:none">One library for every use. Sell rate: what clients pay in Material Mart (empty = buy rate + markup). Buy rate: what B360 pays. Stock is counted per thickness; record purchases and issues under Stock and purchases.</p>
+  <p class="note" style="margin-top:12px;max-width:none">One library for every use. Sell rate: what clients pay in Material Mart (empty = buy rate + markup). Buy rate: what Boxkart pays. Stock is counted per thickness; record purchases and issues under Stock and purchases.</p>
 <?php
 $shown = 0;
 foreach ($all as $it):

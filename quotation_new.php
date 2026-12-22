@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Quotation · choose one of the four ways to build a quotation */
+/** Boxkart · Job Work · Quotation · choose one of the four ways to build a quotation */
 require __DIR__ . '/includes/init.php';
 
 $client_id = (int) get('client_id');

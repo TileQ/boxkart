@@ -1,5 +1,5 @@
 <?php
-/** B360 · customers: what each client has billed, how often, and whether they are slowing down */
+/** Boxkart · customers: what each client has billed, how often, and whether they are slowing down */
 if (!defined('APP_NAME')) {
     exit;
 }

@@ -1,5 +1,5 @@
 <?php
-/** B360 · production: every piece of an order moves station by station, is packed, loaded and received at the site */
+/** Boxkart · production: every piece of an order moves station by station, is packed, loaded and received at the site */
 if (!defined('APP_NAME')) {
     exit;
 }

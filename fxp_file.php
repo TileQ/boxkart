@@ -1,5 +1,5 @@
 <?php
-/** B360 · Fixio partner: a photo or drawing of work this firm has accepted, or a file on its own claim. Never a bill of B360's expenses. */
+/** Boxkart · Fixio partner: a photo or drawing of work this firm has accepted, or a file on its own claim. Never a bill of Boxkart's expenses. */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 

@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Payments · record a receipt against a quotation (the form) */
+/** Boxkart · Job Work · Payments · record a receipt against a quotation (the form) */
 require __DIR__ . '/includes/init.php';
 
 $qs = rows("SELECT q.id, q.quote_no, q.client_id, q.amount, q.site,

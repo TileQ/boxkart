@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · sign-in, session and sign-out
+ * Boxkart · sign-in, session and sign-out
  */
 
 if (!defined('APP_NAME')) {
@@ -103,6 +103,7 @@ function roles()
         'prod'        => array('Production', 'Production planning, piece tracking, packing and labels, job cards, material and stock. A supervisor can also undo a step.'),
         'dispatch'    => array('Dispatch', 'Loads packed orders once the balance is in, records the vehicle, sends part loads and prints delivery notes.'),
         'fitter'      => array('Site fitter', 'Receives each load at the site, reports short or damaged pieces, and marks boxes fixed.'),
+        'hr'          => array('HR & Admin', 'Employees, leave, payroll, responsibilities and performance, attendance and holidays.'),
     );
 }
 
@@ -110,19 +111,19 @@ function roles()
 function area_of($script)
 {
     $f = basename(parse_url($script, PHP_URL_PATH));
-    if (in_array($f, array('index.php', 'password.php', 'logout.php', 'login.php', 'dashboard.php', 'dashboard_super.php', 'alerts.php', 'factory.php', 'factory_action.php'), true)) {
+    if (in_array($f, array('index.php', 'password.php', 'logout.php', 'login.php', 'dashboard.php', 'dashboard_super.php', 'alerts.php', 'calendar.php', 'calendar_action.php', 'attendance.php', 'attendance_action.php', 'daily_report.php', 'my_leave.php', 'my_leave_action.php', 'my_payslip.php', 'approvals.php', 'factory.php', 'factory_action.php'), true)) {
         return 'open';
     }
     $map = array(
-        'team' => 'team', 'company' => 'team', 'activity' => 'activity',
+        'team' => 'team', 'brand_move' => 'team', 'company' => 'team', 'activity' => 'activity',
         'fixio' => 'fixio', 'fx_' => 'fixio', 'partner' => 'partners',
-        'customers' => 'crm', 'crm_' => 'crm', 'client_accounts' => 'crm', 'client_see' => 'crm', 'login_requests' => 'crm', 'enquiries' => 'crm', 'public_site' => 'crm', 'demo_videos' => 'team',
+        'client_updates' => 'crm', 'customers' => 'crm', 'crm_' => 'crm', 'client_accounts' => 'crm', 'client_see' => 'crm', 'login_requests' => 'crm', 'enquiries' => 'crm', 'public_site' => 'crm', 'demo_videos' => 'team',
         'order_plan' => 'factory', 'job_' => 'factory', 'work_type' => 'jobwork', 'master' => 'jobwork',
-        'material' => 'store', 'grn_' => 'store', 'dc_' => 'store', 'stock' => 'store',
+        'client_material' => 'store', 'pur_' => 'store', 'purchasing' => 'store', 'material' => 'store', 'grn_' => 'store', 'dc_' => 'store', 'stock' => 'store',
         'design_work' => 'mywork', 'survey' => 'mywork', 'design_check' => 'designcheck', 'prod_' => 'production', 'factory' => 'production', 'packing' => 'production', 'labels' => 'production', 'dispatch' => 'dispatch', 'site_' => 'site',
-        'orders' => 'orders', 'order_' => 'orders', 'assist' => 'orders', 'quotations' => 'orders', 'messages' => 'orders', 'm2d_' => 'orders',
-        'sales_' => 'sales', 'com_' => 'docs', 'box_lookup' => 'docs', 'box' => 'boxes',
-        'library' => 'materials', 'trade_tiers' => 'materials', 'cutlist' => 'cutlist',
+        'acc_export' => 'finance', 'cashflow' => 'finance', 'budget' => 'finance', 'finance_' => 'finance', 'machines' => 'production', 'register' => 'docs', 'people' => 'people', 'labour' => 'people', 'holidays' => 'people', 'orders' => 'orders', 'order_' => 'orders', 'assist' => 'orders', 'quotations' => 'orders', 'messages' => 'orders', 'm2d_' => 'orders',
+        'sales_' => 'sales', 'com_' => 'docs', 'box_lookup' => 'docs', 'box' => 'boxes', 'cost_mgmt' => 'boxes',
+        'library' => 'materials', 'mat_' => 'materials', 'trade_tiers' => 'materials', 'cutlist' => 'cutlist',
     );
     foreach ($map as $prefix => $area) {
         if (strpos($f, $prefix) === 0) {
@@ -134,12 +135,13 @@ function area_of($script)
 
 function role_areas($role)
 {
-    $all = array('mywork', 'designcheck', 'fixio', 'partners', 'crm', 'jobwork', 'factory', 'store', 'orders', 'production', 'dispatch', 'site', 'sales', 'docs', 'boxes', 'materials', 'cutlist', 'activity', 'team');
+    $all = array('mywork', 'designcheck', 'fixio', 'partners', 'crm', 'jobwork', 'factory', 'store', 'orders', 'production', 'dispatch', 'site', 'sales', 'docs', 'boxes', 'materials', 'cutlist', 'activity', 'team', 'people', 'finance');
     $r = array(
         'super_admin' => $all,
         'admin'       => array_diff($all, array('team')),
         'designer'    => array('boxes', 'cutlist', 'mywork'),
-        'accounts'    => array('orders'),
+        'accounts'    => array('orders', 'people', 'finance'),
+        'hr'          => array('people'),
         'pdesign'     => array('designcheck', 'orders', 'boxes', 'cutlist', 'production'),
         'prod'        => array('factory', 'store', 'cutlist', 'orders', 'production'),
         'dispatch'    => array('store', 'orders', 'dispatch'),

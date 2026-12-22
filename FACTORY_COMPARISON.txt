@@ -1,4 +1,4 @@
-B360 · FACTORY SCREENS · HTML (v219) AGAINST PHP, SCREEN BY SCREEN
+Boxkart · FACTORY SCREENS · HTML (v219) AGAINST PHP, SCREEN BY SCREEN
 Written 2 Dec 2026, after phase 35. No factory code was changed for this comparison.
 
 HOW IT WAS DONE
@@ -104,7 +104,7 @@ STATUS WORDS
 7. JOB CARDS                                 HTML tab "jobs"        PHP: NO MATCHING SCREEN
 ----------------------------------------------------------------------------------------------------------
   PHP job_view.php / order_plan.php are the JOB WORK job cards (a quotation's work type, quantity in Sft,
-  stage-wise quantity). They are a different thing from the HTML's job card of a B360 box order.
+  stage-wise quantity). They are a different thing from the HTML's job card of a Boxkart box order.
   One job card per approved order, opened automatically                                NO
   Counts: jobs open, material to allocate, in manufacturing (panels cut), at site      NO
   Search, filter by step (15 steps), filter by priority                                NO

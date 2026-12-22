@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · 05 Category breakdown: big, medium and small projects of the month */
+/** Boxkart · Sales Management · 05 Category breakdown: big, medium and small projects of the month */
 require __DIR__ . '/includes/init.php';
 
 list($y, $m, $ym) = sales_ym();

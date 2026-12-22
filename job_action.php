@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Order Plan · every save for a job card
+ * Boxkart · Job Work · Order Plan · every save for a job card
  *   do = create   release a job card from an approved quotation; its stages come from the work type's route
  *   do = stage    enter the quantity completed at a stage
  *   do = hold     put on hold with a reason        do = release   take the hold off

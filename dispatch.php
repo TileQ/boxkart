@@ -1,5 +1,5 @@
 <?php
-/** B360 · Dispatch: load packed orders, send part loads, and see every load that left */
+/** Boxkart · Dispatch: load packed orders, send part loads, and see every load that left */
 require __DIR__ . '/includes/init.php';
 
 $ready = prod_orders("AND o.stage = 'dispatch'");

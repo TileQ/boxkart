@@ -1,4 +1,4 @@
-/* B360 · Cutlist Pro Panel List (the approved design, unchanged) */
+/* Boxkart · Cutlist Pro Panel List (the approved design, unchanged) */
 /* Layout: ERP work screen — header card → dark entry strip → grouped panel ledger → sticky totals */
 :root{
   --paper:#F6F6F3; --card:#FFFFFF; --line:#E4E6E3; --line-soft:#EEF0ED;
@@ -318,7 +318,7 @@ table.rt tr.tot td{background:color-mix(in srgb,var(--paper) 70%,var(--card));fo
   .sticky .s .v{font-size:14px}
 }
 
-/* ---- B360 additions: the bar that takes you back to the main menu ---- */
+/* ---- Boxkart additions: the bar that takes you back to the main menu ---- */
 .b360bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 18px;background:var(--navy);color:#fff;font-size:13px;position:sticky;top:0;z-index:60}
 .b360bar a{color:#fff;text-decoration:none;font-weight:600;border:1px solid var(--navy-line);border-radius:8px;padding:6px 12px}
 .b360bar a:hover{background:var(--navy-2)}

@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · Sales records: one row per prospect, with the date of each step. Every Sales number is counted from these. */
+/** Boxkart · Sales Management · Sales records: one row per prospect, with the date of each step. Every Sales number is counted from these. */
 require __DIR__ . '/includes/init.php';
 
 $bands = sales_bands();

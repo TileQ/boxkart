@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Sales Management rules in one place.
+ * Boxkart · Sales Management rules in one place.
  * One sales master per month holds the targets. One sales record per prospect holds the date of each step.
  * Every number on every Sales screen is counted from those two; nothing is typed twice.
  */

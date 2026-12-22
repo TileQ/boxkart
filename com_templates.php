@@ -1,5 +1,5 @@
 <?php
-/** B360 · Quotes and invoices · Quotation templates / Invoice templates: the opening line, terms and notes a new document starts with */
+/** Boxkart · Quotes and invoices · Quotation templates / Invoice templates: the opening line, terms and notes a new document starts with */
 require __DIR__ . '/includes/init.php';
 
 $kind = get('kind') === 'i' ? 'i' : 'q';

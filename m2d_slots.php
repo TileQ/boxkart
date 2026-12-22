@@ -1,5 +1,5 @@
 <?php
-/** B360 · Orders · M2D slots: the measurement visits booked by clients, day by day. Confirm a visit, move it, mark it measured, note the fee; set the number of teams, the visit length and the fees. */
+/** Boxkart · Orders · M2D slots: the measurement visits booked by clients, day by day. Confirm a visit, move it, mark it measured, note the fee; set the number of teams, the visit length and the fees. */
 require __DIR__ . '/includes/init.php';
 
 if (!order_can('office')) {
@@ -41,7 +41,7 @@ if (is_post()) {
         }
     } elseif ($do === 'measured' && in_array($o['visit_state'], array('booked', 'scheduled'), true)) {
         q("UPDATE orders SET visit_state = 'measured', visit_done_at = NOW() WHERE id = ?", array($o['id']));
-        order_log($o['id'], 'Site measured. B360 prepares the estimation next.');
+        order_log($o['id'], 'Site measured. Boxkart prepares the estimation next.');
         flash('ok', 'Marked as measured. Price the request and send the estimation from its order page.');
     } elseif ($do === 'fee') {
         q('UPDATE orders SET visit_fee = ?, visit_fee_paid_at = ' . (post('paid') === '1' ? 'NOW()' : 'NULL') . ' WHERE id = ?', array(max(0, min(100000, round(num(post('fee')), 2))), $o['id']));

@@ -1,5 +1,5 @@
 <?php
-/** B360 · client portal · one of my orders: stage, what was ordered, payments, loads, files and invoices */
+/** Boxkart · client portal · one of my orders: stage, what was ordered, payments, loads, files and invoices */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 
@@ -28,17 +28,17 @@ portal_head($o['order_no'], 'portal_orders.php');
 <?php foreach ($st as $k => $s):
     if ($k === 'cancelled') {
         continue;
-    } ?><span class="stp <?= $o['stage'] === 'cancelled' ? '' : (array_search($k, $seq) < $pos ? 'done' : ($k === $o['stage'] ? 'now' : '')) ?>"><?= e($k === 'confirm' ? 'With B360' : $s[0]) ?></span>
+    } ?><span class="stp <?= $o['stage'] === 'cancelled' ? '' : (array_search($k, $seq) < $pos ? 'done' : ($k === $o['stage'] ? 'now' : '')) ?>"><?= e($k === 'confirm' ? 'With Boxkart' : $s[0]) ?></span>
 <?php endforeach;
 if ($o['stage'] === 'cancelled'): ?><span class="stp lost">Cancelled</span><?php endif; ?></div>
 <?php
-$msg = array('confirm' => $o['total'] > 0 ? 'B360 is checking your order.' : 'B360 is studying your requirement and will put the price here.', 'pay' => 'Approved. Please pay the advance of ' . money($o['advance']) . ' so that production can start.',
-    'design' => 'Payment received. B360 is checking every detail before production starts.', 'signoff' => 'Made and packed. The factory supervisor is doing the final check.',
+$msg = array('confirm' => $o['total'] > 0 ? 'Boxkart is checking your order.' : 'Boxkart is studying your requirement and will put the price here.', 'pay' => 'Approved. Please pay the advance of ' . money($o['advance']) . ' so that production can start.',
+    'design' => 'Payment received. Boxkart is checking every detail before production starts.', 'signoff' => 'Made and packed. The factory supervisor is doing the final check.',
     'prod' => 'Your order is being made.' . (see('progress') && $o['n_pieces'] ? ' ' . $o['n_packed'] . ' of ' . $o['n_pieces'] . ' pieces are packed (' . $o['progress'] . '%).' : ''), 'dispatch' => 'Made and packed.' . ($o['balance'] > 0.5 ? ' Please pay the balance of ' . money($o['balance']) . ' before dispatch.' : ' It will be loaded soon.'),
     'transit' => 'On the way to your site.', 'done' => 'Delivered. Thank you.', 'cancelled' => 'Cancelled: ' . $o['cancel_reason']);
 ?>
 <?php if ($o['stage'] === 'confirm' && $o['qf_state'] !== ''):
-    $__m = array('review' => 'With B360 for review. The estimation comes next.', 'revise' => 'B360 is revising the estimation as you asked.', 'accepted' => 'You accepted the estimation. B360 is preparing the quotation.',
+    $__m = array('review' => 'With Boxkart for review. The estimation comes next.', 'revise' => 'Boxkart is revising the estimation as you asked.', 'accepted' => 'You accepted the estimation. Boxkart is preparing the quotation.',
         'estimate' => 'Estimation ' . $o['est_no'] . ' is ready: ' . money($o['est_amount']) . ', valid until ' . d($o['est_valid']) . '. Accept it or ask for a revision.',
         'quoted' => 'Quotation ' . $o['qt_no'] . ': ' . money($o['total']) . ', valid until ' . d($o['qt_valid']) . '. Approve it to confirm the order; the ' . qty($o['advance_pct']) . '% advance of ' . money(round($o['total'] * $o['advance_pct'] / 100, 2)) . ' then becomes due.'); ?>
 <div class="callout" style="border-style:solid;font-size:15px"><b><?= e(isset($__m[$o['qf_state']]) ? $__m[$o['qf_state']] : $msg[$o['stage']]) ?></b>
@@ -75,7 +75,7 @@ if ($lines) {
     }
     $out[] = array('<b>Total</b>', '', '', '', '<b>' . money($o['total']) . '</b>');
 }
-echo tbl(array(array('t' => 'Description'), array('t' => 'Qty'), array('t' => 'Rate', 'n' => 1), array('t' => 'Disc'), array('t' => 'Amount', 'n' => 1)), $out, null, $o['note'] !== '' ? 'Your requirement: ' . $o['note'] : 'B360 will add the items.');
+echo tbl(array(array('t' => 'Description'), array('t' => 'Qty'), array('t' => 'Rate', 'n' => 1), array('t' => 'Disc'), array('t' => 'Amount', 'n' => 1)), $out, null, $o['note'] !== '' ? 'Your requirement: ' . $o['note'] : 'Boxkart will add the items.');
 if ($o['note'] !== '' && $lines): ?><p class="note" style="max-width:none">Note: <?= e($o['note']) ?></p><?php endif;
 if ($__sp = spec_rows($o['spec_json'])): ?><div class="sec">MATERIAL SPECIFICATION</div><div class="box"><?= kv($__sp) ?></div><?php endif;
 if ($files): ?>
@@ -85,7 +85,7 @@ if ($files): ?>
 <div class="sec">PAYMENTS</div>
 <?php if (in_array($o['stage'], array('pay', 'design', 'prod', 'signoff', 'dispatch', 'transit', 'done'), true) && $o['balance'] > 0.5): ?>
 <form method="post" action="portal_action.php" class="box"><?= csrf_field() ?><input type="hidden" name="do" value="paid"><input type="hidden" name="id" value="<?= $id ?>">
-  <h3>Tell B360 you have paid</h3>
+  <h3>Tell Boxkart you have paid</h3>
 <?php if (setting('company_bank')): ?><p class="note" style="margin:0 0 12px;max-width:none">Pay to: <?= e(setting('company_bank')) ?><?= setting('company_ifsc') ? ' · IFSC ' . e(setting('company_ifsc')) : '' ?><?= setting('company_upi') ? ' · UPI ' . e(setting('company_upi')) : '' ?></p><?php endif; ?>
   <div class="form" style="grid-template-columns:repeat(4,1fr) auto;align-items:end"><?= f_input('amount', 'Amount ₹', $o['due'] > 0 ? (float) $o['due'] : '', array('type' => 'number', 'min' => 1, 'step' => 'any', 'required' => 1)) ?><?= f_select('mode', 'Paid by', array('Bank transfer', 'UPI', 'Cheque'), 'Bank transfer') ?>
     <?= f_input('ref_no', 'Bank reference / UTR', '', array('required' => 1, 'maxlength' => 60)) ?><?= f_input('pay_date', 'Date', today(), array('type' => 'date', 'required' => 1, 'max' => today())) ?><div class="f"><button class="btn" type="submit">Send</button></div></div></form>

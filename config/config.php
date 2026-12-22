@@ -51,7 +51,7 @@ defined('DB_USER') || define('DB_USER', b360_env('DB_USERNAME', 'MYSQLUSER') ?: 
 defined('DB_PASS') || define('DB_PASS', b360_env('DB_PASSWORD', 'MYSQLPASSWORD') ?: '');
 
 // ---- Application ------------------------------------------------------
-defined('APP_NAME') || define('APP_NAME', 'B360');
+defined('APP_NAME') || define('APP_NAME', 'Boxkart');
 defined('APP_TAGLINE') || define('APP_TAGLINE', 'by Homik Industries');
 defined('APP_TIMEZONE') || define('APP_TIMEZONE', 'Asia/Kolkata');
 

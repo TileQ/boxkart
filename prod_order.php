@@ -1,5 +1,5 @@
 <?php
-/** B360 · Production · the pieces of one order: move them station by station, report a problem, raise a recut */
+/** Boxkart · Production · the pieces of one order: move them station by station, report a problem, raise a recut */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

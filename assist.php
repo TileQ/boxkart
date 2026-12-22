@@ -1,5 +1,5 @@
 <?php
-/** B360 · Orders · Assisted submission: prepare a box order, Room Planner design, cutlist, drawing upload or M2D on behalf of a client. It stays on their account and they approve it in their own login. */
+/** Boxkart · Orders · Assisted submission: prepare a box order, Room Planner design, cutlist, drawing upload or M2D on behalf of a client. It stays on their account and they approve it in their own login. */
 require __DIR__ . '/includes/init.php';
 
 if (!order_can('office')) {
@@ -48,14 +48,14 @@ if ($sel) {
 echo '</div>';
 
 // assisted submissions and the client's approval
-$steps = array('' => 'Order placed', 'review' => 'B360 review', 'estimate' => 'Estimation sent', 'revise' => 'Revision asked', 'accepted' => 'Estimation accepted', 'quoted' => 'Quotation sent', 'approved' => 'Approved by the client');
+$steps = array('' => 'Order placed', 'review' => 'Boxkart review', 'estimate' => 'Estimation sent', 'revise' => 'Revision asked', 'accepted' => 'Estimation accepted', 'quoted' => 'Quotation sent', 'approved' => 'Approved by the client');
 $turn = array('review' => 'b360', 'revise' => 'b360', 'accepted' => 'b360', 'estimate' => 'client', 'quoted' => 'client');
 $out = array();
 $hrefs = array();
 foreach (rows('SELECT o.id, o.order_no, o.title, o.channel, o.stage, o.qf_state, o.assist_name, o.assist_at, c.company FROM orders o JOIN jw_clients c ON c.id = o.client_id WHERE o.assist_by IS NOT NULL ORDER BY o.assist_at DESC LIMIT 200') as $o) {
     $now = $o['stage'] === 'cancelled' ? 'Cancelled' : ($o['stage'] !== 'confirm' ? ucfirst($o['stage'] === 'pay' ? 'Advance due' : ($o['stage'] === 'done' ? 'Delivered' : 'In production')) : (isset($steps[$o['qf_state']]) ? $steps[$o['qf_state']] : $o['qf_state']));
     $t = $o['stage'] === 'confirm' && isset($turn[$o['qf_state']]) ? $turn[$o['qf_state']] : ($o['stage'] === 'pay' ? 'client' : '');
-    $out[] = array('<span class="mono">' . e($o['order_no']) . '</span>', e($o['company']), e($o['title']), e($o['assist_name']) . '<br><small>' . e(d(substr($o['assist_at'], 0, 10))) . '</small>', e($now), $t === 'client' ? pill('Client', 'amber') : ($t === 'b360' ? pill('B360', 'blue') : pill('—', 'grey')));
+    $out[] = array('<span class="mono">' . e($o['order_no']) . '</span>', e($o['company']), e($o['title']), e($o['assist_name']) . '<br><small>' . e(d(substr($o['assist_at'], 0, 10))) . '</small>', e($now), $t === 'client' ? pill('Client', 'amber') : ($t === 'b360' ? pill('Boxkart', 'blue') : pill('—', 'grey')));
     $hrefs[] = 'order_view.php?id=' . (int) $o['id'];
 }
 echo sec('Assisted submissions and the client\'s approval') . tbl(array(array('t' => 'Ref.'), array('t' => 'Client', 'w' => 1), array('t' => 'What'), array('t' => 'Prepared by'), array('t' => 'Now'), array('t' => 'Turn')), $out, $hrefs, 'Nothing prepared on behalf of a client yet.');

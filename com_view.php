@@ -1,5 +1,5 @@
 <?php
-/** B360 · Quotes and invoices · one quotation or invoice: totals, what can be done next, payments and history */
+/** Boxkart · Quotes and invoices · one quotation or invoice: totals, what can be done next, payments and history */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');
@@ -20,7 +20,7 @@ $ph = preg_replace('/\D/', '', (string) $d['phone']);
 if (strlen($ph) === 10) {
     $ph = '91' . $ph;
 }
-$wa = setting('company_name', APP_NAME) . ': ' . ($q ? 'Quotation ' : 'Invoice ') . $name . ($d['title'] ? ' (' . $d['title'] . ')' : '') . ' — ' . com_money($T['total']) . ', ' . ($q ? 'valid until ' . d($d['valid_until']) : 'due ' . d($d['due_date'])) . '.';
+$wa = setting('company_name', BRAND) . ': ' . ($q ? 'Quotation ' : 'Invoice ') . $name . ($d['title'] ? ' (' . $d['title'] . ')' : '') . ' — ' . com_money($T['total']) . ', ' . ($q ? 'valid until ' . d($d['valid_until']) : 'due ' . d($d['due_date'])) . '.';
 $act = function ($do, $label, $class = 'btn ghost', $extra = array(), $confirm = '') use ($id) {
     return post_button('com_action.php', array_merge(array('do' => $do, 'id' => $id), $extra), $label, $class, $confirm);
 };

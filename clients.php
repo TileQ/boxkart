@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Clients
+ * Boxkart · Job Work · Clients
  * Tabs: All clients, Credit & limits, Ageing
  */
 require __DIR__ . '/includes/init.php';

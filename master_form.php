@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Master · the small master forms
+ * Boxkart · Job Work · Master · the small master forms
  *   ?type=stage     production stage (edit)          ?type=lstage    lead stage rule (edit)
  *   ?type=source    lead source (new / edit)         ?type=person    owner or staff (new / edit)
  *   ?type=box       box catalogue (new / edit)       ?type=material  material (new / edit)

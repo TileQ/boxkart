@@ -1,5 +1,5 @@
 <?php
-/** B360 · Orders · re-check the prices of boxes the client set in the box studio. The office's browser works each price out again with the pricing engine and the real rates; the server saves that price. */
+/** Boxkart · Orders · re-check the prices of boxes the client set in the box studio. The office's browser works each price out again with the pricing engine and the real rates; the server saves that price. */
 require __DIR__ . '/includes/init.php';
 
 $o = order_get((int) (is_post() ? post('id') : get('id')));

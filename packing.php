@@ -1,5 +1,5 @@
 <?php
-/** B360 · Packing: pieces that passed the quality check are put in numbered packages */
+/** Boxkart · Packing: pieces that passed the quality check are put in numbered packages */
 require __DIR__ . '/includes/init.php';
 
 $last = prod_last();

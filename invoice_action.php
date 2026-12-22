@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Quotation · save an invoice raised against a delivery challan */
+/** Boxkart · Job Work · Quotation · save an invoice raised against a delivery challan */
 require __DIR__ . '/includes/init.php';
 
 if (!is_post()) {

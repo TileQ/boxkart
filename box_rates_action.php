@@ -1,5 +1,5 @@
 <?php
-/** B360 · Costing and rates · save the rates; give the engine its data; take the recalculated prices */
+/** Boxkart · Costing and rates · save the rates; give the engine its data; take the recalculated prices */
 require __DIR__ . '/includes/init.php';
 
 if ($USER['role'] !== 'super_admin') {
@@ -19,7 +19,7 @@ function rate_set(&$a, $path, $v)
 
 if ($do === 'data') {
     // what the engine needs: the costing sheet, the rate card, and the list of prices to work out
-    $cost = array('mode' => setting('price_mode', 'cost') === 'rate' ? 'rate' : 'cost');
+    $cost = array('mode' => setting('price_mode', 'cost') === 'rate' ? 'rate' : 'cost', 'legs' => setting('cost_legs', 'box') === 'hw' ? 'hw' : 'box');
     $rate = array();
     foreach (rows('SELECT src, rpath, rate FROM cost_rates') as $r) {
         if ($r['src'] === 'cost') {
@@ -79,6 +79,18 @@ if ($do === 'cost_sync') {
             $n++;
         }
     }
+    $added = engine_mats_cost_rows($j, $USER['name']);
+    if ($added) {
+        log_activity('Material cost lines added', 'Materials & brands', $added . ' line' . ($added === 1 ? '' : 's'));
+        $n += $added;
+    }
+    mat_after_save('cost');
+    $legs = isset($j['legs']) && $j['legs'] === 'hw' ? 'hw' : 'box';
+    if ($legs !== setting('cost_legs', 'box')) {
+        save_setting('cost_legs', $legs);
+        log_activity('Legs rule changed', $legs === 'hw' ? 'Legs only when Boxkart supplies the hardware' : 'A leg set comes with every box');
+        $n++;
+    }
     $mode = isset($j['mode']) && $j['mode'] === 'rate' ? 'rate' : 'cost';
     if ($mode !== setting('price_mode', 'cost')) {
         save_setting('price_mode', $mode);
@@ -105,6 +117,7 @@ if ($do === 'save') {
             $n++;
         }
     }
+    mat_after_save('cost');
     $mode = post('price_mode') === 'rate' ? 'rate' : 'cost';
     if ($mode !== setting('price_mode', 'cost')) {
         save_setting('price_mode', $mode);

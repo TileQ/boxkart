@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Cutlist Pro · every save for a panel list
+ * Boxkart · Cutlist Pro · every save for a panel list
  *   JSON body            save the whole list (header, settings, labour rates, materials, tapes, boxes, panels); answers in JSON
  *   do = delete (form)   remove a list with everything in it
  *   do = copy (form)     make a copy of a list

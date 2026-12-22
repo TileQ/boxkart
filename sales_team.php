@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · 04 Team performance: each owner against their share of the month's target */
+/** Boxkart · Sales Management · 04 Team performance: each owner against their share of the month's target */
 require __DIR__ . '/includes/init.php';
 
 list($y, $m, $ym) = sales_ym();

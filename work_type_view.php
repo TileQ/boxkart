@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Master · one work type: rates, production route, material norm and open job cards */
+/** Boxkart · Job Work · Master · one work type: rates, production route, material norm and open job cards */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

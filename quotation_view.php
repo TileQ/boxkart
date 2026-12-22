@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Quotation · one quotation: source details, work items, totals and what can be done next */
+/** Boxkart · Job Work · Quotation · one quotation: source details, work items, totals and what can be done next */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');
@@ -21,7 +21,7 @@ foreach ($recs as $r) {
         $received += $r['amount'];
     }
 }
-$wa = 'Quotation ' . $q['quote_no'] . ' from ' . setting('company_name', APP_NAME) . ' — ' . ($q['site'] ? $q['site'] . ' — ' : '') . 'Total ' . money($g['total']) . ' (incl. GST ' . qty($g['pct']) . '%).';
+$wa = 'Quotation ' . $q['quote_no'] . ' from ' . setting('company_name', BRAND) . ' — ' . ($q['site'] ? $q['site'] . ' — ' : '') . 'Total ' . money($g['total']) . ' (incl. GST ' . qty($g['pct']) . '%).';
 $wa_phone = preg_replace('/\D/', '', (string) $q['phone']);
 if (strlen($wa_phone) === 10) {
     $wa_phone = '91' . $wa_phone;

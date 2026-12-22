@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Leads · mark a lead as lost (the form). A loss reason is mandatory. */
+/** Boxkart · Job Work · Leads · mark a lead as lost (the form). A loss reason is mandatory. */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

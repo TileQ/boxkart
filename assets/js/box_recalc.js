@@ -1,4 +1,4 @@
-/* B360 · recalculate every box price with the HTML pricing engine, from the rates kept in MySQL.
+/* Boxkart · recalculate every box price with the HTML pricing engine, from the rates kept in MySQL.
    The engine (assets/engine/engine.html) is loaded hidden; it reads its costing from this browser's storage, which is set from the server first. */
 /* the calculation that runs inside the engine: one box, one specification level, a list of sizes */
 var B360_CALC = "(function(){" +
@@ -28,7 +28,7 @@ function B360Recalc(csrf) {
       try { localStorage.setItem('b360-costing-v1', JSON.stringify(data.cost)); } catch (e) { throw new Error('This browser did not allow the costing to be stored.'); }
       msg.textContent = 'Starting the pricing engine…';
       var old = document.getElementById('b360engine'); if (old) old.remove();
-      var fr = document.createElement('iframe'); fr.id = 'b360engine'; fr.setAttribute('aria-hidden', 'true'); fr.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;border:0'; fr.src = 'assets/engine/engine.html?v=219&t=' + Date.now(); document.body.appendChild(fr);
+      var fr = document.createElement('iframe'); fr.id = 'b360engine'; fr.setAttribute('aria-hidden', 'true'); fr.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;border:0'; fr.src = 'assets/engine/e.php?raw=1&recalc=1&t=' + Date.now(); document.body.appendChild(fr);
       var tries = 0;
       (function wait() {
         var w = fr.contentWindow, ok = false; try { ok = w && typeof w.__ev === 'function' && w.__ev("typeof PRODUCTS!=='undefined'&&typeof priceDetail==='function'&&typeof S!=='undefined'&&!!S.rates"); } catch (e) {}

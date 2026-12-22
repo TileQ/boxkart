@@ -1,5 +1,5 @@
 <?php
-/** B360 · Customers · Enquiries: what visitors sent from "Talk to us" on the public site. Set the status and keep a note. */
+/** Boxkart · Customers · Enquiries: what visitors sent from "Talk to us" on the public site. Set the status and keep a note. */
 require __DIR__ . '/includes/init.php';
 
 $states = enquiry_states();

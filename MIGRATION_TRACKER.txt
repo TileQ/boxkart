@@ -1,4 +1,4 @@
-B360 · HTML to PHP + MySQL · MIGRATION TRACKER            (updated 3 Dec 2026, after phase 50)
+Boxkart · HTML to PHP + MySQL · MIGRATION TRACKER            (updated 3 Dec 2026, after phase 50)
 The HTML file is the master. Status words: DONE = works and data is in MySQL, tested. PART = works but something below is missing. NOT = not built.
 
 MODULE | HTML FEATURE | PHP STATUS | DATABASE / API | MISSING | TESTED | FINAL
@@ -12,15 +12,15 @@ Project specification | 16 lines for the quote | DONE on the Box Units page | po
 Quotes in progress | several quotes, lines, pincode, name | DONE | portal_quotes, portal_quote_lines (size, fronts, Minifix, qty, note in columns; the rest of a line as a snapshot) | - | leave and return tested | DONE
 Saved specifications (library) | saved specifications of the client | DONE | portal_specs | - | stored and loaded | DONE
 Checkout | the HTML's checkout: company, GSTIN, billing address, contact, mobile, site address, pincode, needed-by date, PO, payment terms, notes, box fitting; delivery by km; CGST/SGST or IGST | DONE (the HTML's own checkout) | orders (po_no, site_pincode, delivery_amount, gst_intra, cgst, sgst, igst, bill_address, bill_gstin, contact_name, contact_phone, pay_terms, spec_name), order_lines | - | yes, every field checked in MySQL | DONE
-Quotation steps 1 to 6 | submit, B360 review, estimation, revision or acceptance, quotation, client approval, advance due | DONE | orders (qf_state, est_no, est_rev, est_valid, est_amount, qt_no, qt_valid, client_ok_at), order_revisions, order_logs | messages to WhatsApp / chat at each step | full round tested through the HTML's own Track Orders buttons | DONE
+Quotation steps 1 to 6 | submit, Boxkart review, estimation, revision or acceptance, quotation, client approval, advance due | DONE | orders (qf_state, est_no, est_rev, est_valid, est_amount, qt_no, qt_valid, client_ok_at), order_revisions, order_logs | messages to WhatsApp / chat at each step | full round tested through the HTML's own Track Orders buttons | DONE
 Track Orders (client) | the HTML's screen: order list with filters, 10-step bar, next-step box, estimation and quotation documents, order summary, history | DONE for orders sent from Box Units (the HTML's own screen) | orders.engine_json (what was submitted) + live state from orders, order_revisions, order_logs, order_payments, order_changes | orders made by the office or before phase 25 show only on the PHP order list | yes | PART
-Chat (client and office) | a thread per order and a general thread; "Message B360 about this order" | DONE (the HTML's own Chat page; office answers in Orders > Messages) | portal_threads, portal_messages | file attachments; WhatsApp message at each step; the reply reaches the open page by a check every 40 seconds (not tested) | client message, office reply, client sees it | PART
+Chat (client and office) | a thread per order and a general thread; "Message Boxkart about this order" | DONE (the HTML's own Chat page; office answers in Orders > Messages) | portal_threads, portal_messages | file attachments; WhatsApp message at each step; the reply reaches the open page by a check every 40 seconds (not tested) | client message, office reply, client sees it | PART
 Support tickets (client and office) | raise a ticket with category, order, subject, priority; replies; resolved / reopen | DONE (the HTML's own Support page; office answers in Orders > Messages) | portal_threads (ticket_no TKT-0001, cat, prio, status), portal_messages | file attachments | raised, answered, resolved | PART
 Invoices page (client) | proforma invoice at confirmation, GST tax invoice at dispatch; view | PART (the HTML's own page and document) | orders.pi_no (PI/2026-27/0001), orders.inv_no | the tax invoice number was not tested (no dispatched order in the test); the office order page does not show these numbers yet | proforma listed with the right total | PART
 Team logins (client firm) | add a person with a role, login ID and temporary password, new password, turn off / on, change role; roles super admin, admin, designer, site engineer, viewer | DONE (the HTML's own Team page) | client_members; login in portal_login.php; role checked on every client action | a site engineer's browser still receives the amounts (the HTML masks them on screen); viewer is read-only by server rule | added, signed in, forced password change, blocked action, turned off | DONE
-Pay window (client) | UPI QR, bank transfer, card; payment reference; reported payment waits for B360 to check | DONE (the HTML's own window) | order_payments (To check), settings company_upi / company_bank / company_ifsc | card and netbanking gateway (not in the HTML either) | reported payment saved and shown after reload | DONE
-Cancel request (client) | Ask B360 to cancel, before cutting | DONE | orders.cancel_req_at, order_logs; the office sees it on the order page | - | yes | DONE
-Change request (client) | new sizes or quantities per line, note; B360 agrees or declines; withdraw | DONE | order_changes; office answer on the order page changes order_lines and the total | the new total the client sees is at list prices, before the trade discount | asked, agreed (lines and total changed), withdrawn | DONE
+Pay window (client) | UPI QR, bank transfer, card; payment reference; reported payment waits for Boxkart to check | DONE (the HTML's own window) | order_payments (To check), settings company_upi / company_bank / company_ifsc | card and netbanking gateway (not in the HTML either) | reported payment saved and shown after reload | DONE
+Cancel request (client) | Ask Boxkart to cancel, before cutting | DONE | orders.cancel_req_at, order_logs; the office sees it on the order page | - | yes | DONE
+Change request (client) | new sizes or quantities per line, note; Boxkart agrees or declines; withdraw | DONE | order_changes; office answer on the order page changes order_lines and the total | the new total the client sees is at list prices, before the trade discount | asked, agreed (lines and total changed), withdrawn | DONE
 Payments page (client) | due now, paid to date, to pay, receipts | DONE (the HTML's own page) | order_payments | account statement document not checked | page opened with the right figures | PART
 Quotations page (client) | quotes by the way of ordering | PART (the HTML's own page: Box Units, Room Planner, Drawing Upload, M2D) | portal_quotes, orders | - | drawing, M2D and cutlist requests listed with their steps | DONE
 Orders after approval | payment, design check, production, dispatch, delivery | PART: works box by box in PHP | orders, order_payments, order_pieces, order_loads, order_problems | compared on 2 Dec (FACTORY_COMPARISON.txt): the HTML works panel by panel; panels, sheets, runs, offcuts, job cards, material allocation and most documents are missing | tested when built, as a box-level flow | PART
@@ -34,7 +34,7 @@ Factory step F1 · Dispatch | orders to load, per-package choice, missing packag
 Factory step F2 · Site work, site ready | receive a load per package, damaged or short to a replacement (factory → dispatch → site), delivered, boxes fixed, fitting documents; the client's site-ready form; job card site marks | DONE (the HTML's own screens) | order_pieces, order_loads, orders (eleven site_* columns), prod_scans (received, fixed), prod_issues (repl), prod_panel_site | collection at the factory; Loading scan station; alerts | two loads received with one damaged, replacement made, sent and received, order delivered, all boxes fixed; client confirmed site ready and read it back | DONE (job card site tabs and a fitter login not tested)
 Factory · Design check | orders waiting, every box with SKU, size, room, HSN, rate; Quotation; Drawings and design; automatic checks; six ticks; release; query | DONE (the HTML's own screen, factory.php?tab=dcheck) | orders.design_checks, design_query, design_by, design_at, stage | answering a query stays on the order page | query sent, release refused without ticks and while a query is open, released to production with pieces and job card, drawings open | DONE (Quotation button not tested: the test order had no quotation)
 Enquiries | public Talk to us form (name, mobile, email, city, about, message); office list with status and note; CSV | DONE (PHP: enquiry.php, enquiries.php) | enquiries | WhatsApp or email to the team on a new enquiry | form checks, 3 a day per mobile, saved, status and note, filter, CSV, dashboard counts | DONE
-Office · Build the quote with Box Units | B360 prices a request or changes an order under review | DONE (the HTML's Box Units and Room Planner screens, with the real rates) | order_lines (cfg_json, spec_json, price already checked) via order_action.php quote_lines | the HTML admin's own quote screen for a request | request priced and estimation sent; lines of an order reopened | PART
+Office · Build the quote with Box Units | Boxkart prices a request or changes an order under review | DONE (the HTML's Box Units and Room Planner screens, with the real rates) | order_lines (cfg_json, spec_json, price already checked) via order_action.php quote_lines | the HTML admin's own quote screen for a request | request priced and estimation sent; lines of an order reopened | PART
 Office · New order with Box Units (assisted submission) | place an order in a client's name | PART | orders (source office, qf_state review), order_lines | requests (drawing, M2D, cutlist) in a client's name; such an order is not on the client's HTML Track Orders screen | new order created for a client | PART
 Office · Quotation workflow board | all orders by step | DONE (PHP screen order_flow.php) | orders | - | opened with the right counts | DONE
 Office price check | (not in the HTML) | DONE | order_check.php | - | yes | DONE
@@ -46,15 +46,15 @@ Box builder · Cost management tab | cost build-up, monthly overheads, material 
 Box builder · Unit management tab | interior work units: list, design, cost, approve | DONE (the HTML's own tab; saves like every builder box) | boxes.model_json | - | tab opened with the 13 units; creating a new unit not clicked | PART
 Specifications page | saved specifications: new from a preset, edit, duplicate, delete, compare the presets, use for the quote | DONE (the HTML's own page) | portal_specs, portal_quotes.spec_json | - | page opened; duplicate saved in MySQL; edit, delete and compare not clicked | DONE
 Room Planner (client) | start a room from a shape, size, walls, doors and windows, suggested layout, boxes per wall in three layers, fillers, Plan / Wall 2D / 3D / shutters open, room sheet, add the room to the quote | DONE (the HTML's own planner) | portal_rooms (name, type, sizes, walls, box count in columns; the walls with their boxes as the room's record), portal_quotes / portal_quote_lines | AR view, room sheet, duplicate / order rooms, drag and resize of boxes not clicked | room started, layout used (8 boxes), added to the quote (11 lines), reloaded from MySQL, ordered through the checkout, office price check | PART
-New Project (client) | five steps: project, rooms, specification, how to order, review; creates the project, its quote and its rooms | DONE (the HTML's own wizard) | portal_projects, portal_rooms, portal_quotes | the paths Send your cutlist, Send drawings and Ask B360 to measure lead to pages not connected yet; the HTML dashboard that lists projects is not used (PHP dashboard) | project created with 5 rooms and a quote, all in MySQL | PART
-Drawing Upload (client) | project name, pincode, needed-by date, specification, areas with sizes, notes, files; then the quotation steps | DONE (the HTML's own page) | orders (channel drawing, qf_state, engine_json = what was sent), order_files (the real files in uploads/orders), order_logs | B360's priced quote is entered by the office on the PHP order form, not built box by box inside the HTML admin; estimation and quotation documents are not shown for a request; after approval the order is followed on the PHP order page | sent with a PDF; office estimation; client accept; quotation; client approve; open the order | PART
+New Project (client) | five steps: project, rooms, specification, how to order, review; creates the project, its quote and its rooms | DONE (the HTML's own wizard) | portal_projects, portal_rooms, portal_quotes | the paths Send your cutlist, Send drawings and Ask Boxkart to measure lead to pages not connected yet; the HTML dashboard that lists projects is not used (PHP dashboard) | project created with 5 rooms and a quote, all in MySQL | PART
+Drawing Upload (client) | project name, pincode, needed-by date, specification, areas with sizes, notes, files; then the quotation steps | DONE (the HTML's own page) | orders (channel drawing, qf_state, engine_json = what was sent), order_files (the real files in uploads/orders), order_logs | Boxkart's priced quote is entered by the office on the PHP order form, not built box by box inside the HTML admin; estimation and quotation documents are not shown for a request; after approval the order is followed on the PHP order page | sent with a PDF; office estimation; client accept; quotation; client approve; open the order | PART
 M2D booking and slots (client) | project, site, contact, rooms and what to measure, visit day and time from the free slots, readiness, budget, notes; M2D Slots page with the visit steps | DONE (the HTML's own pages) | orders (channel m2d, visit_at, visit_state, visit_by, visit_fee, visit_fee_paid_at, visit_done_at, engine_json); free times count every client's bookings; a full time is refused by the server | paying the visit fee online; the client moving the visit himself | new booking saved with time and fee; confirmed, moved, measured by the office and seen by the client; full time refused by the server; client cancel saved | PART
 Office · M2D slots | visits by day, confirm, move, measured, fee, teams and fee settings | DONE (PHP screen m2d_slots.php) | orders, settings (m2d_teams, m2d_visit_hours, m2d_fee1..3) | calendar view of the HTML admin; blocking a day | every action tested | DONE
 Material Mart (client) | all materials and one page per type, list and cards view, thickness or option, colour, qty, rate, My material list, delivery note, Send order request, My material orders | DONE (the HTML's own pages; open only when "Material Mart for clients" is on) | lib_items, lib_item_options (catalogue, selling rate only), mart_cart, mart_orders, mart_order_lines; rates read again on the server | paying for a material order; invoice; item photos (drawings are shown) | add, reload keeps the list, send, reply seen, typed price ignored, other clients see nothing | DONE
 Office · Material orders | order, client, items, total, status, reply | DONE (PHP screen order_mart.php) | mart_orders, mart_order_lines | alert on a new order; payment and invoice | save tested, client sees it | DONE
 Office · Super admin dashboard | billed against the sales master target, orders, payments due, leads, pipeline, pace bars, enquiry-to-payment funnel, needs attention, six operation tiles, six-month trend | DONE (PHP screen dashboard_super.php, the HTML's layout) | orders, order_payments, sales_masters, jw_leads, login_requests, fx_*, partners, partner_jobs, mart_orders | enquiries in the funnel; unread alerts in Needs attention | figures checked against SQL; all 14 links open | DONE
 Chat and ticket attachments | client attaches files to a chat message or ticket; office and client download them | DONE | portal_message_files, files in uploads/orders under random names | office attaching a file to its reply (the HTML office reply has none either); picture thumbnails | chat message with a PDF: saved, reload, download by client and office, wrong type refused, signed-out and other clients refused; new ticket with a PDF saved | DONE
-Cutlist Pro (client) | panel list: title block, boards, panels with sizes, quantity, grain and edge bands, import from a quote, a room, a file or pasted rows, kerf and trim, delivery or pickup, send to B360; then the quotation steps | PART (the HTML's own page) | portal_cutlists (the list being worked on), orders (channel cutlist, engine_json = the list that was sent), order_logs; the office sees the panels on the order page and downloads them as CSV | B360's cutting plan, sheet count and quotation built inside the HTML admin (the office prices on the PHP order form); cutting plan and label documents for the client; the steps for a cutlist request were not re-run (same code as a drawing request) | list sent (101 panels, 4 boards), listed on Quotations with its steps, office table and CSV, own list saved and reloaded | PART
+Cutlist Pro (client) | panel list: title block, boards, panels with sizes, quantity, grain and edge bands, import from a quote, a room, a file or pasted rows, kerf and trim, delivery or pickup, send to Boxkart; then the quotation steps | PART (the HTML's own page) | portal_cutlists (the list being worked on), orders (channel cutlist, engine_json = the list that was sent), order_logs; the office sees the panels on the order page and downloads them as CSV | Boxkart's cutting plan, sheet count and quotation built inside the HTML admin (the office prices on the PHP order form); cutting plan and label documents for the client; the steps for a cutlist request were not re-run (same code as a drawing request) | list sent (101 panels, 4 boards), listed on Quotations with its steps, office table and CSV, own list saved and reloaded | PART
 Client payments, invoices list, chat, support, firm and team, New Project | as in the HTML | NOT (invoice view only) | - | all | - | NOT
 Office modules (leads, CRM, sales, production, dispatch, Fixio, partners, documents) | admin screens | built in earlier phases | their tables | not yet compared with the HTML admin screens one by one | pages open; functions tested when built | PART
 
@@ -215,7 +215,7 @@ PHASE 52 · FIXIO STEP 4: TECHNICIAN APP AND FIXIO PARTNER APP (3 Dec 2026, phas
 PHASE 53 · SITE VISIT ON THE HTML'S OWN FORM: STEP 1 AND THE ROOM PLANNER RECORD (4 Dec 2026, phase53.sql)
 - Step 1 · Initial site measurement (site conditions; rooms with details, condition, walls A to D, doors and
   windows, service points, list of work): COMPLETED for partners on the HTML's own form inside the partner's
-  app. Kept in site_surveys and survey_rooms (the tables the B360 designer's page already uses) plus three new
+  app. Kept in site_surveys and survey_rooms (the tables the Boxkart designer's page already uses) plus three new
   tables for the lists: survey_openings, survey_points, survey_works.
 - Step 2 · Room Planner record: COMPLETED for partners. The planner opens with one room per Step 1 room (size,
   walls with units, doors and windows), saves to the assignment as the partner works (partner_job_rooms), and
@@ -223,7 +223,7 @@ PHASE 53 · SITE VISIT ON THE HTML'S OWN FORM: STEP 1 AND THE ROOM PLANNER RECOR
   measurement table.
 - Office review: COMPLETED. Shows Step 1, the Room Planner record and "View in the Room Planner" (read only).
   Approval adds the rooms to the client's own Room Planner, once.
-- PARTLY: B360's own designers still use the PHP measurement page (survey.php), which has Step 1 but no
+- PARTLY: Boxkart's own designers still use the PHP measurement page (survey.php), which has Step 1 but no
   Room Planner step. Their Step 1 now shows in the office review too.
 - FIXED on the way: a designer's wall lengths were shown wrongly in the office review (3100 read as 31).
 - Tested in a browser with the database checked: submit refused before the record; empty Step 1 refused;
@@ -241,7 +241,7 @@ PHASE 54 · ASSISTED SUBMISSION (4 Dec 2026, phase54.sql)
   assisted mode (assist.php: client, seven actions, drafts, assisted submissions with whose turn it is, the
   activity log) and works on the client's own pages: Box Units, Room Planner, Cutlist, Drawing upload, M2D,
   Quotations, dashboard. The HTML's bar shows on every page; End returns to the office.
-- What is made is on the client's account, marked "Prepared by B360 (name) on your behalf" for the client, and
+- What is made is on the client's account, marked "Prepared by Boxkart (name) on your behalf" for the client, and
   logged with the staff member's name (assist_log). Accepting an estimation, asking for a revision, approving a
   quotation, "I have paid", the firm's logins, the password and the Fixio approvals are refused in assisted
   mode, on the server too.
@@ -254,7 +254,7 @@ PHASE 54 · ASSISTED SUBMISSION (4 Dec 2026, phase54.sql)
 - Tested in a browser with the database checked: tiles off until a client is chosen; start; the bar on the
   HTML page and on a PHP page; five client actions and a Fixio approval refused on the server; password page
   refused; a box order sent (marked, logged, "on your behalf" line); End; client pages closed after End and
-  after the office signs out; the client's own login shows the "Prepared by B360" note and no bar; a
+  after the office signs out; the client's own login shows the "Prepared by Boxkart" note and no bar; a
   production login cannot open the page or start a session.
 - NOT TESTED: a drawing, M2D, cutlist or Room Planner submission in assisted mode; the "admin" (not super)
   login; a client whose account is switched off; two office users assisting the same client at once.
@@ -282,7 +282,7 @@ PHASE 56 · CLIENT DASHBOARD AS IN THE HTML (4 Dec 2026, no SQL)
 - Orders that were not sent from the HTML's pages (placed by the office, or on the older pages) are not in
   the HTML's lists; the dashboard says how many there are, how many are in progress and what is due on them,
   with a link to the order list (portal_orders.php), so nothing is hidden.
-- FIXED on the way: B360's own working notes (price checks, design check queries, factory problems, job
+- FIXED on the way: Boxkart's own working notes (price checks, design check queries, factory problems, job
   cards, a package not found at loading) were shown in the client's order history. They are no longer sent.
 - A message from another page (for example "Your login cannot do that") now shows on these pages.
 - Tested in a browser against the database: tiles and figures, the attention list, trade price line, the
@@ -340,8 +340,8 @@ PHASE 58 · TEAM ALERTS AND WHATSAPP MESSAGES (4 Dec 2026, phase58.sql)
   days being removed.
 
 
-PHASE 59 · ROOM PLANNER STEP FOR B360'S OWN DESIGNERS (4 Dec 2026, no SQL)
-- COMPLETED: a B360 designer opens the HTML's work app for the work the office gave them (My site work →
+PHASE 59 · ROOM PLANNER STEP FOR Boxkart'S OWN DESIGNERS (4 Dec 2026, no SQL)
+- COMPLETED: a Boxkart designer opens the HTML's work app for the work the office gave them (My site work →
   Open my work app, design_work_app.php): accept, Step 1 (initial site measurement), Step 2 (Room Planner),
   photos and documents, messages, hand in. The saves use the same checks as a partner's, against the
   designer's own office login. The office review and the approval (rooms added to the client) are the same.
@@ -373,3 +373,719 @@ OPEN DECISION: the load leaves after the ADVANCE (HTML) or after the BALANCE (PH
 NOT DONE BY ME, NEEDED BEFORE GO-LIVE: a run on the real server, on PHP 7.0, on a phone, with real WhatsApp
   and real location; the Nginx / Apache rules in README (uploads, config, includes, database, engine.html).
 
+
+================================================================================
+BOXKART UPGRADE · the new master is Boxkart_Box_Units_v266.html (was B360 Box Units v219)
+================================================================================
+The HTML moved 47 versions (v220 to v266). Plan agreed on 17 Dec 2026, in 14 steps:
+ 1 name, logo, favicon, 12-group menu                         DONE (phase 60, below)
+ 2 one Material master (rates now kept in 4 places in PHP)    DONE (phase 61)
+ 3 Cost management masters, Price Master, recalculation       PART (phases 62, 63: masters saved; not yet the client's price; dashboards hidden)
+ 4 vendor purchase -> rate change alert -> approve -> prices  DONE (phase 64)
+ 5 client material store (per client and order)               PART (phase 65: store done; taking it off the order price waits for the owner's rule)
+ 6 purchasing, suppliers, bills in Material Management        PART (phase 66: purchasing done; the HTML's separate Material Management app not built)
+ 7 one quotation register, one invoice register               DONE (phase 67)
+ 8 calendar, notification bell                                PART (phase 68: calendars and bell done; notes board and task board not built)
+ 9 attendance, movement map, daily report, client updates     PART (phase 69: all but client daily updates and site labour attendance)
+10 people: employees, leave, payroll                          DONE (phase 70)
+11 cash flow and budget, machines, approvals                  DONE (phase 71)
+12 materials and brands master, material options, legs/top    DONE (phase 72)
+13 new home page, public pages, visitor basket, policy pages  DONE (phases 73, 74)
+14 the rest, full test, engine moved to v266                  PART (engine v266: phase 62; full test: 18 Dec, below; the rest: list below)
+Agreed: a client's own material is taken off the price of that order (making charge only).
+
+PHASE 60 · BOXKART NAME, LOGO AND MENU (17 Dec 2026, no SQL)
+- Name: B360 -> Boxkart in every PHP page, message, WhatsApp text, document and in the engine's screens,
+  by the HTML's own rule (v223): B360-<number> -> BK-, B360 -> Boxkart, b-360.in -> boxkart.co.
+  Code names stay (tables, files, b360-... storage keys, B360Studio... bridges), as the HTML keeps them.
+- New numbers: estimations BK-EST-, quotations BK-QT-, enquiries BK-ENQ-.
+- Saved records: Settings > Data & backup > "Rename records to Boxkart" (brand_move.php, super admin only)
+  renames what is already saved, on a button, and can be run again. Passwords and uploaded files are not touched.
+  Client logins become BK-1001...; the old B360- ID still signs in (and the BK- ID works before the rename).
+- Logo: assets/logo.svg, assets/logo-full.svg, assets/favicon.svg, traced logo taken from the HTML (v257/v258).
+- Menu: the twelve groups of v260; every existing page sits under its new group and entry name.
+  People appears when its pages are built (step 9, 10).
+- config/config.php is kept on upgrade and may still say B360: the name now comes from BRAND in includes/init.php.
+STILL DIFFERENT after phase 60
+- The engine is still v219 inside (renamed on screen). Its header tagline reads "Modular units order platform"
+  (the Tamil dictionary keys on it) and a few lines say "Boxkart by Homik Industries".
+- The 62 demo pictures on the public home page were captured from the old screens and carry the old watermark.
+- Menu entries open pages directly; the HTML's row of tabs at the top of a page is not built yet.
+- Pages of the HTML that do not exist yet in PHP are not in the menu (about 58, listed in the plan above).
+
+PHASE 61 · ONE MATERIAL MASTER (17 Dec 2026, phase61.sql: new mat_master, mat_rate_log; cost_rates, lib_item_options,
+jw_materials + material_id, mat_factor)   — plan step 2: DONE
+- Purchasing & stock > Materials & stock > Material master (mat_master.php, mat_master_action.php, includes/mat_lib.php).
+- Every material rate now has one home. The costing sheet lines that are materials (boards, back sheets, laminates,
+  edge bands, hardware, glass: 63), every Material library option and every Job work material point at a master row.
+  The first time the page opens, each one that has no master row gets one (203 on the shipped data).
+- A rate changed in the master goes to every place linked to it; a rate changed in Costing and rates, the Box builder's
+  cost tab, Material rates, the library item form or the Job work material form goes to the master and from there to
+  the other places. Every change is in the rate history with where it was made and by whom.
+- The same material listed twice (for example the costing sheet's "MDF 18 mm" and Job work's "MDF 18mm"): open one,
+  merge it into the other; its uses take that rate. Only materials counted in the same unit can be merged.
+  A place that counts differently keeps a multiplier (rate there = master x multiplier).
+- A purchase in Stock and purchases no longer overwrites the buy rate on its own. The master shows "the last purchase
+  was at Rs X" with one button for the super admin to take it. (Plan step 4 turns this into the alert and approval.)
+- A master rate used in box costing marks the box prices as "not recalculated yet", as a costing sheet change does.
+- Only the super admin changes rates; other logins with the Materials area can look.
+TESTED: master -> costing; costing -> master; merge; master -> costing + Job work; Job work form -> master -> costing;
+  Material rates page -> master; purchase at another rate -> hint -> "use" -> library rate; non-super refused;
+  all 17 board rates +20% in the master: the client's live price of BU-1S went 4,760 -> 5,250 and back to 4,760
+  when restored; fresh install = upgrade (140 tables, 1,650 columns).
+NOT IN THE HTML: the HTML keeps these rates apart (its own note: "Box prices do not change with it"). This master is
+  the owner's requirement of 17 Dec 2026.
+STILL OPEN: Cutlist Pro keeps the rate typed on each panel list (a copy per list, as before); it does not yet offer
+  the master's rate as the default. Factory work, packing, overheads and margin are not materials: plan step 3.
+
+PHASE 62 · THE ENGINE IS NOW BOXKART BOX UNITS v266 (17 Dec 2026, phase62.sql: one UPDATE)
+Why now and not last: Cost management (plan step 3), materials and brands, legs and top panels all live inside the
+v266 engine. Building them on the v219 engine would have meant writing them twice. So the engine moved first.
+- assets/engine/engine.html = Boxkart_Box_Units_v266.html with the same 7 small changes the v219 file carried
+  (local three.js; sendOK, flSite, mmOpts, dcOrders read PHP's figures; __ev; demo data and embedded apps left out)
+  and the same PHP bridges (studio, units, builder, factory, partners, partner app, Fixio, technician, sub-contractor).
+- What the client and the office now get from the HTML itself, on PHP's data: the v266 Box Units, Room Planner,
+  Cutlist Pro, Drawing Upload, M2D, Fixio, Material Mart, Track Orders and Dashboard pages; the v266 Box builder
+  (Box design, Cost management, Box list, Unit management); Production Planning; the Fixio and partner screens;
+  the Boxkart logo and name drawn by the HTML; depth 580 as the standard; legs per box; base box top as two 100 mm
+  panels or a full panel; five more languages.
+- PAYMENT TERMS (HTML v241): new orders take 80% advance, 20% before delivery (phase62.sql changes the setting from
+  50 to 80; orders already placed keep their terms). A load leaves when the order is paid in full: PHP already did this,
+  and the HTML now says the same, so that old open question is closed.
+- PRICES MOVE. v266 costs floor-standing boxes differently (legs, top panels, depth). On the shipped price list,
+  7,563 of 15,928 standard prices change: about +1% on average; base, sink and drawer boxes about 1 to 4% lower,
+  tall units and wardrobes about 2% higher; wall units, lofts, shutters and panels do not change.
+  After the upgrade press Costing and rates > Recalculate box prices once (17,128 prices, about 15 seconds).
+- Hidden for now in the office top bar of engine screens: New, Search, Check in, the bell and Pin. They keep their
+  data in the browser; they come back with their PHP pages (plan steps 8 and 9).
+- order_quote.php: a new office order now names its specification "Standard" (it read "undefined").
+TESTED on v266: all six office hosts ready with no script error; client login, dashboard, Box Units, Track Orders,
+  Fixio pages; an order placed end to end in assisted mode (ORD-2612027, ORD-2612033) and seen by the client; office
+  new order (order 29); quotation register; Fixio office pages (9); partner app flow (accept, start, upload, checklist,
+  message, submit, another partner's job refused); Fixio partner and technician logins open; M2D; projects; Material
+  Mart; Cutlist Pro save and reload; alerts; client price = office price on 180 prices; cost figures still not sent to
+  the client's browser by the phase 57 check; recalculation of the price list; 118 pages crawled with no PHP error.
+SAME RESULT AS BEFORE THE UPGRADE (test data used up, not caused by v266): ttech, tsub, tds, trp, tchk stop at the
+  same step on v219 and v266.
+NOT TESTED on v266: every button of every engine screen. Older test scripts that click v219 controls (tunits2, tqf,
+  tpay, tbb2, tbb4, tbc) stop where the screen changed; the flows they cover were re-checked only where listed above.
+STILL DIFFERENT
+- The v266 Cost management masters and Price Master keep their figures in the engine's own defaults; they are not yet
+  saved in MySQL or shown as PHP pages (plan step 3, next). Until then box prices use the HTML's starting figures for
+  markup, wastage and production, with Boxkart's own material rates from the Material master.
+- The engine's example cost-master figures are part of the page clients load (Boxkart's own costing sheet is not).
+- Embedded Material Management, Calendar, Lead management, Sales and Job work apps of the HTML are left out of the
+  engine file; PHP has its own pages for leads, sales and job work, and the others are plan steps 6 and 8.
+PLAN ORDER FROM HERE: 3 cost masters and Price Master in MySQL · 4 purchase -> alert -> approve · 5 client material ·
+  6 purchasing · 7 registers · 8 calendar, bell · 9 attendance · 10 people · 11 cash flow, machines, approvals ·
+  12 materials and brands master · 13 home and public pages · 14 the rest and a full test.
+
+PHASE 63 · COST MANAGEMENT MASTERS IN MYSQL (17 Dec 2026, no SQL) — plan step 3: PARTLY DONE
+- Cost management > Cost management (cost_mgmt.php): the HTML's own Cost management pages, opened in the engine:
+  Cost master, Product cost, Box costing, Design charges, List charges, Site visit charges, Material cost,
+  Production cost, Dealer margin, Administrative cost, Installation cost, Transport cost, Platform cost,
+  Price Master, Settings. Super admin only.
+- The masters (the HTML's ACC.cmx249: every rate with its effective date, history and approval state, the switches
+  per product, the settings) are saved in MySQL (engine_store, key b360-cmx249-v1) on every change and loaded into
+  every office engine screen. Saved cost sheets go to key b360-cmx-sheets-v1.
+- The first time the page is opened the HTML's starting figures are saved. They are examples: with them a BU-1S
+  costs Rs 4,747 against a price of Rs 4,790. Boxkart's own figures have to be typed in.
+- Cost masters are not sent to client pages (portal_unit_data.php sends cmx = null).
+TESTED: page opens on Cost master with 15 tabs; a wastage change saved, still there after reload and present in the
+  office order screen; a Price Master row edited in the page's own form (margin 18 -> 19) saved as a new dated version;
+  client data endpoint sends no masters; client price = office price on 180 prices; six office hosts ready;
+  an order placed end to end; 119 pages crawled.
+WHAT DECIDES THE PRICE A CLIENT PAYS (unchanged, and already one chain):
+  Material master rate -> costing sheet (boards, laminates, edge band, hardware) + factory work, packing, overheads
+  and margin in Costing and rates -> box price. Change any of them and every box price follows.
+NOT DONE in step 3
+- "Clients pay this selling price" (Box builder > Cost management): the HTML can make clients pay the Cost
+  management total priced by the Price Master. It is switched off and hidden in PHP: client pages must not receive
+  cost figures, and without them a client's page would show a different price from the office. In the engine the
+  chain itself works (checked: turning it on moved BU-1S 4,790 -> 5,790; Price Master +10 -> 6,590; wastage +10 ->
+  7,080). Needed to switch it on: send clients these masters folded into selling-level rates, as phase 57 does for
+  the costing sheet, and prove client price = office price.
+- Cost dashboard and Cost calculation history are hidden: they need every order loaded into the engine.
+  Profitability analysis and Cost reports (Finance) for the same reason.
+
+PHASE 64 · A PURCHASE AT A NEW RATE: ALERT, APPROVE, BOX PRICES (17 Dec 2026, phase64.sql: new mat_rate_asks)
+— plan step 4: DONE
+- Stock and purchases > Record a purchase: when the rate differs from the Material master, the master does not change.
+  A request is saved (material, master rate, purchase rate, vendor, bill no., date, quantity), the purchase screen
+  says so, the super admin gets an alert (Home > Alerts, with a WhatsApp text) and the Material master menu entry
+  shows a count.
+- Material master: a box at the top lists the requests with the % change and whether box prices follow the material.
+  Approve (or Approve all): the material takes the purchase rate in the master, the costing sheet, the Material library
+  and Job work; when a costing sheet line changed, Costing and rates opens and recalculates the whole price list by
+  itself. Reject: the master keeps its rate. A newer purchase of the same material replaces an older open request.
+  A purchase at the master's own rate asks nothing. Only the super admin decides.
+- Quotations and orders already sent keep their prices (they are stored on the order).
+- FIXED on the way: "Recalculate box prices" and the old box studio frame asked for assets/engine/engine.html,
+  which phase 57 closed to direct requests (403 on Apache and Nginx; the test server ignores .htaccess, so it was
+  not seen). Both now load assets/engine/e.php.
+TESTED: purchase of BWR plywood 16 mm at Rs 3,080 against Rs 2,800 -> request, alert, badge -> Approve -> costing sheet
+  and library at 3,080 -> price list recalculated on its own (17,176 prices; 3,697 changed, +3.9% on average, at most
+  +5.7%) -> BU-1S premium 4,790 -> 4,980 in the price list and in the client's live page (client = office on 180
+  prices); a material no specification uses: approved, 0 prices changed; older request replaced; reject; same rate;
+  a production login cannot approve; fresh install = upgrade (141 tables, 1,663 columns); 119 pages crawled.
+NOT TESTED: on Apache or Nginx with the deny rule in force (the fix above was checked by reading the request path only).
+NOTE: the standard specifications of v266 use 16 mm BWR for the box; v219 used 18 mm.
+
+PHASE 65 · CLIENT MATERIAL STORE (17 Dec 2026, phase65.sql: new client_mat_moves) — plan step 5: DONE, one part open
+- Purchasing & stock > Materials & stock > Client material (client_material.php, client_material_action.php,
+  includes/cmat_lib.php): the HTML's Client material page (v252, v253) on MySQL.
+- Receive material from a client against one order or one job card (material, quantity, unit, date, the client's
+  challan no., note). It is a separate store: nothing is added to Boxkart stock and it has no value.
+- A line can only be moved for the order it came for: Issue to that order, Return to the client, Leftover noted
+  (a note is required). More than what is in the store is refused. Two people cannot issue the same quantity.
+- Job work: client-supplied lines of a goods received note come into this store against the job card, by themselves
+  (existing notes are brought in the first time the page opens).
+- The order page and the job card show what the client sent and what is still in the store.
+TESTED: receive 12 + 3 sheets for one order (same material typed in another case joins the same line); issue 10;
+  issue 9 more refused ("only 5"); issue to another order refused; leftover without a note refused; return 4;
+  leftover 1; nothing left -> refused; future date refused; the notice on the order page and the job card; a Job
+  work goods received line (92 sheets) pulled in; fresh install = upgrade (142 tables, 1,679 columns); 121 pages.
+NOT DONE: taking the client's own material off the price of that order (agreed on 17 Dec). The HTML does it only
+  for Cutlist Pro orders ("client material, labour only"); for box orders the price rule has to be decided first:
+  which lines, at which rate, and whether wastage and making on that material stay.
+NOT TESTED: two logins issuing at the same moment (the lock is in the code, not exercised).
+
+PHASE 66 · PURCHASING (17 Dec 2026, phase66.sql: new pur_suppliers, pur_orders, pur_order_lines, pur_grn,
+pur_grn_lines, pur_bills, pur_payments; three number series) — plan step 6: DONE for the HTML's Purchasing pages;
+the HTML's separate Material Management app is NOT built
+- Purchasing & stock > Purchasing: Material needs, Purchase orders, Suppliers. Finance > Payables: Supplier bills.
+  (purchasing.php, pur_po.php, purchasing_action.php, includes/pur_lib.php) — the HTML's Purchasing pages (v222).
+- Suppliers: contact, GSTIN (checked: 15 characters), state, credit days, what they supply, open orders, what
+  Boxkart owes. One supplier list.
+- Purchase orders: number PO-yymm-nnn, supplier, goods due, lines from the Material library (or typed), quantity,
+  rate, GST; draft -> sent; print; WhatsApp text to the supplier; back to draft or cancel only before goods come.
+- Receive goods (PGRN-yymm-nnn), in parts if needed: library materials go straight into Stock and purchases as a
+  purchase from that supplier; more than ordered is refused. Inward expenses give the landed cost per line (shared
+  by value) and the final cost (landed + 5%, setting mat_final_pct), as the HTML's material costing (v247).
+- A received rate that differs from the Material master raises the phase 64 request to the super admin.
+- Material needs: library items at or below their reorder level, less stock and what is on order; tick, choose a
+  supplier, and a draft purchase order is made.
+- Supplier bills: book a bill (against an order or not), due date from the supplier's credit days, part payments by
+  UPI, bank transfer, cheque or cash, due and overdue totals, payments list. A bill number cannot be booked twice
+  for one supplier; more than the due amount cannot be paid.
+TESTED: supplier added (bad GSTIN refused); order with a library line and a typed line saved and sent; receiving 25
+  of 20 refused; 12 + 2 received with Rs 600 expenses -> stock +12, purchase move with supplier and PO no., landed
+  3,135.23 and final 3,291.99 shown, rate request raised; cancel after receipt refused; the rest received -> order
+  "Received"; bill 91,568 booked, due date +30 days, same bill no. refused; 50,000 paid, 50,000 more refused
+  ("only 41,568 is due"); supplier shows 0 open orders and 41,568 owed; needs list from a reorder level; draft
+  order from needs; Add a line and the unit filled in the browser; fresh install = upgrade (149 tables, 1,741
+  columns); 130 pages crawled.
+NOT DONE
+- Material needs from orders waiting to be cut (the HTML reads each order's cutting plan in the browser).
+- The accountant's export does not exist in PHP yet, so bills and payments are not in it.
+- The HTML's Material Management app (BOQ, issues, transfers between stores and sites, project cost, approvals,
+  its own reports) is not built. Stock here is the Material library's stock, in one store.
+- Purchase orders for materials that are not in the Material library are recorded but do not reach stock.
+NOT TESTED: the printed page on paper; WhatsApp link opened on a phone.
+
+PHASE 67 · ONE QUOTATION REGISTER, ONE INVOICE REGISTER (17 Dec 2026, no SQL) — plan step 7: DONE
+- Sales & CRM > Quotations > All quotations (register.php?kind=q): quotations of orders (the estimation number until
+  the quotation is issued, then the quotation number), drawing uploads and M2D, manual quotations and job work
+  quotations in one list: number as issued, date, kind, client, what for, value with GST, status. Tabs by kind,
+  "only still open", search, totals. A row opens the page it belongs to.
+- Finance > Invoices > All invoices (register.php?kind=i): tax invoices of orders (with what is still due), manual
+  invoices and job work invoices, the same way; "only not fully paid".
+- Job work quotations and New job work quotation are in the menu again under Quotations (they had no menu entry
+  since the menu was regrouped), as the HTML places them (v261).
+- The registers only read: nothing is copied, so a number can never differ from its own page. Docs area logins
+  (office, accounts) open them; a production login does not.
+TESTED: 11 quotations = 4 order + 3 manual + 4 job work in the tables; 4 invoices = 1 + 1 + 2; tabs, "only open",
+  links to order, manual and job work pages; production login sent away; 135 pages crawled.
+DIFFERENT FROM THE HTML: Fixio installation quotes are not in the register (the HTML's register does not list them
+  either); numbers keep the series each kind already has (the HTML moved new numbers to one BK- series in v256 -
+  not done: it would change live numbering).
+
+PHASE 68 · CALENDAR AND THE NOTIFICATION BELL (17 Dec 2026, phase68.sql: new cal_events) — plan step 8: DONE for the
+office; see what is different
+- Home > Calendar (calendar.php, calendar_action.php, includes/cal_lib.php): Master calendar and a calendar for each
+  team (Sales, Production, Purchase, Delivery & site, Finance, People, Design), month grid and list.
+- Boxkart's own dates are read from the records, shown read-only, and open the page they come from: dispatch due,
+  quotations about to expire (order and manual), site ready for delivery, loads on the road, M2D site visits,
+  Fixio installations, customer follow-ups, lead follow-ups, invoices due, supplier bills due, goods due on
+  purchase orders. A login sees only the dates of pages it may open.
+- A team adds its own task, meeting, deadline or note (date, time, note). It shows on the team's calendar and on the
+  Master calendar. Mark done, open again, remove: by the person who added it or the office.
+- Bell in the top bar of every office page: new alerts, what is due today and what is overdue (from the calendar),
+  with a count; each line opens its page.
+TESTED (9 browser checks): grid of whole weeks; today marked; an added task on today; bell count and list; Purchase
+  calendar shows only purchase items; mark done; a lead follow-up opens the lead; a production login sees no
+  finance or lead dates; another login cannot remove someone's entry. Fresh install = upgrade (150 tables, 1,753
+  columns). 138 pages crawled.
+DIFFERENT FROM THE HTML
+- The HTML's calendar is a separate embedded app (month, list, notes board and task board). Here it is a PHP page
+  with month and list; the notes board and the task board are not built.
+- The bell is not on the engine screens (Box builder, Cost management, Production Planning, Fixio, Partners), which
+  have their own top bar.
+- The client's bell is the engine's own and was not changed.
+NOT TESTED: a month with hundreds of entries; phone width (the grid shrinks to dots under 820 px, by CSS only).
+
+PHASE 69 · ATTENDANCE, MOVEMENT AND THE DAILY REPORT (17 Dec 2026, phase69.sql: new att_days) — plan step 9:
+DONE for attendance, movement and the daily report; client daily updates NOT DONE
+- Check in / Check out in the top bar of every office page, for every team login, once a day. The phone's place is
+  asked for and saved with it; if the phone refuses, the check-in is saved without the place.
+- People > Attendance: the day (who, in, out, time at work, where), the Month (a grid of days, days present and
+  hours), and the Movement map: every place saved on the day (check-ins, check-outs, Fixio trip points) drawn at
+  its true place on a plain grid, numbered, each opening Google Maps. The office sees everyone; another login sees
+  its own days and not the movement.
+- Home > Dashboards > Daily report (office): one day in figures - sales, money in, factory and delivery, purchasing,
+  team - for any day, with Print and a WhatsApp text.
+TESTED (13 browser checks, 12 pass; the 13th counted the menu's own icon circles, the grid itself was looked at):
+  check in with a place; second check-in refused; check in with location refused by the browser; check out from
+  another place; day, month and movement pages; daily report sections and figures (12 orders received, 2 goods
+  received notes, Rs 50,000 paid to suppliers, 2 of 3 checked in); WhatsApp text; a designer sees only own row,
+  not the movement, not the daily report. Fresh install = upgrade (151 tables, 1,765 columns). 144 pages crawled.
+DIFFERENT FROM THE HTML
+- The HTML draws street maps (Leaflet, OpenStreetMap) and falls back to a plain grid; PHP has the plain grid only.
+- Site labour attendance and labour cost (HTML v222) are not built.
+- Loads dispatched and received, M2D visits and material movement are not on the movement map (no place is saved
+  for them in PHP).
+NOT DONE: client daily updates (posted to each client's portal and sent on WhatsApp or email). The client page that
+  shows them is the engine's; it needs its own bridge.
+NOT TESTED: a real phone asking for the place; the check-in button is not on the engine screens.
+
+PHASE 70 · PEOPLE: EMPLOYEES, LEAVE, PAYROLL, RESPONSIBILITIES (17 Dec 2026, phase70.sql: new hr_employees,
+hr_leaves, hr_payroll, hr_payroll_rows, hr_pay_adj, hr_kras, hr_reviews, hr_holidays) — plan step 10: DONE
+- People > Employees: every team login becomes an employee once (EMP-001...); people without a login are added by
+  hand. Department, designation, joining date, monthly salary, PF and ESI, emergency contact, left and last day.
+- Home > My work > My leave (every login): balance of casual 12, sick 12, earned 15 days a year and leave without
+  pay; apply (kind, dates, half day, reason); own requests with the answer; own responsibilities and last review.
+  A request raises an alert to the super admin, admin and HR.
+- People > Leave: approve, refuse (a note is needed) or cancel; enter leave for someone without a login. Sundays
+  and holidays are not counted; overlapping requests and more than the balance are refused; nobody but the super
+  admin decides their own leave.
+- People > Payroll: the HTML's arithmetic (hrPayRows265). Working days leave out Sundays and holidays; present days
+  from Attendance; paid leave is paid; loss of pay = leave without pay + extra days HR enters (+ days with no
+  check-in when that switch is on); gross = salary x pay days / working days; PF 12% of basic (50% of gross, basic
+  at most 15,000); ESI 0.75% for salaries up to 21,000; other deduction; net. Extra days and deductions per
+  employee, finalise after the month ends (figures are then fixed), mark paid, open again before paid, CSV.
+- People > Responsibilities and performance: weighted responsibilities per employee and reviews scored 1 to 5
+  (the weighted average is the score).
+- Settings > Company > Holidays. New role HR & Admin (People, attendance of everyone). Payroll opens for the super
+  admin, HR and accounts.
+TESTED: 3 logins became employees; salaries set; holiday 14 Nov; a designer's request for 10-11 Nov (2 days) with an
+  alert; an overlap, a Sunday and 30 days of earned leave refused; a designer cannot open People; approval; leave
+  without pay entered; payroll of November 2026 equal to the figures worked by hand (24 working days; designer:
+  loss of pay 1, 23 pay days, gross 17,250, PF 1,035, ESI 130, net 16,085; admin: 30,000, PF 1,800, net 28,200;
+  with 500 deducted 27,700; with the attendance switch on, designer loss of pay 22 and gross 1,500); the running
+  month cannot be finalised; finalise, mark paid, CSV; responsibilities 60/40 and a review 4 and 3 = 3.60.
+  Fresh install = upgrade (159 tables, 1,835 columns). 153 pages crawled.
+DIFFERENT FROM THE HTML: PAN and bank account are not kept (left out on purpose: identity and account numbers);
+  leave kinds and their yearly days are fixed in the code, the PF and ESI figures are settings without a page yet.
+NOT TESTED: an HR & Admin login end to end (no such login in the test data; the rules were tested as super admin,
+  designer and production); payslips are not printed (the HTML has none either).
+
+PHASE 71 · CASH FLOW AND BUDGET, MACHINES, APPROVALS (17 Dec 2026, phase71.sql: new fin_budget, fin_expenses,
+mc_machines, mc_alloc, mc_log) — plan step 11: DONE
+- Finance > Cash flow: 13 weeks from this Monday. In: order payments due now, order balances at the date needed
+  (or 14 days ahead), open manual invoices at their due date, job work invoiced and not received. Out: supplier
+  bills at their due date, purchase orders not billed yet, salaries at month end (the finalised payroll when there
+  is one). Overdue is counted in this week. The cash in hand and bank is entered by hand. Every line opens its record.
+- Finance > Budget: a monthly amount per cost head (7 heads) against spent: supplier bills (materials), finalised
+  payroll (salaries) and other expenses entered on the page. Month by month.
+- Production > Machines: machines with hours a shift and shifts a day; the week's hours against capacity (80% and
+  over are marked); book an order or job card for hours on a day; closed days and machines that are down are
+  refused, over capacity is allowed with a warning; service and breakdown log (breakdown = down with an alert,
+  service done = next service in 30 days). The office and the production supervisor change; production sees.
+- Home > Approvals (every login): what waits for this login's decision, oldest first, with who decides and a target
+  in days: order approval, client cancel request, payment to check, refund to pay, design check, supervisor
+  sign-off, login request, partner and Fixio registration, material rate, leave. Filter by kind and past target.
+- New access area Finance: super admin, admin, accounts.
+TESTED: cash flow totals added by hand (in 2,97,082 this week = 5 orders + 1 job work; out 1,85,568 = 3 months of
+  salaries + 1 bill; lowest balance 4,75,076); budget 1,60,000 against 72,250 with two heads over; an expense under
+  Salaries refused; remove; two machines; 6 h of 16 booked; 9 h of 8 warned; Sunday refused; unknown order refused;
+  breakdown (alert, booking refused), service done (next service +30 days); a production login that is not a
+  supervisor sees and cannot change, and cannot open Finance; Approvals 35 items = the 7 counts in the database.
+  Fresh install = upgrade (164 tables, 1,871 columns). 163 pages crawled.
+DIFFERENT FROM THE HTML: job work invoices are added to money in; a breakdown raises an alert; in Approvals "price
+  change asked" and "box design to approve" are left out (the PHP has no such waiting state: a designer's box goes
+  live when saved), and "cost change" is the material rate request of phase 64.
+NOT TESTED: an accounts login (none in the test data).
+
+PHASE 72 · MATERIALS & BRANDS, MATERIAL OPTIONS PER BOX, LEGS RULE (17 Dec 2026, no SQL) — plan step 12: DONE
+- Products & pricing > Specifications > Materials & brands (mat_brands.php, super admin): the HTML's own v266 page
+  on the engine. Client view, Materials (boards, back sheets, inside and outside finishes, edge bands, handles,
+  hardware brands: name, thicknesses, purchase price, rate, warranty, brands, shades; add, edit, remove, restore),
+  Brands, Shades.
+- Stored in MySQL: the material list (engine_store b360-mats-v1) and the brand and shade list (b360-matm266-v1).
+  e.php now puts both lists in front of the engine on every request, so the office screens, clients, partners and
+  visitors all start with the database's lists and never with an old copy kept in a browser.
+- A material added there gets its purchase price as lines in cost_rates (one per thickness), named after it, shown
+  in Costing and rates and linked to the Material master of phase 61. So a new board is priced like every other:
+  purchase price > costing > box price, and a later vendor rate change follows the approval flow of phase 64.
+- Clients receive the new material with selling rates only (overhead and margin folded in, as for every rate).
+- Material options per box and per unit (thicknesses, brands, shades a model is really made in): saved with the
+  model by the Box builder as before; they reach the client.
+- Legs rule of the costing sheet ("a leg set comes with every box" or "only when Boxkart supplies the hardware")
+  is now saved (setting cost_legs) and sent to every browser. It was lost on reload before.
+- The v266 costing sheet was compared line by line with cost_rates: no other line is missing.
+TESTED in the browser: the page opens with no script error; a brand, a shade and a board (16 and 18 mm, purchase
+  price 4,200) added through the page's own forms: 2 cost lines (3,733 and 4,200) with names, linked to the master;
+  after a reload everything is still there. Client login: the board, brand and shade are offered; four boxes priced
+  in the new board give the same price in the office and for the client (BU-1S 5,740, BU-2S 7,880, BU-3D 8,860,
+  WU-2S 6,570; standard 4,980 / 6,870 / 7,750 / 5,800); the client's page holds the folded rate 5,313, not 4,200.
+  A box limited to two boards, 18 mm and one brand: the same limit at the client. MDF removed: gone for the client,
+  restored again. Legs rule changed: saved, same at the client, put back. The other five office engine screens
+  start. A production login cannot open the page or save the lists. 164 pages crawled.
+NOT TESTED: an order placed by a client in a newly added material, end to end; Apache or Nginx.
+NOTE: e.php now reads the engine file into memory for each request that is not answered from the browser's cache
+  (about 6 MB); PHP's memory_limit must allow it (the usual 128M does).
+STILL OPEN from the plan: the HTML's separate Material Management app; client price from Cost management (option A).
+
+PHASE 73 · NEW PUBLIC HOME PAGE, BOX SHOP AND BASKET, POLICY PAGES (18 Dec 2026, no SQL) — plan step 13: first part (the rest is phase 74)
+- home.php is now the HTML's v224-v259 page: white header (Order box units, How it works, Ways to order, Contact,
+  phone, Request a login, Login); dark green top with the 2D kitchen drawing and the same boxes in 3D, the nine
+  numbered boxes with their actual prices and "Add all these boxes to your basket"; the five ways with their
+  auto-playing demos (the carousel as before); the box shop; Five ways to order; What is a Boxkart box?; How
+  Boxkart works in five steps; Material Mart and Partner Network; Talk to us; footer. Look and markup were taken
+  from the HTML itself (its CSS rules and pictures; pictures are files in assets/home).
+- Box shop: categories with counts, search, 2D or 3D pictures, every standard size of a box to choose, the actual
+  price at that size from the price list (box_prices, default specification, with the price adjustments), Add that
+  turns into a quantity stepper, 12 boxes at a time.
+- Basket for visitors: bar (count, total before GST, View basket, Place order), side panel (lines, quantity, remove,
+  empty). Kept on the device only (localStorage bk-basket, the HTML's own form). Place order asks for the login;
+  after login the Box Units page moves the basket into the client's draft quote (never the sample quote), opens
+  the quote and empties the basket. Request a login keeps the basket.
+- policy.php: Terms of use, Privacy policy, Refund and cancellation (the HTML's v237 texts; firm name, address,
+  phone and the 80/20 payment come from Company details and the order advance setting). Linked from the home page
+  footer and the footer of the other public pages. The line "Prices are per box, before GST. Delivery is from our
+  Coimbatore factory." is gone from the footers, as in v237.
+- Switches kept: Show prices to the public off = no price, no Add, no basket (and no price data in the page);
+  a way to order switched off = its tab and its card are gone; Material Mart public off = "For clients, after login".
+- A logged-in client who opens home.php goes to the app, as in the HTML.
+TESTED in the browser: page opens with no script error at 1366 and 390 wide (no sideways scroll); size change
+  moves the price (BU-1S 450 wide 4,980, 600 wide 5,760); Add, stepper, category (wall 9), search (sink 5), Show more;
+  the kitchen adds 9 boxes (44,660); panel lines, remove, totals; Place order > login > "9 boxes from your basket
+  added to your quote", 8 lines in Quote 1 with the right sizes, still there after a reload, basket empty; every
+  link on the page answers 200; the three policies have no empty placeholder; switches as above. 168 pages crawled.
+NOT DONE in this step (still open from step 13):
+- A page of its own for each way to order (v229): the cards and Step 3 buttons open that way's tab in the carousel.
+- The language button (Tamil and others) of the HTML's public page.
+- New demo pictures: the carousel still plays the pictures captured from the old screens (old watermark).
+DIFFERENT FROM THE HTML: the headline comes from Settings > Public site (the HTML's is fixed); "Try the demo logins"
+  is left out (a live site has none); prices are the PHP price list's, so they differ from the HTML's sample rates;
+  two boxes without a 2D picture show their 3D picture or a placeholder; Talk to us also has Send an enquiry.
+NOTE: the policy texts are the HTML's drafts ("Draft for legal review" there). The lead times, warranty years and the
+  60-day rule in them are fixed text and must be read and corrected by the company before going live.
+
+PHASE 74 · A PAGE FOR EACH WAY TO ORDER, SIX LANGUAGES, NEW DEMO PICTURES (18 Dec 2026, no SQL) — plan step 13: DONE
+- way.php?k=room|box|cutlist|drawing|m2d (the HTML's v229 pages): Home and the path, the five tabs (its own marked,
+  the arrows go to the next way's page), the way's slide with its auto-playing demo, the way in detail (six points),
+  prices, timing and delivery, four questions, the login band, the other ways, Talk to us, footer. On the home page
+  the carousel tabs, the Five ways to order cards and the Step 3 buttons open these pages; the carousel arrows still
+  turn the slides in place. A way that is switched off has no page. A logged-in client is sent to the app.
+  The advance and balance, GST, the custom size percentage, the number of boxes and categories are filled from the
+  settings and the box list.
+- Language button on the public pages (home, way pages, policies' header): English, Tamil, Hindi, Malayalam,
+  Kannada, Telugu, the HTML's v256 list. The phrases were produced by the HTML's own dictionaries and translation
+  rules for every text of these pages (549 phrases a language, assets/lang/xx.json, loaded when chosen). Prices,
+  sizes and codes are not touched. The choice is kept on the device under the HTML's key b360-lang, so the client's
+  Box Units page opens in the same language.
+- Demo pictures: the 60 frames of the five demos were captured again from the v266 HTML (Boxkart watermark, new
+  screens); the captions file is the v266 one.
+TESTED in the browser: the five pages open with no script error (6 points, 5 or 6 facts, 4 questions, 4 other ways
+  each; no sideways scroll at 390 wide); the demo plays; arrows, tabs, cards and pills lead where they should; an
+  unknown way goes back to the home page; each of the five languages translates headline, section titles, box names
+  and the basket, and English comes back exactly; the language is kept from page to page; on the home page in Tamil
+  186 visible texts are Tamil and 35 stay English. 173 pages crawled.
+STAYS IN ENGLISH: the captions inside the demos, the policy texts, texts typed in Settings (other than the standard
+  headline), two box names added in the Box list, and screen-reader labels of the Add buttons.
+DIFFERENT FROM THE HTML: the delivery answer does not quote the HTML's sample rates (1,200 and 40 a km); it says the
+  quote shows the exact charge. The lead times (5 and 15 working days) and the M2D visit fee and cities on these
+  pages are the HTML's fixed text: read them before going live.
+NOT TESTED: the Indian-language fonts (they load from Google Fonts, which the test machine cannot reach; the device's
+  own fonts were used).
+
+STEP 14 · FULL TEST OF 18 DEC 2026 (package of phase 74, no code change)
+- Fresh install (b360-full.sql alone) = upgraded database: 164 tables, 1,871 columns, same column signature.
+- A fresh, empty install was run as a site: login admin / Admin@123, all 173 addresses of the crawl list answer with
+  no PHP warning, notice or SQL error; the public home page lists 184 boxes with prices; 200 material master rows are
+  made on first use.
+- Upgraded test database: 173 addresses, no error. 291 PHP files pass the syntax check.
+- Browser: the six office engine screens start (order_view.php?id=16 does not, as on v219: that test order is used up);
+  office price = client price for all 185 box models in the four specifications (740 prices, 0 different); the
+  client's page holds neither overhead and margin nor a purchase price.
+- Tested in their own phases and not repeated today: order placing end to end, rate approval to price list, payroll
+  figures, cash flow totals, basket to quote, languages.
+WHAT IS LEFT OF THE BOXKART UPGRADE (owner's estimate basis: about 88% done, 12% left)
+ Waits for the owner's decision
+  a. Client price from Cost management's Price Master ("Clients pay this selling price", option A).
+  b. Taking a client's own material off the price of a box order: which materials, how much, when.
+  c. The three policy texts, the lead times and the M2D fee on the public pages: to be read and confirmed.
+ To build
+  d. Client daily updates: DONE in phase 75 (below).
+  e. The HTML's separate Material Management app: part 1 DONE in phase 76 (issue, returns, stock count, reports, order
+     material cost); what is still out is listed there.
+  f. Cost management dashboard, history, profitability and reports: DONE in phase 77 (below).
+  g. Calendar notes board and task board; site labour attendance and labour cost: DONE in phase 79 (below).
+  h. The row of tabs at the top of a page inside a menu entry: DONE in phase 81 (below); accountant export; material needs from
+     cutting plans: DONE in phase 80 (below). Purchase return to a supplier: DONE in phase 80. Vendor price comparison: DONE in phase 81.
+  i. Payslip, and a page for the PF and ESI figures and leave days: DONE in phase 78 (below). Accountant export (part of h): DONE in phase 78.
+ Before go-live (cannot be done from here)
+  j. A run on the real server (Railway), on PHP 7.0, behind Apache or Nginx, on a phone, with real WhatsApp numbers.
+
+PHASE 75 · CLIENT DAILY UPDATES (18 Dec 2026, phase75.sql: new client_updates) — the open part of plan step 9: DONE
+- Sales & CRM > Customers > Client daily updates (client_updates.php): for a day, every client with news (or, on a
+  switch, every client with open work). The text is written by the program as in the HTML: each open order with its
+  step in the client's words, "Today:" what Boxkart did on it that day, "Next:" what comes next (who is waited for,
+  the amount due, the planned dispatch date); Fixio work orders with their status and visit day. The office edits the
+  text, posts one or all ticked to the portals, or posts and opens WhatsApp with the text written.
+- "Today" lines come from the order history of that day, without the client's own steps and without Boxkart's working
+  notes (design queries, price checks, factory problems, job cards). No cost or margin is in the text.
+- Client portal > Daily updates (portal_updates.php): the notes, newest first; the menu shows the number not read.
+- Settings on the page: post by themselves after a time, and whether the page lists only clients with news. PHP has no
+  clock of its own: the automatic posting runs on the first page an office login opens after that time, once a day,
+  for clients with news that were not posted by hand.
+TESTED: text for a client with 15 open orders; a Boxkart step shown, a design query and the client's own step left
+  out; an empty text refused; post; a client id without a login refused; the client sees "Daily updates (1)", the
+  note, then no count; a client cannot open the office page; post again (count 2, unread again); WhatsApp opens
+  wa.me with the edited text; automatic posting ran once and not twice; a production login is refused.
+  Fresh install = upgrade (165 tables, 1,880 columns). 176 pages crawled.
+DIFFERENT FROM THE HTML: no email button (a client account has no email address in PHP); drawing and M2D requests are
+  orders here, so they appear as orders; Material Mart orders are not listed; the HTML posts by itself while a team
+  member has the page open, PHP on the next office page view after the time.
+NOT TESTED: WhatsApp on a phone.
+
+PHASE 76 · MATERIAL MANAGEMENT, PART 1 (18 Dec 2026, phase76.sql: new mi_slips, mi_lines, sc_counts, sc_lines; counters
+mi_slip MI-, sc_count SC-)
+The HTML's Material Management app is a separate program of 32 screens with sample data kept in memory. Its parts that
+PHP already had before this phase: material list, categories and brands (Material library, Materials & brands), price
+master and price history (Material master), vendors, purchase orders, material inward, purchase entry and payments
+(Purchasing), stock, approvals of rate changes, material costing (Costing and rates). This phase adds the store work:
+- Purchasing & stock > Store > Material issue (stock_issue.php): an issue slip MI-yymmnnn takes materials out of the
+  store for an order in production, a job card or factory use: date, who took it, note, up to 8 materials. A return
+  slip puts back what comes from the floor. More than the stock is refused and nothing is saved. Each line keeps the
+  purchase rate of its day; the slip prints as a document with two signatures. Low stock is warned.
+- The value of the slips of an order, less returns, is that order's material cost: shown on the order page for
+  logins that may open the store (with "New issue slip" for that order) and in the report. The client never sees it:
+  the order history line is one of Boxkart's working notes.
+- Purchasing & stock > Store > Stock count (stock_count.php): a count sheet SC-yymmnnn of the whole store or one
+  category, printed, counted, entered (an empty line is not changed), saved as often as needed, then posted by the
+  super admin or admin. Posting corrects the stock to what was counted, against the stock of that moment, and
+  records each difference with its value. One open count per part of the store.
+- Purchasing & stock > Store > Stock reports (stock_report.php): stock value by material; movements between two dates
+  by kind with value in and out; material cost by order against the order's value; material used between two dates.
+TESTED: issue 4 sheets to an order (17,600); more than the stock refused; no lines refused; an order that is not being
+  made refused; return 1.5 (6,600); factory use 1; stock 49.5 > 46; order material cost 11,000 = 23% of the order;
+  stock value on the report = the database (2,76,005); count sheet of 131 lines; a second open count refused; a slip
+  made after the sheet and before posting is kept (44 counted against 45, not against 46); differences -1 and +1,
+  value -1,320; a posted count cannot be posted again; a designer cannot open the three pages; the client's order
+  page shows nothing of it. Fresh install = upgrade (169 tables, 1,920 columns). 186 pages crawled.
+STILL OUT of the HTML's Material Management app
+- More than one store and transfers between stores and sites (PHP keeps one store).
+- BOQ of a project and consumption rules, material packages, alternatives, room and work type mapping.
+- Quotation requests to vendors and price comparison between vendors; vendor mapping per material.
+- Purchase return to a supplier; QR labels; import of materials from a file.
+- Its own approval steps for issues, and its report pack beyond the four reports above.
+NOT TESTED: the printed slip and count sheet on paper.
+
+PHASE 77 · COST DASHBOARD, COST SHEETS BY ORDER, PROFITABILITY, COST REPORTS (18 Dec 2026, no SQL) — the open part of
+plan step 3
+- The Cost management page now hands every client's box orders from MySQL to the engine (cost_engine_clients), so the
+  HTML's own four screens work on real orders: Cost dashboard (total cost and its nine components, by product, B2B
+  against B2C and dealer, monthly trend), Cost sheets by order (each order costed with the rates in force on its
+  date; a sheet opens with every component, its working and its source; revisions, overrides and actual costs),
+  Profitability (billed value against cost by order, product and customer type) and Cost reports (with CSV).
+- Menu, Cost management: Cost dashboard, Cost masters, Cost sheets by order, Profitability, Cost reports. The page's
+  top bar has the same links, with Price build-up. The status line says how many orders are costed.
+- Saved revisions of cost sheets are kept in MySQL (engine_store b360-cmx-sheets-v1), as the masters already were.
+- Still super admin only. Clients receive none of it. "Clients pay this selling price" stays off.
+TESTED in the browser: 10 box orders costed, no script error; dashboard totals read from the engine (cost 2,62,345,
+  billed 1,91,954) and the billed value of each order equal to its value before GST in MySQL; history lists the 10
+  orders, a sheet opens; a revision saved, still there after a reload; the top bar links change the screen; the
+  Fixio P&L and Quotes and invoices neighbour tabs (no PHP data behind them here) are hidden; the other five engine
+  screens start; a production login is refused. 190 pages crawled.
+READ THIS: the cost figures come from the cost masters. They still hold the HTML's sample values (administrative,
+  platform, design, transport and installation costs), which is why the test orders show a loss. Enter the company's
+  own figures in Cost masters before reading the dashboard.
+NOT COSTED: 27 orders of the test data: orders made before the Box Units screens, and drawing, M2D and cutlist
+  requests (they have no box lines of the engine). The material cost of phase 76 (store slips) is a separate, actual
+  figure on the order page and in Stock reports; the engine's sheet works from rates.
+
+PHASE 78 · ACCOUNTANT EXPORT, PAYSLIP, LEAVE AND PAYROLL SETTINGS (18 Dec 2026, no SQL)
+- Settings > Data & backup > Accountant export (acc_export.php; super admin, admin, accounts), the HTML's v222 page:
+  for this month, last month, the financial year or chosen dates, every sales invoice (box orders dated the day of
+  dispatch, invoices made in Boxkart, job work invoices), receipt and refund confirmed with the bank, supplier bill,
+  supplier payment and other expense, as five files: Tally ledgers (XML, imported first), Tally vouchers (XML, in
+  Tally's import format: a debit is ISDEEMEDPOSITIVE Yes with a negative amount), sales register with GST,
+  receipts and payments, purchase register (CSV for Excel). Ledger names are set once on the page. Every voucher is
+  checked to add to zero; the page warns and says not to import if one does not. Each download is in the activity log.
+- Payslip (my_payslip.php) of a finalised payroll month: days, basic and allowances, PF, ESI, other deduction, net,
+  paid or not. HR, accounts and the super admin open anyone's from People > Payroll; every login opens its own from
+  Home > My leave > My payslips, and only its own.
+- People > Leave and payroll settings (people_settings.php): casual, sick and earned leave days a year, basic pay
+  share, PF % and ceiling, ESI % and ceiling. A finalised payroll keeps its figures.
+TESTED: both Tally files are well-formed XML; 14 vouchers of the financial year (4 sales, 8 receipts, 1 purchase,
+  1 payment), each adds to zero, every ledger used is in the ledgers file; the three registers open with the right
+  columns and figures equal to MySQL; ledger names saved and used in the file; a one-paisa rounding difference on
+  one invoice found and fixed (round off is now the balancing figure); payslip of November = the payroll row (gross
+  17,250, PF 1,035, ESI 130, net 16,085); a designer sees only their own payslip even when asking for another's;
+  leave days changed to 10 and seen in My leave; 999 refused; a designer cannot open the export or the settings.
+  196 pages crawled.
+DIFFERENT FROM THE HTML: job work invoices and other expenses are added; Material Mart sales and Fixio jobs are not in
+  the files yet; the purchase register has the bill total only (a supplier bill in PHP is entered as one amount, so
+  there is no input GST split and no Input GST ledgers); salaries are not in the Tally files.
+NOT TESTED: an import into a real Tally company. Ask the accountant to try one month on a test company first.
+
+PHASE 79 · CALENDAR NOTES BOARD AND TASK BOARD; SITE LABOUR ATTENDANCE AND LABOUR COST (18 Dec 2026, phase79.sql:
+cal_events gets status, stage, priority, category, owner, client, place, dept, work, progress, ref_no; new site_att,
+site_rates; counter cal_task TK-)
+Calendar (the HTML's Activity Calendar: Notes Board, Task Board)
+- calendar.php has four views: Month, List, Notes Board, Task Board. includes/cal_board.php draws the two boards.
+- Notes Board: every team entry in five status columns. Task Board: tasks in seven stages, the eight totals, Kanban
+  View and Table View (All / Overdue / Upcoming / Completed tabs, search), Task Summary, Today's Schedule, Team
+  Productivity by department, Upcoming Deadlines. The names, columns and colours are the HTML's.
+- A card moves by drag and drop or by the list on the card. Stage, status, progress and the done mark are kept in
+  step by one function (cal_move): Completed = 100% and done; QC Review and In Progress = In progress; Waiting
+  Material and Waiting Client = On hold.
+- One form adds and changes an entry (calendar.php?edit=N); the fields follow the kind (task or other).
+- A task is numbered TK-0001 onwards. Entries made before this phase keep working; old tasks get a number when saved.
+- Who may change an entry: the person who added it, the person it is given to (by name), or the office.
+Site labour (the HTML's "Site attendance and labour cost")
+- site_att: one row for each check-in (who, job, time in and out, place if shared, the rate kept at check-out, who
+  closed it). site_rates: the hourly rate of each person. includes/lab_lib.php.
+- Fixio technician app (fxt.php): the HTML's own Site attendance card on each open job now saves to MySQL
+  (fxt_action.php att_in, att_out). A technician is sent hours only: never a rate or a cost.
+- Site work (site_work.php): the same card on each order for the signed-in team member (site_att_action.php).
+- People > Site labour (labour.php, labour_action.php): Today / This week / Last week / This month; on site now with
+  "Check out now" (office only); the points on the grid; by person; register (first 200, CSV has all); hourly rates
+  (office, HR, accounts).
+- Fixio Project P&L: the site labour of a job is in "Other expenses and site labour" (the HTML's own screen, fed with
+  the entries and rates from MySQL).
+- Movement map of People > Attendance also shows site check-ins and check-outs.
+- A team member who checks in at a site is checked in for the day; the last site check-out of the day ends that day.
+TESTED (test machine only)
+- Calendar: task and note added with every field; progress 150 refused; a task dragged in a real browser to Accepted;
+  moved to QC Review, Completed (100%, done by, bell follows), back to In progress; a note refused on a task stage and
+  moved to Postponed; progress 100 in the form completes the task; a production login could not move another
+  person's task and saw the form read-only; a database without phase 79 shows "import phase79.sql" on the boards
+  and still adds entries the old way; phase79.sql run on a database holding an old task set its stage.
+- Site labour: technician checked in from the app in a real browser (place saved) and out (3 h 30 m); a second
+  check-in refused while one is open; a job not theirs refused; no rate: hours counted, cost "—"; rate 150: ₹525;
+  a later check-out closed by the office at 150 and the rate changed to 200: 2 h × 150 + 3.5 h × 200 = ₹1,000;
+  rate 99,999 refused; Fixio P&L of that job: 14,900 − 7,600 − 450 − 1,000 = ₹5,850 (39.3%);
+  a team member on an order: check-in, refused at a second order, refused on an order not at a site, check-out
+  1 h 30 m, ₹180 at ₹120; the day's attendance row made and closed; a production login cannot open the page, set a
+  rate or check in at a site; CSV equals the page.
+- Fresh install = upgrade (171 tables, 1,952 columns). 207 addresses crawled, no error.
+DIFFERENT FROM THE HTML: completed cards leave the boards after 60 days (they stay in Month and List); a card has no
+  checklist, comment or attachment counters (the HTML's are sample numbers, it stores none); no right-click menu;
+  HR and accounts can also see the page and set rates (the HTML: super admin and admin); the register has a CSV;
+  the site labour of a box order is shown on Site work, not yet put into the order's cost sheet.
+NOT TESTED: GPS on a phone at a real site; Railway; PHP 7.0; a Site fitter login end to end (tested with the admin
+  and a production login).
+
+PHASE 80 · MATERIAL NEEDS FROM THE CUTTING PLANS; PURCHASE RETURNS WITH A DEBIT NOTE (18 Dec 2026, phase80.sql: new
+pur_returns, pur_return_lines; counter pur_ret DN-)
+Material needs (the HTML's purNeedRows)
+- purchasing.php?tab=needs: "Board sheets needed" above the low-stock list, with the four totals of the HTML (orders
+  waiting to be cut, board sizes short, low stock, open purchase orders).
+- The cutting plan is worked out by the Boxkart engine itself (jcPack, the nesting of Production Planning) in a frame
+  that is not shown, from the orders of MySQL in design check or production with no "cut" scan. The page then sets
+  the sheets against MySQL stock and open purchase orders. Nothing is stored: it is worked out each time.
+- Matching a board to the library: cost line (board.bwr|18) -> Material master -> library options of the same master
+  material (pur_cut_map). No library item on that master: "Link a library material" opens the Material master.
+- The purchase order takes both ticked kinds; a library option ticked in both lists becomes one line with the sum.
+Purchase returns (the HTML's Material Management: Purchase Return)
+- pur_returns, pur_return_lines; pur_return.php (choose the order, the form, the debit note document);
+  purchasing.php?tab=ret (list, totals, All / Open / Closed); pur_return_csv.php (the HTML's Purchase Return Report).
+- A line can go back up to what was received less what was already returned, and only while it is in stock.
+- Stock: kind "pret" out (Returned to the supplier), "prep" in (Replacement from the supplier), in the stock ledger.
+- Money: an open debit note is taken off "Boxkart owes" on the supplier. Closed as set against a bill: that bill's due
+  falls (pur_bills, the payment limit, cash flow and the calendar all read the same figure). Refund: closed with its
+  reference. Replaced: stock back in, nothing owed changes.
+- Posting: anyone who can open Purchasing. Closing a debit note: the office only.
+TESTED (test machine only)
+- Needs: one order waiting (ORD-2612090): BWR 18 mm 6 sheets, 5 in stock, short 1; two boards with no library item
+  show the link; purchase order drafted from the page in a real browser; an empty database shows "No orders are
+  waiting to be cut"; page ready in about 2.5 seconds.
+- Returns: 30 of 20 refused; no reason refused; a future date refused; 3 sheets at 3,100 + 18% = debit note 10,974,
+  stock 20 -> 17; supplier owed 41,568 -> 30,594; refund without a reference refused; set against bill INV-9001: due
+  30,594, a payment of 35,000 refused; second return replaced: stock back, earlier date refused, cannot be closed
+  twice; third closed as refund; CSV = the page; stock ledger names both movements; a production login can post a
+  return and cannot close a debit note.
+- Fresh install = upgrade (173 tables, 1,979 columns). 214 addresses crawled, no error.
+DIFFERENT FROM THE HTML: a return is always against a purchase order (the HTML also allows one without); material
+  entered as free text on an order (not in the library) is not in stock, so it cannot be returned here; no "taken
+  from" location (PHP has one store); debit notes are not in the Tally files yet; a refund received is not in the
+  cash flow page.
+NOT TESTED: the sheet counts against a real day of cutting; Railway; PHP 7.0.
+
+PHASE 81 · THE ROW OF TABS AT THE TOP OF A PAGE; SUPPLIER PRICE COMPARISON (18 Dec 2026, phase81.sql: new pur_quotes)
+Menu and tabs (the HTML's v260 menu: "pages that do one job sit under one menu entry and open from a row of tabs")
+- includes/header.php: the menu list itself is unchanged (the same pages, the same rules of who sees what). It is
+  now drawn as one line for each entry; the entry opens its first page the login may open; the pages of the entry
+  are a row of tabs above the page, with the page in use marked. Counts (alerts, rate approvals) show on both.
+- A group without entries (Job work, Cost management, Messages) is one entry. An entry with one page has no row.
+- An entry holding a full-screen engine screen is left opened out in the menu (those screens do not use the header).
+- purchasing.php, attendance.php and people.php no longer draw their own row when the menu's row is there.
+Price comparison (the HTML's Material Management: Price Comparison)
+- pur_quotes: one row for each quote typed in. purchasing.php?tab=cmp (includes/pur_compare.php), pur_compare_csv.php,
+  actions quote_add, quote_del (office), po_from_quote.
+- Lowest first; an expired quote and a supplier not in use cannot be the pick or be ordered from; only a supplier's
+  latest quote can be ordered from; the quantity must reach the minimum order; goods due = today + delivery days.
+TESTED (test machine only)
+- Menu: for the super admin every page of the menu list (134) is reached from the menu or a row of tabs, exactly one
+  menu line and one tab are marked on each; a production login (42 pages) and a designer login (19) were walked
+  through the menu and tabs with no error; screens checked at 1366 wide.
+- Comparison: three suppliers, 2,950 (12 days), 3,050 (5 days), 3,100 (3 days, before 3,200): lowest = 2,950, the
+  pick = 3,050 with the reason shown; rate 0 and a future date refused; below the minimum order refused; an older
+  quote refused; an expired quote refused; PO-2612004 drafted at 3,050 + 18%, goods due in 5 days; CSV = the page.
+- Fresh install = upgrade (174 tables, 1,991 columns). 218 addresses crawled on the test data and on an empty fresh
+  install, no error.
+FOUND, NOT NEW: a few menu lines show for a production login whose page then sends it back (Messages, M2D slots,
+  Material orders, New order, Assisted submission, Order payments). The same was true of the old menu; the page's
+  own rule is stricter than the menu's. To tidy in the next phase.
+DIFFERENT FROM THE HTML: the HTML's BOQ > RFQ > supplier quote form on a link > award is not built; quotes are typed
+  in by Boxkart. The comparison is on the quoted rate before GST: no freight, credit or quality adjustment.
+  "Find a page" is not built.
+NOT TESTED: the menu and the row of tabs on a phone; Railway; PHP 7.0.
+
+PHASE 82 · MENU FOLLOWS EACH PAGE'S OWN RULE; FIND A PAGE; DEBIT NOTES IN THE ACCOUNTANT EXPORT (18 Dec 2026, no SQL)
+- includes/header.php: $__page_ok hides a menu line when the page's own rule would refuse the login (the list found
+  in phase 81, plus Box builder and Sheets and panels for a designer). No page's own rule was changed.
+- "Find a page" (the HTML's): a search box above the menu over every page the login may open, tabs included.
+- includes/acc_lib.php: Debit Note voucher for each purchase return; Receipt for a refund; a Purchase voucher
+  (DN-…-R) when the material was replaced; acc_export.php counts debit notes; the purchase register shows them.
+TESTED (test machine only)
+- One login of each role (admin, accounts, production design, production, dispatch, site fitter, HR, designer) was
+  walked through every menu line and every tab: 122, 20, 28, 36, 27, 12, 17 and 17 pages, none sent the login back,
+  no error. (Test logins made in the test database only.)
+- Find a page: "supplier" lists Suppliers and Supplier bills; "price comp" + Enter opens Price comparison; a
+  production login does not find Payroll.
+- Export for December: 11 vouchers, each adds to zero; DN-2612001 10,974, DN-2612002 7,316 and its replacement
+  voucher, DN-2612003 3,658 and its refund receipt; the supplier's ledger is in the ledgers file; purchase register
+  and receipts register show the same figures.
+- 218 addresses crawled, no error. 314 PHP files pass the syntax check.
+DIFFERENT FROM THE HTML: a debit note is one amount on the Purchases ledger, like a supplier bill here (no input GST
+  split); the refund is put on the main bank ledger (the page does not ask how it was paid).
+NOT TESTED: an import into a real Tally company; Railway; PHP 7.0.
+
+WHAT IS LEFT AFTER PHASE 82
+ Waits for the owner: (a) client price from the Price Master, (b) client's own material off a box order's price,
+   (c) policy texts, lead times and M2D fee to be confirmed.
+ Optional: site labour into a box order's cost sheet; input GST split on supplier bills; Material Mart and Fixio sales
+   and salaries in the Tally files; client email; the HTML's BOQ > RFQ > award; multi-store, QR labels, import.
+ Before go-live: a run on the real server (Railway), PHP 7.0, Apache or Nginx, a phone, real WhatsApp, a Tally import.
+
+PHASE 83 · SITE LABOUR IN THE ORDER COST REPORT; GST INSIDE SUPPLIER BILLS (18 Dec 2026, phase83.sql: pur_bills gets
+taxable, gst_amount, igst)
+- stock_report.php?tab=orders is "Material and labour by order": material from the store, site labour, both, order
+  value, share. order_view.php shows the site labour of the order. Cost only for logins that may open Site labour.
+- purchasing.php (Supplier bills): "Of which GST"; purchasing_action.php checks it is less than the amount.
+  Purchase order > "Book the supplier's bill" fills the amount and the GST from the order.
+- includes/acc_lib.php: Purchase voucher with Input CGST / SGST / IGST; three new ledger names in the settings of the
+  export; purchase register with the split; debit note with its GST when the supplier's bills carry GST.
+TESTED (test machine only): order ORD-2612015 shows site labour 1 h 30 m, ₹180, 1% of the order; a production login
+  sees the hours and no cost; bill 11,800 with GST 1,800 = taxable 10,000 + CGST 900 + SGST 900; a supplier with a
+  Karnataka GSTIN: IGST 900.01; GST equal to the amount refused; a bill without GST stays one amount; 15 vouchers of
+  the month, each adds to zero; the input ledgers are in the ledgers file; debit note DN-2612001 split 9,300 + 837
+  + 837; a database without phase 83 keeps working (one amount). Fresh install = upgrade (174 tables, 1,994
+  columns). 218 addresses crawled, no error.
+DIFFERENT FROM THE HTML: the engine's own cost sheet of an order is not changed: site labour of a box order is in
+  the PHP report, not typed into the sheet's "actual" column. One GST amount for a bill (not one for each line).
+NOT TESTED: a real Tally import; Railway; PHP 7.0.

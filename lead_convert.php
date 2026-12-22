@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Leads · convert a lead to a client at any stage (the form). The lead stays open and keeps its stage. */
+/** Boxkart · Job Work · Leads · convert a lead to a client at any stage (the form). The lead stays open and keeps its stage. */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

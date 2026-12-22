@@ -1,10 +1,11 @@
 <?php
 /**
- * B360 · Fixio technician app: every step a technician, supervisor or quality inspector can take (JSON)
+ * Boxkart · Fixio technician app: every step a technician, supervisor or quality inspector can take (JSON)
  *   go at loc     start the trip, reached the site, share the location     work    start the work
  *   chk           tick the checklist            proof   before / after photos and video         day     today's update with photos
  *   send          send for quality check or ask the customer to approve     qc      pass, or send back for rework
  *   otp           complete the job with the customer's completion code
+ *   att_in att_out  check in at the site of a job, and out again (site labour attendance)
  * A person reaches only the jobs they are on, and each step only in the status the HTML allows it.
  */
 define('B360_PUBLIC', true);
@@ -29,6 +30,32 @@ if (!is_post()) {
     redirect('fxt.php');
 }
 $op = post('op');
+/* ---------- site attendance: check in at a job, check out ---------- */
+if ($op === 'att_in' || $op === 'att_out') {
+    if (!lab_ready()) {
+        fxt_bad('Site attendance is not set up yet.');
+    }
+    if ($op === 'att_in') {
+        $j = fxt_job($T, (int) post('id'));
+        if (!$j || in_array($j['status'], array('completed', 'closed'), true)) {
+            fxt_bad('That job is not open for you.');
+        }
+        $r = lab_in('fx', $T['id'], 'fx', $j['id'], $j['wo_no'], lab_geo());
+        if ($r[0]) {
+            fx_log($j['id'], 'Checked in at the site' . (lab_geo()[0] === null ? ' (location not shared)' : ''), $T['name']);
+        }
+    } else {
+        $e = row("SELECT * FROM site_att WHERE id = ? AND who_kind = 'fx' AND who_id = ?", array((int) preg_replace('/\D/', '', post('att')), $T['id']));
+        $r = lab_out($e, lab_geo());
+        if ($r[0] && $e['job_kind'] === 'fx') {
+            fx_log($e['job_id'], 'Checked out of the site', $T['name']);
+        }
+    }
+    if (!$r[0]) {
+        fxt_bad($r[1]);
+    }
+    fxt_out(array('ok' => true, 'say' => $r[1]));
+}
 $o = fxt_job($T, (int) post('id'));
 if (!$o) {
     fxt_bad('That job is not yours.');

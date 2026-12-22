@@ -1,5 +1,5 @@
 <?php
-/** B360 · public website · Check my registration (partner network): reference + mobile number; opens the update when the Registration desk asked for more */
+/** Boxkart · public website · Check my registration (partner network): reference + mobile number; opens the update when the Registration desk asked for more */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 
@@ -44,7 +44,7 @@ portal_head('Partners', 'partner_join.php');
 <?php elseif ($r['status'] === 'approved'): ?><p>Approved. Your partner ID is <b style="font-family:ui-monospace,monospace"><?= e($r['partner_no']) ?></b>. Activate your account with the code sent to you.</p><a class="btn" href="partner_login.php?mode=act&amp;id=<?= e($r['partner_no']) ?>">Activate my account</a>
 <?php elseif ($r['status'] === 'active'): ?><p>Your account is active. Log in with <b style="font-family:ui-monospace,monospace"><?= e($r['partner_no']) ?></b>.</p><a class="btn" href="partner_login.php">Partner login</a>
 <?php elseif ($r['status'] === 'rejected'): ?><p>Not approved this time.<?= $r['desk_msg'] !== '' ? ' ' . e($r['desk_msg']) : '' ?></p>
-<?php elseif ($r['status'] === 'off'): ?><p>This account is suspended. Contact B360.</p>
+<?php elseif ($r['status'] === 'off'): ?><p>This account is suspended. Contact Boxkart.</p>
 <?php else: ?><p>The Registration Desk is checking it.</p><?php endif; ?></div>
 <?php endif; ?>
   </form></div>

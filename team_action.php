@@ -1,5 +1,5 @@
 <?php
-/** B360 · Settings · Team logins · add a login, change a role, new temporary password, disable or enable */
+/** Boxkart · Settings · Team logins · add a login, change a role, new temporary password, disable or enable */
 require __DIR__ . '/includes/init.php';
 
 if (!is_post()) {

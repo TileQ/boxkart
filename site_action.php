@@ -1,5 +1,5 @@
 <?php
-/** B360 · Site work · receive pieces, report short or damaged ones, mark boxes fixed */
+/** Boxkart · Site work · receive pieces, report short or damaged ones, mark boxes fixed */
 require __DIR__ . '/includes/init.php';
 
 if (!is_post()) {

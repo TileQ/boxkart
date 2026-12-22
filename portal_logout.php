@@ -1,5 +1,5 @@
 <?php
-/** B360 · client portal · sign out */
+/** Boxkart · client portal · sign out */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 if (assist_on()) {

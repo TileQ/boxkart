@@ -1,5 +1,5 @@
 <?php
-/** B360 · Job Work · Clients · one client: quotations, job cards, invoices, material, challans and payments */
+/** Boxkart · Job Work · Clients · one client: quotations, job cards, invoices, material, challans and payments */
 require __DIR__ . '/includes/init.php';
 
 $id = (int) get('id');

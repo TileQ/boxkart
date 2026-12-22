@@ -1,5 +1,5 @@
 <?php
-/** B360 · public website · Material Mart: the boards, laminates and hardware B360 sells */
+/** Boxkart · public website · Material Mart: the boards, laminates and hardware Boxkart sells */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 
@@ -11,7 +11,7 @@ $items = $open ? lib_items('AND i.show_mart = 1') : array();
 portal_head('Material Mart', 'mart.php');
 ?>
 <h2>Material Mart</h2>
-<p class="lead">Boards, laminates and hardware from the brands B360 uses in its own factory. <?= $show ? 'Rates are per unit, before GST.' : 'Sign in to see the rates.' ?> To order, call us or send a requirement from your client login.</p>
+<p class="lead">Boards, laminates and hardware from the brands Boxkart uses in its own factory. <?= $show ? 'Rates are per unit, before GST.' : 'Sign in to see the rates.' ?> To order, call us or send a requirement from your client login.</p>
 <?php if (!$items): ?><div class="empty" style="margin-top:18px">Material Mart is not open at the moment.</div><?php endif;
 $last = '';
 foreach ($items as $it):

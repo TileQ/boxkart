@@ -1,5 +1,5 @@
 <?php
-/** B360 · price of one box at a size and specification, as JSON (used by the quotation and invoice editor) */
+/** Boxkart · price of one box at a size and specification, as JSON (used by the quotation and invoice editor) */
 require __DIR__ . '/includes/init.php';
 
 header('Content-Type: application/json; charset=utf-8');

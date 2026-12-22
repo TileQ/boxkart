@@ -1,5 +1,5 @@
 <?php
-/** B360 · Production update: the orders in the factory, how far each has got, and a scan box */
+/** Boxkart · Production update: the orders in the factory, how far each has got, and a scan box */
 require __DIR__ . '/includes/init.php';
 
 $tab = in_array(get('tab'), array('prod', 'packed', 'all'), true) ? get('tab') : 'prod';

@@ -1,4 +1,4 @@
-/* B360 · theme 3 · the look of the B360 Admin in the approved HTML. Loaded after app.css. */
+/* Boxkart · theme 3 · the look of the Boxkart Admin in the approved HTML. Loaded after app.css. */
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/inter-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{--green:#3f8f24;--green-dark:#2f7d1e;--green-soft:#eaf5e2;--green-head:#f4f5f1;
@@ -147,3 +147,11 @@ button.modhead:hover{color:var(--ink)}
 .modhead[aria-expanded="false"]{padding-bottom:18px}
 .sublist[hidden]{display:none}
 .side{overflow-y:auto}
+.sublist .sublab{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#8a9486;padding:12px 12px 4px}.sublist .sublab:first-child{padding-top:2px}.brand a{display:flex;align-items:center;text-decoration:none;color:inherit}
+.tabs a{padding:10px 2px 12px;font-size:13.5px;color:var(--muted);border-bottom:2.5px solid transparent;white-space:nowrap;text-decoration:none}.tabs a.on{color:var(--green-dark);border-bottom-color:var(--green);font-weight:650}
+.bell{position:relative;display:inline-block;margin-right:8px}.bell>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer}.bell>summary::-webkit-details-marker{display:none}
+.bell>summary b{background:#c0392b;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px}
+.bell-pop{position:absolute;right:0;top:calc(100% + 8px);width:340px;max-width:86vw;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(20,30,15,.16);z-index:50;overflow:hidden}
+.bell-i{display:block;padding:10px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}.bell-i b{display:block;font-size:13.5px;font-weight:650}.bell-i span{display:block;font-size:12px;color:#6b7567;margin-top:2px}
+a.bell-i:hover{background:#f6f8f3}.bell-i.late b{color:#8f2420}.bell-all{display:block;padding:10px 14px;text-align:center;font-size:13px;font-weight:650;color:var(--green-dark);text-decoration:none}
+.attbar{display:inline-flex;align-items:center;gap:8px;margin-right:8px}.att-in{font-size:12.5px;font-weight:650;color:var(--green-dark);background:#eef7e8;border-radius:999px;padding:5px 11px;white-space:nowrap}@media print{.attbar,.bell{display:none}}

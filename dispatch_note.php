@@ -1,5 +1,5 @@
 <?php
-/** B360 · Dispatch · the delivery note of one load (print) */
+/** Boxkart · Dispatch · the delivery note of one load (print) */
 require __DIR__ . '/includes/init.php';
 
 $l = row('SELECT l.*, o.order_no, o.title, o.site_address, o.client_id FROM order_loads l JOIN orders o ON o.id = l.order_id WHERE l.id = ?', array((int) get('id')));

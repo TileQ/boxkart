@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · Sales master: one record per month; every target on every screen is derived from it */
+/** Boxkart · Sales Management · Sales master: one record per month; every target on every screen is derived from it */
 require __DIR__ . '/includes/init.php';
 
 $names = sales_month_names();

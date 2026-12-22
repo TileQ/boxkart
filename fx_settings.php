@@ -1,5 +1,5 @@
 <?php
-/** B360 · Fixio · settings: warranty, GST, time slots, branches, and the services on offer */
+/** Boxkart · Fixio · settings: warranty, GST, time slots, branches, and the services on offer */
 require __DIR__ . '/includes/init.php';
 
 $on = fx_service_list();

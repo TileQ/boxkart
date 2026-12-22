@@ -1,6 +1,6 @@
 <?php
 /**
- * B360 · Job Work · Leads · bulk import from Excel
+ * Boxkart · Job Work · Leads · bulk import from Excel
  * Paste the rows (or choose the CSV file), check the preview, then apply. Nothing is saved before Apply.
  * The same rules as the screen: no moving backwards, no jump to Won or Lost, work type must be in the master.
  */

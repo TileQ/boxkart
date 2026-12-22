@@ -1,5 +1,5 @@
 <?php
-/** B360 · client portal · one of my GST invoices (print it, or save it as a PDF from the print window) */
+/** Boxkart · client portal · one of my GST invoices (print it, or save it as a PDF from the print window) */
 define('B360_PUBLIC', true);
 require __DIR__ . '/includes/init.php';
 

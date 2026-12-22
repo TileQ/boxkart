@@ -1,5 +1,5 @@
 <?php
-/** B360 · Sales Management · Sales owners: the people who carry a share of the monthly target */
+/** Boxkart · Sales Management · Sales owners: the people who carry a share of the monthly target */
 require __DIR__ . '/includes/init.php';
 
 $out = array();
